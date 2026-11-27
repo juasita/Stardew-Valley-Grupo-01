@@ -523,6 +523,54 @@ body {
   .tec .rules { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ===== Introducción: franja entre la portada y el manual ===== */
+.manual section.intro {
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.manual .intro .wrap { padding-block: 48px 56px; }
+.manual .intro-body { max-width: 860px; }
+.manual .intro .programs { margin-bottom: 18px; }
+.manual .intro-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.manual .intro-parts a {
+  display: block;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: 2px solid var(--wood-dark);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+}
+.manual .intro-parts a:hover { background: var(--parchment); color: var(--parchment-ink); }
+.manual .intro-parts .part-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .76rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.manual .intro-parts .part-title {
+  display: block;
+  margin: 2px 0 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--wood);
+}
+.manual .intro-parts .part-desc { display: block; font-size: .95rem; }
+@media (max-width: 960px) {
+  .manual .intro .wrap { padding-block: 36px 40px; }
+  .manual .intro-parts { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ===== Integrantes, como subtítulo de la portada ===== */
 .manual .hero ul.hero-authors {
   list-style: none;
@@ -586,7 +634,7 @@ body {
 <header class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Manual de usuario · TP final</p>
+      <p class="eyebrow">Documentación · TP final</p>
       <h1>Stardew Valley</h1>
       <ul class="hero-authors" aria-label="Integrantes">
         <li>José Gonzalez Casartelli</li>
@@ -610,6 +658,59 @@ body {
     </figure>
   </div>
 </header>
+
+<!-- ==================== Introducción ==================== -->
+<section class="intro" id="introduccion" aria-labelledby="intro-titulo">
+  <div class="wrap">
+    <div class="intro-body">
+      <p class="sec-num">Introducción</p>
+      <h2 class="sec" id="intro-titulo">Sobre el trabajo</h2>
+      <p class="sec-intro">El trabajo final de Taller de Programación I (Cátedra Veiga, FIUBA) del segundo cuatrimestre de 2026 es una versión reducida de Stardew Valley, el juego de simulación de granja. Está hecho en C++ por un grupo de cuatro integrantes.</p>
+
+      <h3>El juego</h3>
+      <p>El mundo tiene tres zonas, una por cada pilar que pide el enunciado:</p>
+      <div class="programs">
+        <div class="program">
+          <h4>Granja</h4>
+          <p>Donde está tu cabaña. Se prepara la tierra, se plantan y riegan los cultivos, se crían vacas y gallinas y se colocan muebles y cofres.</p>
+        </div>
+        <div class="program">
+          <h4>Mazmorra</h4>
+          <p>Diez niveles con rocas para picar carbón, lapislázuli, plata y oro, y con enemigos y trampas.</p>
+        </div>
+        <div class="program">
+          <h4>Pueblo</h4>
+          <p>Cuatro comerciantes para comprar y vender, y el centro comunitario, donde se donan productos y oro.</p>
+        </div>
+      </div>
+      <p><strong>El juego termina cuando se completan todos los sets del centro comunitario.</strong> Se puede jugar solo o en cooperativo: quien crea la partida comparte su código y los demás se unen con él. Cada jugador tiene su personaje, su inventario y su propio oro, y la partida se guarda sola al terminar cada día.</p>
+
+      <h3>Cómo está hecho</h3>
+      <ul>
+        <li><strong>Cliente-servidor.</strong> El servidor corre el bucle del juego y decide todo: movimiento, cultivos, combate, economía, el paso del tiempo y el guardado. El cliente solo manda lo que quiere hacer el jugador y dibuja lo que el servidor le responde.</li>
+        <li><strong>Protocolo propio.</strong> Binario, sobre TCP y con sockets bloqueantes. No usa HTTP ni otros protocolos estándar.</li>
+        <li><strong>Tecnologías.</strong> C++20 sobre Ubuntu 24.04, con Qt para el launcher y el editor, SDL2 para la ventana del juego, TOML para la configuración y los mapas, y GoogleTest para los tests.</li>
+        <li><strong>Editor de mapas.</strong> Un programa aparte, pedido a los grupos de cuatro, para crear mundos nuevos: granja, pueblo y los 10 niveles de la mazmorra.</li>
+        <li><strong>Instalador.</strong> <code>install.sh</code> instala las dependencias, compila, corre los tests y copia los programas, los assets y la configuración a sus carpetas.</li>
+      </ul>
+
+      <h3>Cómo leer esta documentación</h3>
+      <p>Esta página reúne dos de los entregables del trabajo:</p>
+      <div class="intro-parts">
+        <a href="#empezar">
+          <span class="part-num">Parte 1 · 11 capítulos</span>
+          <span class="part-title">Manual de usuario</span>
+          <span class="part-desc">Para instalar el juego, levantar el servidor, jugar y crear mapas con el editor.</span>
+        </a>
+        <a href="#documentacion-tecnica">
+          <span class="part-num">Parte 2 · 9 capítulos</span>
+          <span class="part-title">Documentación técnica</span>
+          <span class="part-desc">Cómo está armado por dentro: hilos, protocolo y formatos de archivo. Para quien siga desarrollando el proyecto.</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <div class="wrap layout">
   <nav class="toc" aria-label="Contenido">
