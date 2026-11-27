@@ -581,7 +581,7 @@ body {
   max-width: 27em;
   gap: 2px 20px;
   padding: 0;
-  margin: -4px 0 22px;
+  margin: -4px 0 8px;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 1.1rem;
@@ -590,6 +590,12 @@ body {
   text-shadow: 2px 2px 0 rgba(0,0,0,.3);
 }
 .manual .hero .hero-authors li { margin: 0; white-space: nowrap; }
+.manual .hero p.hero-tutor {
+  margin: 0 0 22px;
+  font-size: .85rem;
+  color: #dbe7ff;
+}
+.manual .hero p.hero-tutor b { color: #fff; font-weight: 700; }
 
 /* ===== Navegación entre el manual y la documentación técnica ===== */
 .manual .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
@@ -733,6 +739,7 @@ dialog.lightbox::backdrop { background: transparent; }
         <li>Juana de la Torre</li>
         <li>Federica Guasch</li>
       </ul>
+      <p class="hero-tutor">Ayudante: <b>Mateo Capón</b></p>
       <p class="lead">Cómo instalarlo, levantar el servidor, entrar a una partida, jugar con amigos y crear tus propios mundos con el editor de mapas.</p>
       <div class="hero-meta">
         <span>Taller de Programación I · Cátedra Veiga · FIUBA</span>
