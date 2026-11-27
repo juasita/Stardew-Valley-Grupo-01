@@ -625,6 +625,97 @@ body {
   background: var(--parchment);
   color: var(--parchment-ink);
 }
+
+/* ===== Visor: las imágenes y los diagramas se abren ampliados ===== */
+a.zoom { display: block; position: relative; cursor: zoom-in; }
+figure.zoom-figure { position: relative; }
+figure.zoom-figure .canvas { cursor: zoom-in; }
+a.zoom::after, .zoom-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  padding: 3px 10px;
+  border: 1px solid rgba(246,227,182,.35);
+  border-radius: 5px;
+  background: rgba(42,33,24,.88);
+  color: #f6e3b6;
+  font: 700 .75rem/1.5 var(--font-body);
+  opacity: 0;
+  transition: opacity .15s;
+}
+a.zoom::after { content: "Ampliar"; pointer-events: none; }
+.zoom-btn { cursor: pointer; }
+a.zoom:hover::after, a.zoom:focus-visible::after,
+figure.zoom-figure:hover .zoom-btn, .zoom-btn:focus-visible { opacity: 1; }
+.zoom-btn:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+figure.zoom-figure:not(:has(.mermaid-diagram svg)) .zoom-btn { display: none; }
+@media (hover: none) {
+  a.zoom::after, .zoom-btn { opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.zoom::after, .zoom-btn { transition: none; }
+}
+
+html.lightbox-open { overflow: hidden; }
+dialog.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: rgba(8,12,22,.97);
+  color: #f3dfb0;
+}
+dialog.lightbox[open] { display: flex; flex-direction: column; }
+dialog.lightbox::backdrop { background: transparent; }
+.lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  font-family: var(--font-body);
+}
+.lightbox-caption {
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.4;
+  color: #e9dfc8;
+}
+.lightbox-btn {
+  flex: none;
+  padding: 7px 12px;
+  border: 2px solid #8a6a3a;
+  border-radius: 6px;
+  background: #3a2c1c;
+  color: #f6e3b6;
+  font: 700 .85rem/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.lightbox-btn:hover { background: #4d3a24; }
+.lightbox-btn:focus-visible { outline: 3px solid #8fcf6c; outline-offset: 2px; }
+.lightbox-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.lightbox-img, .lightbox-svg { flex: none; margin: auto; }
+.lightbox-img { display: block; max-width: none; border-radius: 4px; background: var(--diagram-bg); }
+.lightbox-svg { padding: 16px; border-radius: 8px; background: var(--diagram-bg); }
+.lightbox-svg svg { display: block; max-width: none; }
 </style>
 </head>
 <body>
@@ -654,7 +745,7 @@ body {
       </nav>
     </div>
     <figure class="hero-shot">
-      <img src="img/launcher_menu.png" alt="Menú principal del launcher con el cartel de Stardew Valley y los botones NEW, JOIN, LOAD y EXIT" width="1024" height="720">
+      <a class="zoom" href="img/launcher_menu.png"><img src="img/launcher_menu.png" alt="Menú principal del launcher con el cartel de Stardew Valley y los botones NEW, JOIN, LOAD y EXIT" width="1024" height="720"></a>
     </figure>
   </div>
 </header>
@@ -1073,7 +1164,7 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
         <li><strong>Servidor</strong> y <strong>Puerto:</strong> vienen completos con lo que pusiste al abrir el launcher.</li>
       </ul>
       <figure class="shot narrow">
-        <div class="frame"><img src="img/launcher_conexion.png" alt="Pantalla Conectarse al servidor con los campos Nombre de usuario, Servidor y Puerto" width="1024" height="720" loading="lazy"></div>
+        <div class="frame"><a class="zoom" href="img/launcher_conexion.png"><img src="img/launcher_conexion.png" alt="Pantalla Conectarse al servidor con los campos Nombre de usuario, Servidor y Puerto" width="1024" height="720" loading="lazy"></a></div>
         <figcaption><b>Conectarse al servidor.</b> Escribí tu usuario y tocá <em>Conectar</em>.</figcaption>
       </figure>
 
@@ -1084,7 +1175,7 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
         <li>Tocá <strong>Siguiente: personaje</strong>.</li>
       </ol>
       <figure class="shot narrow">
-        <div class="frame"><img src="img/launcher_nueva_partida.png" alt="Pantalla Nueva partida con el nombre Granja del Sol y la lista de mundos" width="1024" height="720" loading="lazy"></div>
+        <div class="frame"><a class="zoom" href="img/launcher_nueva_partida.png"><img src="img/launcher_nueva_partida.png" alt="Pantalla Nueva partida con el nombre Granja del Sol y la lista de mundos" width="1024" height="720" loading="lazy"></a></div>
         <figcaption><b>Nueva partida.</b> El mundo elegido queda resaltado.</figcaption>
       </figure>
 
@@ -1092,7 +1183,7 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
       <p>Poné un <strong>nombre</strong> (de 1 a 16 caracteres; es el que ven los demás arriba de tu personaje) y elegí con las flechas el color de <strong>piel</strong>, el <strong>peinado</strong> (corto, colita, puntas o rulos), el color de <strong>pelo</strong>, de <strong>remera</strong> y de <strong>pantalón</strong>. El dibujo de la izquierda muestra cómo vas quedando. <strong>Aleatorio</strong> elige todo al azar.</p>
       <p>Al tocar <strong>Continuar</strong> se crea la partida, el launcher se cierra y se abre la ventana del juego. Tu personaje empieza en la granja, abajo de la cabaña.</p>
       <figure class="shot narrow">
-        <div class="frame"><img src="img/launcher_personaje.png" alt="Pantalla Crear personaje con la vista previa y los selectores de piel, peinado, pelo, remera y pantalón" width="1024" height="720" loading="lazy"></div>
+        <div class="frame"><a class="zoom" href="img/launcher_personaje.png"><img src="img/launcher_personaje.png" alt="Pantalla Crear personaje con la vista previa y los selectores de piel, peinado, pelo, remera y pantalón" width="1024" height="720" loading="lazy"></a></div>
         <figcaption><b>Crear personaje.</b> Abajo se ve la partida y el mundo que elegiste.</figcaption>
       </figure>
 
@@ -1120,7 +1211,7 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
 
       <h3>La pantalla</h3>
       <figure class="shot">
-        <div class="frame"><img src="img/juego_granja.png" alt="La granja al empezar: la cabaña, el pozo, el camino, el reloj arriba a la derecha, las barras de vida y energía y el inventario abajo" width="800" height="600" loading="lazy"></div>
+        <div class="frame"><a class="zoom" href="img/juego_granja.png"><img src="img/juego_granja.png" alt="La granja al empezar: la cabaña, el pozo, el camino, el reloj arriba a la derecha, las barras de vida y energía y el inventario abajo" width="800" height="600" loading="lazy"></a></div>
         <figcaption><b>La granja al empezar el día 1.</b> Arriba a la derecha el reloj y el oro; abajo el inventario y las barras.</figcaption>
       </figure>
       <div class="table-wrap">
@@ -1140,7 +1231,7 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
       <h3>Controles</h3>
       <p>Con <kbd>H</kbd> se abre en cualquier momento el panel con todos los controles. Se cierra con <kbd>H</kbd>, <kbd>Esc</kbd> o un clic.</p>
       <figure class="shot">
-        <div class="frame"><img src="img/juego_controles.png" alt="Panel de controles del juego" width="800" height="600" loading="lazy"></div>
+        <div class="frame"><a class="zoom" href="img/juego_controles.png"><img src="img/juego_controles.png" alt="Panel de controles del juego" width="800" height="600" loading="lazy"></a></div>
         <figcaption><b>Panel de controles</b> (tecla H).</figcaption>
       </figure>
       <div class="table-wrap">
@@ -1242,7 +1333,7 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
         </table>
       </div>
       <figure class="shot">
-        <div class="frame"><img src="img/juego_victoria.png" alt="Cartel de victoria: Felicitaciones, completaron el centro comunitario y terminaron el juego" width="800" height="600" loading="lazy"></div>
+        <div class="frame"><a class="zoom" href="img/juego_victoria.png"><img src="img/juego_victoria.png" alt="Cartel de victoria: Felicitaciones, completaron el centro comunitario y terminaron el juego" width="800" height="600" loading="lazy"></a></div>
         <figcaption><b>Victoria.</b> Le aparece a todos los jugadores de la partida.</figcaption>
       </figure>
 
@@ -1272,7 +1363,7 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
         <li><strong>Mapa general</strong> (<kbd>M</kbd>): la granja, el pueblo y cada piso de la mazmorra, con los jugadores en tiempo real (vos en rojo, los demás en azul). Las pestañas cambian de zona y muestran cuántos jugadores hay en cada una; un clic en un jugador de la lista lleva a su zona.</li>
       </ul>
       <figure class="shot">
-        <div class="frame"><img src="img/juego_mapa_general.png" alt="Mapa general de la granja con las pestañas Granja, Pueblo y Mazmorra y la lista de jugadores" width="800" height="600" loading="lazy"></div>
+        <div class="frame"><a class="zoom" href="img/juego_mapa_general.png"><img src="img/juego_mapa_general.png" alt="Mapa general de la granja con las pestañas Granja, Pueblo y Mazmorra y la lista de jugadores" width="800" height="600" loading="lazy"></a></div>
         <figcaption><b>Mapa general.</b> Se ven la casa, el camino «Al pueblo» y dónde está cada jugador.</figcaption>
       </figure>
 
@@ -2031,11 +2122,11 @@ classDiagram
       <h3>Cliente SDL</h3>
       <p><code>GameSession::ejecutar()</code> da una vuelta por cuadro, a 60 cuadros por segundo fijos (<code>FrameLimiter</code>): lee teclado y mouse, deja que cada panel consuma el clic o lo pasa a <code>WorldClickHandler</code>, manda la dirección si cambió, procesa con <code>try_receive</code> todos los mensajes pendientes y dibuja. Estos dos diagramas son de la documentación del cliente, escritos en PlantUML (<code>client/sdl/docs/*.puml</code>).</p>
       <figure class="diagram">
-        <div class="canvas fit"><img src="img/clases_game_session.png" alt="Diagrama de clases de GameSession y las clases que usa" width="1518" height="711" loading="lazy"></div>
+        <div class="canvas fit"><a class="zoom" href="img/clases_game_session.png"><img src="img/clases_game_session.png" alt="Diagrama de clases de GameSession y las clases que usa" width="1518" height="711" loading="lazy"></a></div>
         <figcaption><b>GameSession y lo que usa</b> (PlantUML). <code>ServerMessageDispatcher</code> hace <code>std::visit</code> sobre el <code>ServerMessage</code> y actualiza el estado que corresponde.</figcaption>
       </figure>
       <figure class="diagram">
-        <div class="canvas wide"><img src="img/secuencia_cosechar.png" alt="Diagrama de secuencia de cosechar un cultivo en el cliente SDL" width="2255" height="1082" loading="lazy"></div>
+        <div class="canvas wide"><a class="zoom" href="img/secuencia_cosechar.png"><img src="img/secuencia_cosechar.png" alt="Diagrama de secuencia de cosechar un cultivo en el cliente SDL" width="2255" height="1082" loading="lazy"></a></div>
         <figcaption><b>Cosechar un cultivo</b> (PlantUML). El cliente no decide si se pudo: muestra lo que responde el servidor. Se puede desplazar horizontalmente.</figcaption>
       </figure>
     </section>
@@ -2420,6 +2511,139 @@ document.querySelectorAll('.toc-mobile a').forEach(function (link) {
 });
 </script>
 
+<script>
+/* Visor: un clic en una imagen o un diagrama lo abre ampliado; otro clic alterna
+   entre ajustado a la pantalla y tamaño real. Sin <dialog>, las imágenes abren
+   como enlace normal. */
+(function () {
+  if (typeof HTMLDialogElement !== 'function') return;
+  var dialog = document.createElement('dialog');
+  dialog.className = 'lightbox';
+  dialog.setAttribute('aria-labelledby', 'lightbox-caption');
+  dialog.innerHTML =
+    '<div class="lightbox-bar">' +
+    '<p class="lightbox-caption" id="lightbox-caption"></p>' +
+    '<a class="lightbox-btn" data-open target="_blank" rel="noopener">Abrir en otra pestaña</a>' +
+    '<button type="button" class="lightbox-btn" data-close>Cerrar</button>' +
+    '</div>' +
+    '<div class="lightbox-stage"></div>';
+  document.body.appendChild(dialog);
+  var stage = dialog.querySelector('.lightbox-stage');
+  var caption = dialog.querySelector('.lightbox-caption');
+  var openLink = dialog.querySelector('[data-open]');
+  var closeButton = dialog.querySelector('[data-close]');
+  var current = null;
+  var full = false;
+  var trigger = null;
+
+  function captionFor(el) {
+    var figure = el.closest('figure');
+    var cap = figure && figure.querySelector('figcaption');
+    if (cap) return cap.textContent.replace(/\s+/g, ' ').trim();
+    var img = el.querySelector('img');
+    return img ? img.alt : '';
+  }
+
+  function layout() {
+    if (!current) return;
+    var s = getComputedStyle(stage);
+    var availW = stage.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - current.pad;
+    var availH = stage.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom) - current.pad;
+    var scale = Math.min(1, availW / current.w, availH / current.h);
+    var zoomable = scale < 0.98;
+    if (!zoomable) full = false;
+    if (full) scale = 1;
+    current.target.style.width = Math.round(current.w * scale) + 'px';
+    current.target.style.height = Math.round(current.h * scale) + 'px';
+    current.box.style.cursor = zoomable ? (full ? 'zoom-out' : 'zoom-in') : 'default';
+  }
+
+  function show(box, target, w, h, pad, text, href, from) {
+    if (!w || !h) return;
+    stage.textContent = '';
+    stage.appendChild(box);
+    current = { box: box, target: target, w: w, h: h, pad: pad };
+    full = false;
+    caption.textContent = text;
+    if (href) { openLink.href = href; openLink.hidden = false; }
+    else { openLink.removeAttribute('href'); openLink.hidden = true; }
+    trigger = from;
+    document.documentElement.classList.add('lightbox-open');
+    dialog.showModal();
+    closeButton.focus();
+    layout();
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+  }
+
+  function openImage(link) {
+    var source = link.querySelector('img');
+    var img = new Image();
+    img.className = 'lightbox-img';
+    img.alt = source ? source.alt : '';
+    img.src = link.href;
+    var w = (source && source.naturalWidth) || +(source && source.getAttribute('width')) || 0;
+    var h = (source && source.naturalHeight) || +(source && source.getAttribute('height')) || 0;
+    show(img, img, w, h, 0, captionFor(link), link.href, link);
+  }
+
+  function openDiagram(figure) {
+    var svg = figure.querySelector('.mermaid-diagram svg');
+    if (!svg) return;
+    var box = svg.viewBox && svg.viewBox.baseVal;
+    var rect = svg.getBoundingClientRect();
+    var w = (box && box.width) || rect.width;
+    var h = (box && box.height) || rect.height;
+    var copy = svg.cloneNode(true);
+    copy.removeAttribute('width');
+    copy.removeAttribute('height');
+    copy.style.maxWidth = 'none';
+    var wrap = document.createElement('div');
+    wrap.className = 'lightbox-svg';
+    wrap.appendChild(copy);
+    show(wrap, copy, w, h, 32, captionFor(figure), null, figure.querySelector('.zoom-btn'));
+  }
+
+  // Diagramas Mermaid: se dibujan en la página, así que llevan un botón propio.
+  document.querySelectorAll('figure.diagram').forEach(function (figure) {
+    if (!figure.querySelector('pre.mermaid')) return;
+    figure.classList.add('zoom-figure');
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'zoom-btn';
+    button.textContent = 'Ampliar';
+    var title = figure.querySelector('figcaption b');
+    if (title) button.setAttribute('aria-label', 'Ampliar diagrama: ' + title.textContent.replace(/\.\s*$/, ''));
+    button.addEventListener('click', function () { openDiagram(figure); });
+    figure.insertBefore(button, figure.firstChild);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (!e.target.closest) return;
+    var link = e.target.closest('a.zoom');
+    if (link) { e.preventDefault(); openImage(link); return; }
+    var canvas = e.target.closest('figure.zoom-figure .canvas');
+    // Un clic en la barra de desplazamiento del diagrama no lo abre.
+    if (canvas && !(e.target === canvas && e.offsetY > canvas.clientHeight)) openDiagram(canvas.closest('figure'));
+  });
+
+  closeButton.addEventListener('click', function () { dialog.close(); });
+  stage.addEventListener('click', function (e) {
+    if (e.target === stage) { dialog.close(); return; }
+    full = !full;
+    layout();
+  });
+  dialog.addEventListener('close', function () {
+    document.documentElement.classList.remove('lightbox-open');
+    stage.textContent = '';
+    current = null;
+    if (trigger) trigger.focus({ preventScroll: true });
+  });
+  window.addEventListener('resize', layout);
+})();
+</script>
+
 <!-- Mermaid: dibuja los diagramas de la documentación técnica -->
 <style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.min.js"></script>
@@ -2457,8 +2681,8 @@ return fallback;
 function render(){
 var theme=root.getAttribute('data-theme');
 var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
-var pal=dark?CFG.palettes.dark:CFG.palettes.light;
-var bg=pageBg(pal.bg);
+var pal=CFG.palettes.light;
+var bg=dark?(getComputedStyle(root).getPropertyValue('--diagram-bg').trim()||pal.bg):pageBg(pal.bg);
 var key=(dark?'d':'l')+'|'+bg;
 if(key===lastKey)return;
 lastKey=key;
@@ -2475,7 +2699,7 @@ themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
 primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
 nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
 clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
-darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+darkMode:false,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
 attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
 fontSize:'16px',fontFamily:font},
 themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
