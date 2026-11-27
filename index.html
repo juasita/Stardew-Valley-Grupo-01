@@ -1,0 +1,2411 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Stardew Valley · Documentación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* ===== Base compartida: tokens de color y tipografía de las dos partes ===== */
+:root {
+  --bg: #eef2e6;
+  --surface: #fffdf7;
+  --parchment: #f6e3b6;
+  --parchment-ink: #4a2c12;
+  --ink: #2a2118;
+  --muted: #6b5c48;
+  --line: #d9ceb4;
+  --wood: #a94f16;
+  --wood-dark: #6e3210;
+  --leaf: #3d7a28;
+  --sky-top: #0d2a6b;
+  --sky-bottom: #2f86d6;
+  --code-bg: #2a2118;
+  --code-fg: #f6e3b6;
+  --warn-bg: #fbe6d0;
+  --warn-line: #d9824a;
+  --diagram-bg: #ffffff;
+  --font-display: "Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1828;
+    --surface: #16223a;
+    --parchment: #2b2418;
+    --parchment-ink: #f3dfb0;
+    --ink: #ece5d6;
+    --muted: #a99f8b;
+    --line: #2b3a57;
+    --wood: #f0a05a;
+    --wood-dark: #c06a2a;
+    --leaf: #8fcf6c;
+    --sky-top: #060f26;
+    --sky-bottom: #17407a;
+    --code-bg: #0a1220;
+    --code-fg: #f3dfb0;
+    --warn-bg: #3a2616;
+    --warn-line: #c0703a;
+    --diagram-bg: #f7f4ec;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1828;
+  --surface: #16223a;
+  --parchment: #2b2418;
+  --parchment-ink: #f3dfb0;
+  --ink: #ece5d6;
+  --muted: #a99f8b;
+  --line: #2b3a57;
+  --wood: #f0a05a;
+  --wood-dark: #c06a2a;
+  --leaf: #8fcf6c;
+  --sky-top: #060f26;
+  --sky-bottom: #17407a;
+  --code-bg: #0a1220;
+  --code-fg: #f3dfb0;
+  --warn-bg: #3a2616;
+  --warn-line: #c0703a;
+  --diagram-bg: #f7f4ec;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ===== Manual de usuario: todas sus reglas van dentro de .manual ===== */
+/* Layout: cielo nocturno del launcher como portada, después un índice fijo a la izquierda y una columna de lectura; las capturas van en marcos de madera como los paneles del juego. */
+.manual .wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Portada */
+.manual .hero {
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  color: #fff8e6;
+  position: relative;
+  overflow: hidden;
+}
+.manual .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 8% 18%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 22% 64%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 38% 12%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 61% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 77% 9%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 92% 44%, #fff 50%, transparent 51%);
+  opacity: .7;
+  pointer-events: none;
+}
+.manual .hero .wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 40px;
+  align-items: center;
+  padding-block: 56px 64px;
+}
+.manual .eyebrow {
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .85;
+  margin: 0 0 12px;
+}
+.manual .hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  line-height: 1.02;
+  margin: 0 0 18px;
+  color: #ffe7a8;
+  text-shadow: 3px 3px 0 #7a3410, 6px 6px 0 rgba(0,0,0,.25);
+  text-wrap: balance;
+}
+.manual .hero p.lead {
+  font-size: 1.12rem;
+  max-width: 34rem;
+  margin: 0 0 24px;
+  color: #eef4ff;
+}
+.manual .hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: .9rem;
+  color: #dbe7ff;
+}
+.manual .hero-meta b { color: #fff; font-weight: 700; }
+.manual .hero-shot {
+  margin: 0;
+  border: 6px solid #a94f16;
+  outline: 3px solid #6e3210;
+  border-radius: 6px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  background: #6e3210;
+  max-width: 100%;
+}
+.manual .hero-shot img { display: block; width: 100%; height: auto; border-radius: 2px; }
+
+/* Índice + contenido */
+.manual .layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 48px;
+  padding-block: 40px 80px;
+}
+.manual .toc {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  align-self: start;
+  font-size: .92rem;
+}
+.manual .toc h2, .manual .toc-mobile summary {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--wood);
+  margin: 0 0 10px;
+}
+.manual .toc ol, .manual .toc-mobile ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  counter-reset: toc;
+}
+.manual .toc li, .manual .toc-mobile li { counter-increment: toc; }
+.manual .toc a, .manual .toc-mobile a {
+  display: flex;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.manual .toc a::before, .manual .toc-mobile a::before {
+  content: counter(toc, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  color: var(--muted);
+  padding-top: 2px;
+}
+.manual .toc a:hover, .manual .toc a:focus-visible, .manual .toc-mobile a:hover { background: var(--parchment); color: var(--parchment-ink); }
+.manual .toc-mobile { display: none; }
+
+.manual main { min-width: 0; max-width: 780px; }
+.manual section { padding-top: 8px; margin-bottom: 64px; scroll-margin-top: 24px; }
+.manual h2.sec {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.4vw, 2.2rem);
+  line-height: 1.15;
+  margin: 0 0 6px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.manual .sec-num {
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  letter-spacing: .12em;
+  color: var(--wood);
+  text-transform: uppercase;
+  margin: 0;
+}
+.manual .sec-intro { color: var(--muted); font-size: 1.05rem; margin: 4px 0 24px; }
+.manual h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 36px 0 10px;
+  color: var(--wood);
+  text-wrap: balance;
+}
+.manual h4 { font-size: 1rem; font-weight: 800; margin: 24px 0 6px; }
+.manual p { margin: 0 0 14px; }
+.manual a { color: var(--wood); }
+.manual a:focus-visible, .manual button:focus-visible, .manual summary:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.manual ul, .manual ol { padding-left: 1.3rem; margin: 0 0 16px; }
+.manual li { margin-bottom: 6px; }
+.manual strong { font-weight: 800; }
+
+.manual code {
+  font-family: var(--font-mono);
+  font-size: .88em;
+  background: var(--parchment);
+  color: var(--parchment-ink);
+  padding: 1px 6px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.manual kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: .82em;
+  font-weight: 600;
+  padding: 1px 7px;
+  border: 2px solid var(--wood-dark);
+  border-bottom-width: 4px;
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.manual .cmd {
+  position: relative;
+  margin: 0 0 18px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 2px solid var(--wood-dark);
+}
+.manual .cmd pre {
+  margin: 0;
+  padding: 16px 18px;
+  padding-right: 84px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: .88rem;
+  line-height: 1.6;
+  color: var(--code-fg);
+}
+.manual .cmd pre .c { color: #b9a77f; }
+.manual .copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: .78rem;
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid #8a6a3a;
+  background: #3a2c1c;
+  color: #f6e3b6;
+  cursor: pointer;
+}
+.manual .copy:hover { background: #4d3a24; }
+
+.manual .table-wrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.manual table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+.manual th, .manual td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.manual th { font-weight: 800; background: var(--parchment); color: var(--parchment-ink); white-space: nowrap; }
+.manual tr:last-child td { border-bottom: 0; }
+.manual td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.manual figure.shot { margin: 26px 0 30px; }
+.manual figure.shot .frame {
+  border: 5px solid var(--wood);
+  outline: 2px solid var(--wood-dark);
+  border-radius: 6px;
+  background: var(--wood-dark);
+  max-width: 100%;
+}
+.manual figure.shot img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.manual figure.shot.narrow { max-width: 620px; }
+.manual figure.shot figcaption { font-size: .88rem; color: var(--muted); margin-top: 10px; }
+.manual figure.shot figcaption b { color: var(--ink); }
+
+.manual .note {
+  border-left: 4px solid var(--leaf);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 0 0 18px;
+  font-size: .95rem;
+}
+.manual .note.warn { border-left-color: var(--warn-line); background: var(--warn-bg); }
+.manual .note p:last-child { margin-bottom: 0; }
+.manual .note-title { font-weight: 800; display: block; margin-bottom: 2px; }
+
+.manual .programs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+}
+.manual .program {
+  background: var(--parchment);
+  color: var(--parchment-ink);
+  border: 2px solid var(--wood-dark);
+  border-radius: 8px;
+  padding: 14px 16px 16px;
+  min-width: 0;
+}
+.manual .program code { background: transparent; padding: 0; font-weight: 600; font-size: .9rem; }
+.manual .program h4 { margin: 4px 0 6px; font-family: var(--font-display); font-size: 1.15rem; }
+.manual .program p { margin: 0; font-size: .92rem; }
+
+.manual ol.steps { list-style: none; padding: 0; counter-reset: step; display: grid; gap: 14px; }
+.manual ol.steps > li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+}
+.manual ol.steps > li::before {
+  content: counter(step);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--wood);
+  color: var(--surface);
+}
+.manual ol.steps > li > div { min-width: 0; }
+.manual ol.steps > li p { margin-bottom: 8px; }
+
+.manual dl.faq { margin: 0; display: grid; gap: 4px; }
+.manual dl.faq dt { font-weight: 800; margin-top: 18px; }
+.manual dl.faq dd { margin: 4px 0 0; color: var(--ink); }
+
+.manual footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .88rem;
+}
+.manual footer .wrap { padding-block: 24px 40px; }
+
+@media (max-width: 960px) {
+  .manual .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
+  .manual .toc { display: none; }
+  .manual .toc-mobile {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 32px;
+  }
+  .manual .toc-mobile summary { cursor: pointer; margin: 0; }
+  .manual .toc-mobile ol { margin-top: 10px; }
+  .manual .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 40px 44px; }
+  .manual .programs { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== Documentación técnica: todas sus reglas van dentro de .tec ===== */
+/* Layout: misma familia visual que el manual de usuario (cielo nocturno + madera), con índice fijo y columna de lectura más ancha para diagramas y tablas de bytes. */
+.tec .wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.tec .hero { background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%); color: #fff8e6; position: relative; overflow: hidden; }
+.tec .hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .7;
+  background-image:
+    radial-gradient(2px 2px at 8% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 28% 70%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 47% 15%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 66% 58%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 83% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 94% 66%, #fff 50%, transparent 51%);
+}
+.tec .hero .wrap { position: relative; padding-block: 52px 56px; }
+.tec .eyebrow { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; margin: 0 0 12px; }
+.tec .hero h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; margin: 0 0 16px;
+  color: #ffe7a8; text-shadow: 3px 3px 0 #7a3410, 6px 6px 0 rgba(0,0,0,.25); text-wrap: balance;
+}
+.tec .hero p.lead { font-size: 1.1rem; max-width: 46rem; margin: 0 0 20px; color: #eef4ff; }
+.tec .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tec .hero-facts li {
+  font-family: var(--font-mono); font-size: .8rem; padding: 4px 10px; border-radius: 5px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #f4f8ff; margin: 0;
+}
+
+.tec .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 40px 80px; }
+.tec .toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); align-self: start; font-size: .9rem; }
+.tec .toc h2, .tec .toc-mobile summary { font-family: var(--font-display); font-size: 1.05rem; color: var(--wood); margin: 0 0 10px; }
+.tec .toc ol, .tec .toc-mobile ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+.tec .toc li, .tec .toc-mobile li { counter-increment: toc; margin: 0; }
+.tec .toc a, .tec .toc-mobile a { display: flex; gap: 10px; padding: 5px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.tec .toc a::before, .tec .toc-mobile a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-mono); font-size: .78rem; color: var(--muted); padding-top: 2px; }
+.tec .toc a:hover, .tec .toc a:focus-visible, .tec .toc-mobile a:hover { background: var(--parchment); color: var(--parchment-ink); }
+.tec .toc-mobile { display: none; }
+
+.tec main { min-width: 0; max-width: 900px; }
+.tec section { margin-bottom: 64px; scroll-margin-top: 24px; }
+.tec .sec-num { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .12em; color: var(--wood); text-transform: uppercase; margin: 0; }
+.tec h2.sec { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.2rem); line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }
+.tec .sec-intro { color: var(--muted); font-size: 1.05rem; margin: 4px 0 24px; max-width: 46rem; }
+.tec h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; margin: 36px 0 10px; color: var(--wood); text-wrap: balance; }
+.tec h4 { font-size: 1rem; font-weight: 800; margin: 22px 0 6px; }
+.tec p { margin: 0 0 14px; max-width: 46rem; }
+.tec ul, .tec ol { padding-left: 1.3rem; margin: 0 0 16px; max-width: 46rem; }
+.tec li { margin-bottom: 6px; }
+.tec a { color: var(--wood); }
+.tec a:focus-visible, .tec button:focus-visible, .tec summary:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.tec strong { font-weight: 800; }
+.tec code { font-family: var(--font-mono); font-size: .86em; background: var(--parchment); color: var(--parchment-ink); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+
+.tec .codeblock { margin: 0 0 18px; border-radius: 8px; background: var(--code-bg); border: 2px solid var(--wood-dark); overflow-x: auto; }
+.tec .codeblock pre { margin: 0; padding: 16px 18px; font-family: var(--font-mono); font-size: .85rem; line-height: 1.6; color: var(--code-fg); }
+.tec .codeblock .c { color: #b9a77f; }
+
+.tec .table-wrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.tec table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.tec th, .tec td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tec th { font-weight: 800; background: var(--parchment); color: var(--parchment-ink); white-space: nowrap; }
+.tec tr:last-child td { border-bottom: 0; }
+.tec td.mono, .tec td.num { font-family: var(--font-mono); font-size: .84rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.tec figure.diagram { margin: 24px 0 30px; }
+.tec figure.diagram .canvas {
+  background: var(--diagram-bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px; overflow-x: auto; color: #2a2118;
+}
+.tec figure.diagram pre.mermaid { margin: 0; font-family: var(--font-mono); font-size: .8rem; white-space: pre; background: transparent; }
+.tec figure.diagram img { display: block; max-width: none; height: auto; }
+.tec figure.diagram .canvas.wide img { width: 1400px; }
+.tec figure.diagram .canvas.fit img { width: 100%; max-width: 100%; min-width: 760px; }
+.tec figure.diagram figcaption { font-size: .88rem; color: var(--muted); margin-top: 10px; max-width: 46rem; }
+.tec figure.diagram figcaption b { color: var(--ink); }
+
+.tec .note { border-left: 4px solid var(--leaf); background: var(--surface); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 0 0 18px; font-size: .95rem; max-width: 46rem; }
+.tec .note p:last-child { margin-bottom: 0; }
+.tec .note-title { font-weight: 800; display: block; margin-bottom: 2px; }
+
+.tec .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; }
+.tec .rule { background: var(--parchment); color: var(--parchment-ink); border: 2px solid var(--wood-dark); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.tec .rule b { display: block; font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 4px; }
+.tec .rule p { margin: 0; font-size: .9rem; }
+.tec .rule code { background: transparent; padding: 0; font-weight: 600; }
+
+.tec ol.steps { list-style: none; padding: 0; counter-reset: step; display: grid; gap: 10px; }
+.tec ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; margin: 0; }
+.tec ol.steps > li::before {
+  content: counter(step); font-family: var(--font-display); font-weight: 700; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 6px; background: var(--wood); color: var(--surface);
+}
+.tec ol.steps > li > div { min-width: 0; }
+
+.tec footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+.tec footer .wrap { padding-block: 24px 40px; }
+
+@media (max-width: 960px) {
+  .tec .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
+  .tec .toc { display: none; }
+  .tec .toc-mobile { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 32px; }
+  .tec .toc-mobile summary { cursor: pointer; margin: 0; }
+  .tec .toc-mobile ol { margin-top: 10px; }
+  .tec .rules { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== Integrantes, como subtítulo de la portada ===== */
+.manual .hero ul.hero-authors {
+  list-style: none;
+  display: grid;
+  /* 12.4em = el nombre más largo: dos por renglón si entran, si no uno.
+     El max-width impide que entre una tercera columna. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.4em), max-content));
+  max-width: 27em;
+  gap: 2px 20px;
+  padding: 0;
+  margin: -4px 0 22px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: #fff3cf;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.3);
+}
+.manual .hero .hero-authors li { margin: 0; white-space: nowrap; }
+
+/* ===== Navegación entre el manual y la documentación técnica ===== */
+.manual .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.manual .hero-nav a {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 6px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  background: #f6e3b6;
+  color: #4a2c12;
+  border: 2px solid #6e3210;
+  border-bottom-width: 4px;
+}
+.manual .hero-nav a:hover { background: #ffe7a8; }
+.manual .hero-nav a:focus-visible { outline: 3px solid #ffe7a8; outline-offset: 2px; }
+
+.manual .toc a.toc-switch, .manual .toc-mobile a.toc-switch,
+.tec .toc a.toc-switch, .tec .toc-mobile a.toc-switch {
+  margin-top: 14px;
+  padding: 6px 10px;
+  border: 2px solid var(--wood-dark);
+  background: var(--surface);
+  color: var(--wood);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.manual .toc a.toc-switch::before, .manual .toc-mobile a.toc-switch::before,
+.tec .toc a.toc-switch::before, .tec .toc-mobile a.toc-switch::before { content: none; }
+.manual .toc a.toc-switch:hover, .manual .toc-mobile a.toc-switch:hover,
+.tec .toc a.toc-switch:hover, .tec .toc-mobile a.toc-switch:hover {
+  background: var(--parchment);
+  color: var(--parchment-ink);
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== Manual de usuario ==================== -->
+<div class="manual" id="manual">
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Manual de usuario · TP final</p>
+      <h1>Stardew Valley</h1>
+      <ul class="hero-authors" aria-label="Integrantes">
+        <li>José Gonzalez Casartelli</li>
+        <li>Mateo Josue Uzarralde</li>
+        <li>Juana de la Torre</li>
+        <li>Federica Guasch</li>
+      </ul>
+      <p class="lead">Cómo instalarlo, levantar el servidor, entrar a una partida, jugar con amigos y crear tus propios mundos con el editor de mapas.</p>
+      <div class="hero-meta">
+        <span>Taller de Programación I · Cátedra Veiga · FIUBA</span>
+        <span><b>2C 2026</b></span>
+        <span>Ubuntu 24.04</span>
+      </div>
+      <nav class="hero-nav" aria-label="Partes de la documentación">
+        <a href="#empezar">Manual de usuario</a>
+        <a href="#documentacion-tecnica">Documentación técnica</a>
+      </nav>
+    </div>
+    <figure class="hero-shot">
+      <img src="img/launcher_menu.png" alt="Menú principal del launcher con el cartel de Stardew Valley y los botones NEW, JOIN, LOAD y EXIT" width="1024" height="720">
+    </figure>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#empezar">Para empezar</a></li>
+      <li><a href="#requisitos">Requisitos</a></li>
+      <li><a href="#instalacion">Instalación</a></li>
+      <li><a href="#compilar">Compilar a mano</a></li>
+      <li><a href="#configuracion">Configuración</a></li>
+      <li><a href="#servidor">El servidor</a></li>
+      <li><a href="#launcher">Entrar a una partida</a></li>
+      <li><a href="#jugar">Cómo se juega</a></li>
+      <li><a href="#editor">Editor de mapas</a></li>
+      <li><a href="#problemas">Problemas frecuentes</a></li>
+      <li><a href="#desinstalar">Desinstalar</a></li>
+    </ol>
+    <a class="toc-switch" href="#documentacion-tecnica">Documentación técnica →</a>
+  </nav>
+
+  <main>
+    <details class="toc-mobile">
+      <summary>Contenido</summary>
+      <ol>
+        <li><a href="#empezar">Para empezar</a></li>
+        <li><a href="#requisitos">Requisitos</a></li>
+        <li><a href="#instalacion">Instalación</a></li>
+        <li><a href="#compilar">Compilar a mano</a></li>
+        <li><a href="#configuracion">Configuración</a></li>
+        <li><a href="#servidor">El servidor</a></li>
+        <li><a href="#launcher">Entrar a una partida</a></li>
+        <li><a href="#jugar">Cómo se juega</a></li>
+        <li><a href="#editor">Editor de mapas</a></li>
+        <li><a href="#problemas">Problemas frecuentes</a></li>
+        <li><a href="#desinstalar">Desinstalar</a></li>
+      </ol>
+      <a class="toc-switch" href="#documentacion-tecnica">Documentación técnica →</a>
+    </details>
+
+    <!-- 1 -->
+    <section id="empezar">
+      <p class="sec-num">Capítulo 1</p>
+      <h2 class="sec">Para empezar</h2>
+      <p class="sec-intro">El juego tiene tres programas. Se instalan juntos con un solo comando.</p>
+
+      <div class="programs">
+        <div class="program">
+          <code>stardew_server</code>
+          <h4>Servidor</h4>
+          <p>Guarda las partidas y decide todo lo que pasa en el mundo. Tiene que estar abierto para poder jugar.</p>
+        </div>
+        <div class="program">
+          <code>stardew_launcher</code>
+          <h4>Juego</h4>
+          <p>Primero muestra el menú para crear, unirse o retomar una partida. Después abre la ventana del juego.</p>
+        </div>
+        <div class="program">
+          <code>stardew_editor</code>
+          <h4>Editor de mapas</h4>
+          <p>Para dibujar mundos nuevos: granja, pueblo y los 10 niveles de la mazmorra.</p>
+        </div>
+      </div>
+
+      <h3>Jugar en cuatro pasos</h3>
+      <ol class="steps">
+        <li><div>
+          <p><strong>Instalar</strong> desde la carpeta del proyecto (pide la contraseña de <code>sudo</code>):</p>
+          <div class="cmd"><pre>./install.sh</pre></div>
+        </div></li>
+        <li><div>
+          <p><strong>Abrir el servidor</strong> en una terminal y dejarla abierta:</p>
+          <div class="cmd"><pre>stardew_server 8080</pre></div>
+        </div></li>
+        <li><div>
+          <p><strong>Abrir el juego</strong> en otra terminal:</p>
+          <div class="cmd"><pre>stardew_launcher</pre></div>
+        </div></li>
+        <li><div>
+          <p><strong>Jugar:</strong> elegí <em>NEW</em>, escribí tu nombre de usuario, elegí un mundo y armá tu personaje. Con la tecla <kbd>H</kbd> ves todos los controles dentro del juego.</p>
+        </div></li>
+      </ol>
+    </section>
+
+    <!-- 2 -->
+    <section id="requisitos">
+      <p class="sec-num">Capítulo 2</p>
+      <h2 class="sec">Requisitos</h2>
+      <p class="sec-intro">Sistema operativo y bibliotecas necesarias para compilar y ejecutar.</p>
+
+      <h3>Sistema operativo</h3>
+      <ul>
+        <li><strong>Ubuntu 24.04 LTS</strong> (64 bits). Es la versión con la que se desarrolló y probó.</li>
+        <li>En Windows 11 funciona dentro de <strong>WSL2 con Ubuntu 24.04</strong>. Las ventanas del juego y del editor se abren gracias a WSLg, que ya viene con Windows 11.</li>
+        <li>Conexión a internet durante la instalación, para bajar los paquetes y la biblioteca libSDL2pp.</li>
+      </ul>
+
+      <h3>Dependencias</h3>
+      <p>El instalador las instala solo. La tabla sirve para saber qué se instala, o para hacerlo a mano. Son las versiones de Ubuntu 24.04 con las que se probó el juego.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Para qué</th><th>Paquete</th><th>Versión probada</th></tr></thead>
+          <tbody>
+            <tr><td>Compilador C++20 y <code>make</code></td><td><code>build-essential</code></td><td class="num">g++ 13.3.0</td></tr>
+            <tr><td>Sistema de compilación</td><td><code>cmake</code></td><td class="num">3.28.3 (mínimo 3.28)</td></tr>
+            <tr><td>Bajar código</td><td><code>git</code></td><td class="num">2.43.0</td></tr>
+            <tr><td>Configuración y mapas (TOML)</td><td><code>libtomlplusplus-dev</code></td><td class="num">3.4.0 (mínimo 3.4)</td></tr>
+            <tr><td>Launcher y editor</td><td><code>qt6-base-dev</code>, <code>libgl1-mesa-dev</code></td><td class="num">Qt 6.4.2</td></tr>
+            <tr><td>Ventana del juego</td><td><code>libsdl2-dev</code></td><td class="num">2.30.0</td></tr>
+            <tr><td>Imágenes PNG</td><td><code>libsdl2-image-dev</code></td><td class="num">2.8.2</td></tr>
+            <tr><td>Textos</td><td><code>libsdl2-ttf-dev</code></td><td class="num">2.22.0</td></tr>
+            <tr><td>Música y sonidos</td><td><code>libsdl2-mixer-dev</code></td><td class="num">2.8.0</td></tr>
+            <tr><td>SDL2 para C++</td><td>libSDL2pp (no está en apt)</td><td class="num">0.18.1</td></tr>
+            <tr><td>Tests</td><td><code>libgtest-dev</code></td><td class="num">1.14.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Solo para quien modifica el código: <code>clang-format-18</code>, <code>cppcheck</code> 2.13, <code>pre-commit</code> 3.6 y <code>valgrind</code>. Para jugar no hacen falta.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="instalacion">
+      <p class="sec-num">Capítulo 3</p>
+      <h2 class="sec">Instalación</h2>
+      <p class="sec-intro">El instalador hace todo: dependencias, compilación, tests y copia de archivos.</p>
+
+      <ol class="steps">
+        <li><div>
+          <p>Bajá el proyecto y entrá a su carpeta:</p>
+          <div class="cmd"><pre>git clone https://github.com/mateouza/Stardew-Valley-cpp.git
+cd Stardew-Valley-cpp</pre></div>
+        </div></li>
+        <li><div>
+          <p>Corré el instalador:</p>
+          <div class="cmd"><pre>./install.sh</pre></div>
+          <p>Tarda unos minutos. Muestra cada etapa con una línea que empieza con <code>==&gt;</code>:</p>
+          <ul>
+            <li>Instala las dependencias con <code>apt</code> (pide la contraseña de <code>sudo</code>) y compila libSDL2pp 0.18.1 si no está.</li>
+            <li>Compila el juego en modo Release, en la carpeta <code>build-install/</code>.</li>
+            <li>Corre todos los tests. <strong>Si alguno falla, no instala nada.</strong></li>
+            <li>Copia los programas, las imágenes, los sonidos, la configuración y los mapas.</li>
+          </ul>
+        </div></li>
+        <li><div>
+          <p>Si al final dice <em>«Agregá ~/.local/bin al PATH o abrí una terminal nueva»</em>, abrí una terminal nueva. Si los comandos siguen sin encontrarse:</p>
+          <div class="cmd"><pre>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc</pre></div>
+        </div></li>
+      </ol>
+
+      <h3>Dónde queda cada cosa</h3>
+      <p>Se siguen las carpetas habituales de Linux para programas de un usuario. No hace falta mover nada a mano.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Qué</th><th>Dónde</th></tr></thead>
+          <tbody>
+            <tr><td><code>stardew_server</code>, <code>stardew_launcher</code>, <code>stardew_editor</code></td><td><code>~/.local/bin</code></td></tr>
+            <tr><td>Imágenes, sonidos y fuentes</td><td><code>~/.local/share/stardew-valley/assets</code></td></tr>
+            <tr><td>Configuración del juego (<code>world.toml</code>)</td><td><code>~/.config/stardew-valley/world.toml</code></td></tr>
+            <tr><td>Mapas (los que vienen y los que crees)</td><td><code>~/.config/stardew-valley/maps</code></td></tr>
+            <tr><td>Partidas guardadas</td><td><code>~/.config/stardew-valley/saves</code></td></tr>
+            <tr><td>Tu identidad de jugador</td><td><code>~/.config/stardew-valley/identities</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Opciones del instalador</h3>
+      <ul>
+        <li><code>./install.sh --sin-dependencias</code>: no usa <code>apt</code> ni pide <code>sudo</code>. Sirve si las dependencias ya están instaladas.</li>
+        <li><code>JOBS=2 ./install.sh</code>: compila con menos procesos en paralelo, para computadoras con poca memoria. Por defecto usa todos los núcleos.</li>
+        <li><code>./install.sh --help</code>: muestra la ayuda.</li>
+      </ul>
+      <div class="note">
+        <span class="note-title">Reinstalar no borra tu progreso</span>
+        <p>Volver a correr el instalador reemplaza los programas, los assets, <code>world.toml</code> y los mapas que vienen con el juego. Conserva los mapas que creaste con el editor y las partidas guardadas.</p>
+      </div>
+      <div class="note warn">
+        <span class="note-title">Si cambiaste world.toml</span>
+        <p>Reinstalar lo vuelve a los valores originales. Guardá una copia antes si lo modificaste.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section id="compilar">
+      <p class="sec-num">Capítulo 4</p>
+      <h2 class="sec">Compilar a mano</h2>
+      <p class="sec-intro">Solo si no querés usar el instalador, por ejemplo para modificar el código.</p>
+
+      <ol class="steps">
+        <li><div>
+          <p>Instalá las dependencias:</p>
+          <div class="cmd"><pre>sudo apt update
+sudo apt install build-essential cmake git libgtest-dev libtomlplusplus-dev \
+    qt6-base-dev libgl1-mesa-dev libsdl2-dev libsdl2-image-dev \
+    libsdl2-ttf-dev libsdl2-mixer-dev</pre></div>
+        </div></li>
+        <li><div>
+          <p>Compilá e instalá libSDL2pp 0.18.1 (no está en <code>apt</code>):</p>
+          <div class="cmd"><pre>git clone --depth 1 --branch 0.18.1 https://github.com/libSDL2pp/libSDL2pp.git
+cmake -S libSDL2pp -B libSDL2pp/build -DCMAKE_BUILD_TYPE=Release \
+    -DSDL2PP_WITH_IMAGE=ON -DSDL2PP_WITH_TTF=ON -DSDL2PP_WITH_MIXER=ON
+cmake --build libSDL2pp/build --parallel 4
+sudo cmake --install libSDL2pp/build
+sudo ldconfig</pre></div>
+        </div></li>
+        <li><div>
+          <p>Desde la carpeta del proyecto, compilá y corré los tests:</p>
+          <div class="cmd"><pre>make            <span class="c"># compila en Debug, con los tests, en build/</span>
+make test       <span class="c"># corre todos los tests</span></pre></div>
+        </div></li>
+        <li><div>
+          <p>Ejecutá los programas <strong>desde la carpeta del proyecto</strong>:</p>
+          <div class="cmd"><pre>./build/server 8080
+./build/stardew_launcher
+./build/stardew_editor</pre></div>
+          <p>Compilado así, usa las carpetas del repositorio: <code>config/world.toml</code>, <code>maps/</code> y <code>saves/</code> (esta última, relativa a la carpeta desde donde se abre el servidor).</p>
+        </div></li>
+      </ol>
+
+      <h3>Compilar solo una parte</h3>
+      <p>Tres opciones de CMake, todas encendidas por defecto, eligen qué programas se compilan. Sin el launcher ni el editor no hace falta Qt; sin el cliente ni el launcher no hace falta SDL.</p>
+      <div class="cmd"><pre>cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON \
+    -DBUILD_CLIENT=OFF -DBUILD_LAUNCHER=OFF -DBUILD_EDITOR=OFF
+cmake --build build --parallel 4</pre></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>make</code></td><td>Compila en Debug, incluidos los tests.</td></tr>
+            <tr><td><code>make build JOBS=4</code></td><td>Compila con cuatro procesos en paralelo.</td></tr>
+            <tr><td><code>make test</code></td><td>Compila y corre todos los tests. Necesitan libre el puerto TCP 18080.</td></tr>
+            <tr><td><code>make valgrind</code></td><td>Revisa la memoria de los tests con Valgrind.</td></tr>
+            <tr><td><code>make clean</code></td><td>Borra lo compilado y conserva la configuración.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="configuracion">
+      <p class="sec-num">Capítulo 5</p>
+      <h2 class="sec">Configuración</h2>
+      <p class="sec-intro">No hace falta configurar nada para jugar. Este capítulo es para quien quiera cambiar las reglas.</p>
+
+      <p>Las imágenes, sonidos y fuentes los copia el instalador. Si falta esa carpeta, el launcher no abre y avisa <em>«No se encontraron los assets del juego en …»</em>: volvé a correr <code>./install.sh</code>.</p>
+
+      <h3>El archivo world.toml</h3>
+      <p>Está en <code>~/.config/stardew-valley/world.toml</code> (o en <code>config/world.toml</code> si compilaste a mano). Es texto: se edita con cualquier editor. El servidor lo lee al arrancar, así que <strong>después de cambiarlo hay que cerrar y volver a abrir el servidor</strong>. Si un valor no es válido, el servidor no arranca y dice cuál es.</p>
+
+      <h4>[world]: el mundo y los jugadores</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Clave</th><th>Valor original</th><th>Qué cambia</th></tr></thead>
+          <tbody>
+            <tr><td><code>max_players</code></td><td class="num">4</td><td>Jugadores por partida.</td></tr>
+            <tr><td><code>player_speed</code></td><td class="num">2.0</td><td>Velocidad al caminar, en casillas por segundo.</td></tr>
+            <tr><td><code>player_width</code>, <code>player_height</code></td><td class="num">0.6</td><td>Tamaño del cuerpo del jugador, en casillas.</td></tr>
+            <tr><td><code>day_speed</code></td><td class="num">"medio"</td><td>Duración de un día: <code>"lento"</code> 28 minutos reales, <code>"medio"</code> 14 y <code>"rapido"</code> 7.</td></tr>
+            <tr><td><code>max_energy</code></td><td class="num">100</td><td>Energía máxima.</td></tr>
+            <tr><td><code>max_health</code></td><td class="num">100</td><td>Vida máxima.</td></tr>
+            <tr><td><code>beds_enabled</code></td><td class="num">true</td><td>Si la cama sirve para recuperarse al dormir.</td></tr>
+            <tr><td><code>vampires_enabled</code>, <code>skulls_enabled</code>, <code>traps_enabled</code></td><td class="num">true</td><td>Si aparecen vampiros, la calavera de fuego y las trampas en la mazmorra.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>[combat]: vida y daño en la mazmorra</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Clave</th><th>Valor original</th></tr></thead>
+          <tbody>
+            <tr><td><code>sword_damage</code> (daño de tu espada)</td><td class="num">10</td></tr>
+            <tr><td><code>skeleton_health</code> / <code>skeleton_damage</code></td><td class="num">30 / 10</td></tr>
+            <tr><td><code>orc_health</code> / <code>orc_damage</code></td><td class="num">40 / 12</td></tr>
+            <tr><td><code>vampire_health</code></td><td class="num">30</td></tr>
+            <tr><td><code>vampire_female_damage</code> / <code>vampire_male_damage</code></td><td class="num">10 / 15</td></tr>
+            <tr><td><code>skull_flame_damage</code>, <code>spike_damage</code>, <code>wall_flame_damage</code></td><td class="num">10</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>[economy]: oro y precios</h4>
+      <ul>
+        <li><code>max_initial_gold = 100</code>: cada jugador empieza con una cantidad de oro al azar entre 0 y este valor.</li>
+        <li><code>[economy.player_buys]</code>: lo que cuesta cada cosa en las tiendas. Por ejemplo <code>semilla_frutilla = 12</code>, <code>cofre = 50</code>, <code>chimenea = 250</code>.</li>
+        <li><code>[economy.player_sells]</code>: lo que te pagan por cada producto de calidad base. Por ejemplo <code>calabaza = 50</code>, <code>orbe_oro = 80</code>. Una calidad mejor paga más.</li>
+        <li><code>[economy.animals]</code>: <code>vaca = 80</code> y <code>gallina = 20</code>. Se compran y se venden al mismo precio.</li>
+      </ul>
+
+      <div class="cmd"><pre><span class="c"># ejemplo: días más cortos y espada más fuerte</span>
+[world]
+day_speed = "rapido"
+
+[combat]
+sword_damage = 20</pre></div>
+
+      <div class="note">
+        <span class="note-title">Partidas guardadas</span>
+        <p>Una partida nueva usa los valores que tenga el archivo en ese momento. Una partida guardada conserva los de <code>[world]</code> y <code>[combat]</code> con los que se creó. Los precios se leen siempre del archivo actual.</p>
+      </div>
+
+      <h3>Otras carpetas</h3>
+      <ul>
+        <li><strong>Mapas:</strong> cada archivo <code>.toml</code> de <code>~/.config/stardew-valley/maps</code> es un mundo que se puede elegir al crear una partida. Los crea el <a href="#editor">editor</a>.</li>
+        <li><strong>Partidas guardadas:</strong> <code>~/.config/stardew-valley/saves</code>. No hace falta tocarlas.</li>
+        <li><strong>Identidad:</strong> la primera vez que te conectás con un nombre de usuario se crea <code>~/.config/stardew-valley/identities/&lt;usuario&gt;.id</code>. Con ese archivo el servidor te reconoce y te muestra tus partidas. Para retomar tus partidas desde otra computadora, copiá ese archivo a la misma carpeta de la otra computadora.</li>
+      </ul>
+    </section>
+
+    <!-- 6 -->
+    <section id="servidor">
+      <p class="sec-num">Capítulo 6</p>
+      <h2 class="sec">El servidor</h2>
+      <p class="sec-intro">Una sola persona lo abre. Todos los jugadores se conectan a él.</p>
+
+      <h3>Levantarlo</h3>
+      <div class="cmd"><pre>stardew_server 8080</pre></div>
+      <p>El número es el <strong>puerto</strong>: cualquier número libre entre 1 y 65535. Los jugadores lo escriben al conectarse; el launcher propone 8080.</p>
+      <p>Dejá esa terminal abierta mientras se juega. Para cerrar el servidor, escribí <kbd>q</kbd> y apretá <kbd>Enter</kbd> en esa terminal.</p>
+
+      <h3>Argumentos opcionales</h3>
+      <div class="cmd"><pre>stardew_server &lt;puerto&gt; [carpeta-de-mapas] [carpeta-de-partidas]</pre></div>
+      <p>Por defecto usa las carpetas de la instalación. Sirve, por ejemplo, para probar mapas de otra carpeta sin mezclarlos con los tuyos.</p>
+
+      <h3>Qué se guarda y cuándo</h3>
+      <ul>
+        <li>Varias partidas pueden jugarse a la vez en el mismo servidor.</li>
+        <li>Cada partida se guarda en disco <strong>cada vez que termina un día</strong> en el juego, y cuando se gana.</li>
+        <li>Al arrancar, el servidor vuelve a cargar todas las partidas guardadas.</li>
+        <li>Mientras el servidor sigue abierto, un jugador que cerró el juego puede volver a entrar con <em>Retomar</em> y encuentra todo como lo dejó.</li>
+      </ul>
+      <div class="note warn">
+        <span class="note-title">Cerrar el servidor a mitad del día</span>
+        <p>Se pierde lo que pasó desde el último amanecer: al abrirlo de nuevo, cada partida vuelve a como estaba cuando terminó su último día.</p>
+      </div>
+
+      <h3>Jugar desde varias computadoras</h3>
+      <ol>
+        <li>En la computadora del servidor, averiguá su dirección IP en la red local con <code>hostname -I</code> (por ejemplo <code>192.168.0.15</code>).</li>
+        <li>En las otras, abrí el juego con esa dirección y el puerto: <code>stardew_launcher 192.168.0.15 8080</code>. También se pueden escribir en la pantalla de conexión.</li>
+        <li>Si no conecta, revisá que el firewall de la computadora del servidor deje entrar conexiones a ese puerto.</li>
+      </ol>
+    </section>
+
+    <!-- 7 -->
+    <section id="launcher">
+      <p class="sec-num">Capítulo 7</p>
+      <h2 class="sec">Entrar a una partida</h2>
+      <p class="sec-intro">El launcher es la ventana que se abre antes del juego.</p>
+
+      <h3>Abrirlo</h3>
+      <div class="cmd"><pre>stardew_launcher                        <span class="c"># se conecta a localhost, puerto 8080</span>
+stardew_launcher 192.168.0.15 8080      <span class="c"># a otro servidor</span>
+stardew_launcher --demo                 <span class="c"># sin servidor, para recorrer las pantallas</span></pre></div>
+      <p>El menú tiene cuatro botones: <strong>NEW</strong> (nueva partida), <strong>JOIN</strong> (unirse con un código), <strong>LOAD</strong> (retomar una partida guardada) y <strong>EXIT</strong> (salir).</p>
+
+      <h3>Conectarse</h3>
+      <p>La primera vez que elegís una opción, el launcher pide los datos del servidor:</p>
+      <ul>
+        <li><strong>Nombre de usuario:</strong> de 1 a 16 letras sin tilde, números o <code>_</code>. Es tu identidad: con este nombre retomás tus partidas y los demás te escriben mensajes privados en el chat.</li>
+        <li><strong>Servidor</strong> y <strong>Puerto:</strong> vienen completos con lo que pusiste al abrir el launcher.</li>
+      </ul>
+      <figure class="shot narrow">
+        <div class="frame"><img src="img/launcher_conexion.png" alt="Pantalla Conectarse al servidor con los campos Nombre de usuario, Servidor y Puerto" width="1024" height="720" loading="lazy"></div>
+        <figcaption><b>Conectarse al servidor.</b> Escribí tu usuario y tocá <em>Conectar</em>.</figcaption>
+      </figure>
+
+      <h3>Nueva partida</h3>
+      <ol>
+        <li>Escribí el <strong>nombre de la partida</strong>: de 1 a 24 caracteres entre letras (con tildes y ñ), números, espacios, guiones y apóstrofos.</li>
+        <li><strong>Elegí un mundo</strong> de la lista. Son los mapas de la carpeta del servidor, incluidos los que hagas con el editor.</li>
+        <li>Tocá <strong>Siguiente: personaje</strong>.</li>
+      </ol>
+      <figure class="shot narrow">
+        <div class="frame"><img src="img/launcher_nueva_partida.png" alt="Pantalla Nueva partida con el nombre Granja del Sol y la lista de mundos" width="1024" height="720" loading="lazy"></div>
+        <figcaption><b>Nueva partida.</b> El mundo elegido queda resaltado.</figcaption>
+      </figure>
+
+      <h3>Crear tu personaje</h3>
+      <p>Poné un <strong>nombre</strong> (de 1 a 16 caracteres; es el que ven los demás arriba de tu personaje) y elegí con las flechas el color de <strong>piel</strong>, el <strong>peinado</strong> (corto, colita, puntas o rulos), el color de <strong>pelo</strong>, de <strong>remera</strong> y de <strong>pantalón</strong>. El dibujo de la izquierda muestra cómo vas quedando. <strong>Aleatorio</strong> elige todo al azar.</p>
+      <p>Al tocar <strong>Continuar</strong> se crea la partida, el launcher se cierra y se abre la ventana del juego. Tu personaje empieza en la granja, abajo de la cabaña.</p>
+      <figure class="shot narrow">
+        <div class="frame"><img src="img/launcher_personaje.png" alt="Pantalla Crear personaje con la vista previa y los selectores de piel, peinado, pelo, remera y pantalón" width="1024" height="720" loading="lazy"></div>
+        <figcaption><b>Crear personaje.</b> Abajo se ve la partida y el mundo que elegiste.</figcaption>
+      </figure>
+
+      <h3>Unirse a la partida de otro</h3>
+      <ol>
+        <li>Pedile el <strong>código de la partida</strong> a quien la creó. Lo ve en el título de la ventana del juego y en el botón <em>MENU</em>.</li>
+        <li>En el menú elegí <strong>JOIN</strong>, escribí el código (no importan mayúsculas o minúsculas) y tocá <strong>Buscar partida</strong>.</li>
+        <li>Si la partida existe y tiene lugar, seguí a la pantalla del personaje. Al unirte no se elige mundo: jugás en el de quien la creó.</li>
+      </ol>
+      <p>Una partida admite hasta 4 jugadores (se cambia con <code>max_players</code>).</p>
+
+      <h3>Retomar una partida</h3>
+      <p>Con <strong>LOAD</strong> aparece la lista de tus partidas: nombre de la partida, tu personaje con su dibujo y si es multijugador. Tocá una para volver a entrar con el mismo personaje, inventario y lugar donde estabas.</p>
+      <p>Solo aparecen las partidas de tu identidad: el mismo nombre de usuario en la misma computadora (ver <a href="#configuracion">Identidad</a>). Funciona aunque quien creó la partida no esté conectado.</p>
+
+      <h3>Modo demostración</h3>
+      <p><code>stardew_launcher --demo</code> recorre las pantallas sin servidor, con datos de prueba que se pierden al cerrar: el código <code>VALLE1</code> encuentra una partida, y los usuarios <code>Juanceto01</code> y <code>Juanceto03</code> tienen partidas para retomar. En este modo no se abre el juego.</p>
+    </section>
+
+    <!-- 8 -->
+    <section id="jugar">
+      <p class="sec-num">Capítulo 8</p>
+      <h2 class="sec">Cómo se juega</h2>
+      <p class="sec-intro">Cultivá, criá animales, comerciá en el pueblo, explorá la mazmorra y completá el centro comunitario para ganar.</p>
+
+      <h3>La pantalla</h3>
+      <figure class="shot">
+        <div class="frame"><img src="img/juego_granja.png" alt="La granja al empezar: la cabaña, el pozo, el camino, el reloj arriba a la derecha, las barras de vida y energía y el inventario abajo" width="800" height="600" loading="lazy"></div>
+        <figcaption><b>La granja al empezar el día 1.</b> Arriba a la derecha el reloj y el oro; abajo el inventario y las barras.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Parte</th><th>Dónde</th><th>Qué muestra</th></tr></thead>
+          <tbody>
+            <tr><td>Reloj</td><td>Arriba a la derecha</td><td>La hora, el día y tu oro. El cielo del reloj cambia con la hora.</td></tr>
+            <tr><td>Botones <strong>Mapa</strong> y <strong>MENU</strong></td><td>Arriba a la derecha</td><td>Abren el mapa general y el menú.</td></tr>
+            <tr><td>Barras <strong>V</strong> y <strong>E</strong></td><td>Abajo a la derecha</td><td>Tu vida (verde) y tu energía (naranja). Titilan en rojo cuando la vida baja del 20 % o la energía del 10 %.</td></tr>
+            <tr><td>Inventario</td><td>Abajo al centro</td><td>Tus 9 casilleros. El de borde rojo es lo que tenés en la mano. Empezás con pico, regadera, pala, espada y una cama.</td></tr>
+            <tr><td>Botón <strong>Chat</strong></td><td>Abajo a la izquierda</td><td>Abre el chat. Titila en verde y muestra la cantidad cuando llegan mensajes sin leer.</td></tr>
+            <tr><td>Avisos</td><td>Arriba del inventario</td><td>Mensajes cortos como «Inventario lleno». Duran unos segundos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Controles</h3>
+      <p>Con <kbd>H</kbd> se abre en cualquier momento el panel con todos los controles. Se cierra con <kbd>H</kbd>, <kbd>Esc</kbd> o un clic.</p>
+      <figure class="shot">
+        <div class="frame"><img src="img/juego_controles.png" alt="Panel de controles del juego" width="800" height="600" loading="lazy"></div>
+        <figcaption><b>Panel de controles</b> (tecla H).</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Para…</th><th>Usá</th></tr></thead>
+          <tbody>
+            <tr><td>Moverte</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o las flechas</td></tr>
+            <tr><td>Elegir qué tenés en la mano</td><td><kbd>1</kbd> a <kbd>9</kbd></td></tr>
+            <tr><td>Usar lo que tenés en la mano: cavar, regar, plantar, picar, atacar, colocar un mueble</td><td>Clic izquierdo en la casilla</td></tr>
+            <tr><td>Cosechar un cultivo maduro</td><td>Clic izquierdo sobre el cultivo</td></tr>
+            <tr><td>Hablar con un comerciante o con el centro comunitario</td><td>Clic izquierdo sobre él</td></tr>
+            <tr><td>Regalarle algo a otro jugador</td><td>Elegí el objeto y hacé clic izquierdo sobre el jugador</td></tr>
+            <tr><td>Ordeñar, juntar huevos o abrir un cofre</td><td>Clic derecho sobre el animal o el cofre</td></tr>
+            <tr><td>Abrir el chat y enviar un mensaje</td><td><kbd>Enter</kbd></td></tr>
+            <tr><td>Ver el mapa general</td><td><kbd>M</kbd> o el botón <strong>Mapa</strong></td></tr>
+            <tr><td>Cerrar el chat, un cofre o la ayuda</td><td><kbd>Esc</kbd></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p>Casi todo lo que se hace con un clic necesita que estés <strong>al lado</strong> de la casilla: a una casilla de distancia o menos.</p>
+      </div>
+
+      <h3>La granja</h3>
+      <p>Es donde empezás: tu cabaña, tus animales y la tierra para cultivar.</p>
+      <h4>Cultivar</h4>
+      <ol>
+        <li>Elegí la <strong>pala</strong> y hacé clic en una casilla de pasto para preparar la tierra.</li>
+        <li>Elegí una <strong>semilla</strong> y hacé clic en la tierra preparada.</li>
+        <li>Elegí la <strong>regadera</strong> y regá cada vez que aparezca un <strong>!</strong> amarillo sobre el cultivo.</li>
+        <li>Cuando se ve el fruto, está maduro: hacé clic sobre él para cosecharlo.</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cultivo</th><th>Días para madurar</th><th>Riegos por día</th></tr></thead>
+          <tbody>
+            <tr><td>Cebolla de verdeo</td><td class="num">2</td><td class="num">3</td></tr>
+            <tr><td>Papa</td><td class="num">3</td><td class="num">2</td></tr>
+            <tr><td>Frutilla (vuelve a dar fruto a los 2 días)</td><td class="num">4</td><td class="num">2</td></tr>
+            <tr><td>Zapallo</td><td class="num">7</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>Calidad</h4>
+      <p>Lo cosechado tiene una calidad, marcada en su casillero. Sube si regás a tiempo y cosechás el mismo día que madura, apenas amanece. Una calidad mejor se vende más cara.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Marca en el casillero</th><th>Calidad</th><th>En el chat</th></tr></thead>
+          <tbody>
+            <tr><td>Sin marca</td><td>Base</td><td><code>base</code></td></tr>
+            <tr><td>Estrella plateada</td><td>Buena</td><td><code>buena</code></td></tr>
+            <tr><td>Estrella dorada</td><td>Excelente</td><td><code>excelente</code></td></tr>
+            <tr><td>Estrella violeta</td><td>Increíble</td><td><code>increible</code></td></tr>
+            <tr><td>Contorno blanco</td><td>Perfecta</td><td><code>perfecta</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>Animales</h4>
+      <p>Las vacas y gallinas se compran a Marnie, en el pueblo. Cuando un animal tiene su producto listo, aparece un globito con la leche o el huevo: hacé <strong>clic derecho</strong> sobre él para juntarlo. La granja admite hasta 5 vacas y 10 gallinas.</p>
+      <h4>Cama, muebles y cofres</h4>
+      <p>La cama viene en tu inventario: colocala para poder dormir. Con una cama, un mueble o un cofre en la mano se ve un recuadro blanco donde se va a poner; hacé clic para colocarlo. La cama ocupa <strong>dos casillas</strong>. En un cofre abierto, un clic en un casillero mueve todo y un clic derecho mueve de a uno.</p>
+
+      <h3>El pueblo</h3>
+      <p>Se llega por el camino que sale de la granja (en el mapa general figura como «Al pueblo»). Ahí están los comerciantes, el centro comunitario y la entrada a la mazmorra.</p>
+      <p>Para comprar o vender, hacé <strong>clic sobre el comerciante</strong> y escribí en el chat:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>/consultar_catalogo</code></td><td>Muestra qué vende y qué compra, con los precios.</td></tr>
+            <tr><td><code>/comprar &lt;producto&gt; &lt;cantidad&gt;</code></td><td>Compra. Ejemplo: <code>/comprar semilla_cebolla 5</code></td></tr>
+            <tr><td><code>/vender &lt;producto&gt; &lt;cantidad&gt; [calidad]</code></td><td>Vende. Ejemplo: <code>/vender frutilla 3 excelente</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Comerciante</th><th>Vende</th><th>Compra</th></tr></thead>
+          <tbody>
+            <tr><td>Pierre</td><td>Semillas</td><td>Cultivos, leche y huevos</td></tr>
+            <tr><td>Clint</td><td>—</td><td>Minerales</td></tr>
+            <tr><td>Marnie</td><td>Vacas y gallinas</td><td>Vacas y gallinas</td></tr>
+            <tr><td>Robin</td><td>Cofres y muebles (cambian cada día)</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Los productos se escriben sin tildes y con guion bajo: <code>semilla_frutilla</code>, <code>semilla_cebolla</code>, <code>semilla_papa</code>, <code>semilla_calabaza</code>, <code>frutilla</code>, <code>cebolla</code>, <code>papa</code>, <code>calabaza</code>, <code>leche</code>, <code>huevo</code>, <code>orbe_carbon</code>, <code>orbe_lapislazuli</code>, <code>orbe_plata</code>, <code>orbe_oro</code>, <code>cofre</code>, <code>vaca</code>, <code>gallina</code>. El catálogo de Marnie también muestra cuánto lugar queda en la granja.</p>
+
+      <h4>El centro comunitario: cómo se gana</h4>
+      <p>El juego se gana completando las donaciones del centro comunitario. Hacé clic sobre él y usá:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>/consultar_bundles</code></td><td>Muestra qué falta donar.</td></tr>
+            <tr><td><code>/donar &lt;producto&gt; &lt;cantidad&gt; [calidad]</code></td><td>Dona productos.</td></tr>
+            <tr><td><code>/donar oro &lt;cantidad&gt;</code></td><td>Dona oro.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="shot">
+        <div class="frame"><img src="img/juego_victoria.png" alt="Cartel de victoria: Felicitaciones, completaron el centro comunitario y terminaron el juego" width="800" height="600" loading="lazy"></div>
+        <figcaption><b>Victoria.</b> Le aparece a todos los jugadores de la partida.</figcaption>
+      </figure>
+
+      <h3>La mazmorra</h3>
+      <p>Se entra por el <strong>portón de piedra</strong> del pueblo. Es oscura: se ve alrededor tuyo y de las antorchas. Cada piso tiene una escalera al siguiente y una salida; son 10 pisos.</p>
+      <ul>
+        <li><strong>Minar:</strong> con el <strong>pico</strong>, hacé clic sobre una roca y esperá a que se llene la barra verde. Carbón tarda 2 s, lapislázuli 3,5 s, plata 5 s y oro 7 s. El oro aparece desde el piso 5. Los minerales se le venden a Clint.</li>
+        <li><strong>Pelear:</strong> con la <strong>espada</strong>, hacé clic sobre el enemigo. Esqueletos y orcos te atacan si estás al lado; los vampiros se mueven por el piso.</li>
+        <li><strong>Cuidado con</strong> la calavera que tira llamas, los pinches que salen del piso y los lanzallamas de las paredes.</li>
+        <li><strong>Cofres dorados:</strong> en algunos pisos hay cofres con oro. Hacé clic sobre ellos para abrirlos.</li>
+      </ul>
+
+      <h3>El día</h3>
+      <p>Cada día va de las <strong>6:00 a las 2:00</strong>, y la pantalla se oscurece a medida que pasa la hora.</p>
+      <ul>
+        <li><strong>Medianoche:</strong> un aviso te recuerda volver a la cama.</li>
+        <li><strong>Fin del día:</strong> a las 2:00 aparece el cartel de fin de día con el botón <strong>CONTINUAR</strong>. El día siguiente empieza cuando lo confirman todos los jugadores conectados. Si todos están desmayados, el día termina antes.</li>
+        <li><strong>Dormir en tu cama:</strong> si estás sobre ella a las 2:00, empezás el día siguiente con vida y energía completas; si no, con la mitad. Arriba aparece «Estas sobre una cama» mientras estás parado en ella.</li>
+        <li><strong>Energía baja:</strong> con menos del 10 % caminás a mitad de velocidad. Si se termina, aparece «TE DESMAYASTE» y no podés hacer nada hasta el día siguiente.</li>
+        <li><strong>Vida:</strong> si llega a cero, aparece «TE HAS MUERTO» y también esperás al día siguiente. En los dos casos empezás con la mitad de la vida y la energía.</li>
+      </ul>
+
+      <h3>Jugar con otros</h3>
+      <ul>
+        <li><strong>Chat:</strong> <kbd>Enter</kbd>, escribí y <kbd>Enter</kbd> otra vez. Para un mensaje privado empezá con <code>@usuario</code>, o elegí al jugador en la lista de la izquierda del chat.</li>
+        <li><strong>Regalos:</strong> elegí el objeto y hacé clic sobre otro jugador que esté al lado. Le aparece un cartel para <strong>Aceptar</strong> o <strong>Rechazar</strong>.</li>
+        <li><strong>Mapa general</strong> (<kbd>M</kbd>): la granja, el pueblo y cada piso de la mazmorra, con los jugadores en tiempo real (vos en rojo, los demás en azul). Las pestañas cambian de zona y muestran cuántos jugadores hay en cada una; un clic en un jugador de la lista lleva a su zona.</li>
+      </ul>
+      <figure class="shot">
+        <div class="frame"><img src="img/juego_mapa_general.png" alt="Mapa general de la granja con las pestañas Granja, Pueblo y Mazmorra y la lista de jugadores" width="800" height="600" loading="lazy"></div>
+        <figcaption><b>Mapa general.</b> Se ven la casa, el camino «Al pueblo» y dónde está cada jugador.</figcaption>
+      </figure>
+
+      <h3>El menú</h3>
+      <p>El botón <strong>MENU</strong>, arriba a la derecha, tiene:</p>
+      <ul>
+        <li>el volumen de la música y el de los efectos;</li>
+        <li>el <strong>código de la partida</strong> para invitar a otros (está oculto hasta que lo tocás);</li>
+        <li><strong>Salir del juego</strong>.</li>
+      </ul>
+
+      <h3>Trucos para probar</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Truco</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>G</kbd></td><td>Da semillas de frutilla.</td></tr>
+            <tr><td><code>/oro &lt;cantidad&gt;</code></td><td>Suma (o resta, con un número negativo) oro.</td></tr>
+            <tr><td><code>/cuidar_animales</code></td><td>Junta los productos de todos los animales.</td></tr>
+            <tr><td><code>/completar_bundle &lt;cultivos | metales | animales | pelea | dinero&gt;</code></td><td>Completa una parte del centro comunitario.</td></tr>
+            <tr><td><code>/completar_bundles</code></td><td>Completa todo el centro comunitario y gana la partida.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section id="editor">
+      <p class="sec-num">Capítulo 9</p>
+      <h2 class="sec">Editor de mapas</h2>
+      <p class="sec-intro">Para crear mundos nuevos o cambiar los que existen. No necesita el servidor.</p>
+
+      <div class="cmd"><pre>stardew_editor</pre></div>
+
+      <h3>Las partes de la ventana</h3>
+      <ul>
+        <li><strong>Nombre del mundo:</strong> el que ven los jugadores al crear una partida. De 1 a 24 caracteres entre letras (con tildes y ñ), números, espacio, guion y apóstrofo.</li>
+        <li><strong>Zona:</strong> la granja, el pueblo o uno de los 10 niveles de la mazmorra. Al entrar a la mazmorra se llega al nivel 1.</li>
+        <li><strong>Pincel:</strong> la paleta con las casillas que admite la zona elegida.</li>
+        <li><strong>Problemas:</strong> lo que le falta al mapa para poder guardarse. Se actualiza mientras pintás; con un clic en un problema vas a su zona.</li>
+        <li><strong>La grilla:</strong> el mapa de la zona, dibujado con las mismas imágenes del juego.</li>
+      </ul>
+
+      <h3>Crear un mundo paso a paso</h3>
+      <ol class="steps">
+        <li><div><p><strong>Archivo → Nuevo.</strong> Empieza con la granja y el pueblo de 40 × 30 casillas y cada nivel de la mazmorra de 30 × 20. Para partir de uno existente, usá <strong>Archivo → Abrir</strong>.</p></div></li>
+        <li><div><p><strong>Escribí el nombre del mundo.</strong></p></div></li>
+        <li><div><p><strong>Pintá cada zona.</strong> Elegí la zona y un pincel, y hacé clic o arrastrá con el botón izquierdo. Con <kbd>Shift</kbd> apretado, arrastrar marca un rectángulo que se pinta entero al soltar.</p></div></li>
+        <li><div><p><strong>Poné los edificios</strong> (ver abajo) hasta que la lista de problemas quede vacía.</p></div></li>
+        <li><div><p><strong>Archivo → Guardar como.</strong> Propone <code>&lt;nombre-del-mundo&gt;.toml</code> en la carpeta de mapas del juego. Guardalo ahí.</p></div></li>
+        <li><div><p><strong>Usalo:</strong> el servidor lo ofrece enseguida en <em>Nueva partida</em>, sin reiniciarlo.</p></div></li>
+      </ol>
+      <p><strong>Deshacer</strong> (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) y <strong>Rehacer</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) van de a un trazo entero. Si hay cambios sin guardar, Nuevo, Abrir y cerrar la ventana preguntan si guardarlos.</p>
+
+      <h3>Edificios</h3>
+      <p>Un edificio es una sola pieza, dibujada del tamaño que tiene en el juego.</p>
+      <ul>
+        <li>Al elegirlo en el pincel, su silueta sigue al mouse. Se pone al soltar el botón.</li>
+        <li>La silueta se ve <strong>roja</strong> si no entra: el dibujo entero tiene que quedar dentro de la zona, sin tapar otro edificio, una salida ni la entrada a la mazmorra.</li>
+        <li>Cada zona tiene uno solo de cada edificio: ponerlo de nuevo lo mueve. Uno que ya está en el mapa también se mueve arrastrándolo.</li>
+        <li>Marnie, Clint, Pierre y Robin se dibujan parados delante de su puerta. En el juego se les habla desde la casilla de abajo de la puerta.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Edificio</th><th>Ancho × alto (casillas)</th></tr></thead>
+          <tbody>
+            <tr><td>Cabaña</td><td class="num">4 × 4</td></tr>
+            <tr><td>Marnie, Robin</td><td class="num">5 × 4</td></tr>
+            <tr><td>Clint</td><td class="num">3 × 4</td></tr>
+            <tr><td>Pierre, Centro comunitario</td><td class="num">5 × 5</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Qué necesita un mapa para guardarse</h3>
+      <p>Un mapa con problemas no se guarda: el mensaje los lista todos. El servidor revisa lo mismo al cargarlo.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Zona</th><th>Regla</th></tr></thead>
+          <tbody>
+            <tr><td>Nombre</td><td>Válido según la regla de arriba.</td></tr>
+            <tr><td>Granja</td><td>Una sola cabaña y al menos una salida al pueblo. La casilla de abajo de la cabaña se tiene que poder caminar, y desde ahí se tiene que llegar caminando a una salida.</td></tr>
+            <tr><td>Pueblo</td><td>Uno de cada uno: Marnie, Clint, Pierre, Robin, centro comunitario y entrada a la mazmorra. Al menos una salida a la granja.</td></tr>
+            <tr><td>Mazmorra</td><td>10 niveles, cada uno con al menos una salida. Del 1 al 9, una sola escalera al nivel siguiente; el 10 no tiene.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>El nombre del archivo también tiene una regla: de 1 a 32 letras sin tilde, números, <code>-</code> o <code>_</code>, terminado en <code>.toml</code>. Ese nombre identifica al mundo en el servidor.</p>
+
+      <h3>Las casillas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Letra</th><th>Casilla</th><th>Zona</th><th>Se camina</th></tr></thead>
+          <tbody>
+            <tr><td><code>g</code></td><td>Pasto (en la granja se puede cultivar)</td><td>granja, pueblo</td><td>sí</td></tr>
+            <tr><td><code>.</code></td><td>Camino</td><td>granja, pueblo</td><td>sí</td></tr>
+            <tr><td><code>*</code></td><td>Flor</td><td>granja, pueblo</td><td>sí</td></tr>
+            <tr><td><code>=</code></td><td>Puente</td><td>granja, pueblo</td><td>sí</td></tr>
+            <tr><td><code>~</code></td><td>Agua</td><td>granja, pueblo</td><td>no</td></tr>
+            <tr><td><code>o</code> <code>t</code> <code>r</code> <code>f</code> <code>w</code> <code>b</code></td><td>Obstáculo, árbol, roca, cerco, pozo, arbusto</td><td>granja, pueblo</td><td>no</td></tr>
+            <tr><td><code>H</code></td><td>Cabaña</td><td>granja</td><td>no</td></tr>
+            <tr><td><code>&gt;</code></td><td>Salida al pueblo</td><td>granja</td><td>sí</td></tr>
+            <tr><td><code>M</code> <code>C</code> <code>P</code> <code>R</code></td><td>Marnie, Clint, Pierre, Robin</td><td>pueblo</td><td>no</td></tr>
+            <tr><td><code>U</code></td><td>Centro comunitario</td><td>pueblo</td><td>no</td></tr>
+            <tr><td><code>E</code></td><td>Entrada a la mazmorra</td><td>pueblo</td><td>sí</td></tr>
+            <tr><td><code>&lt;</code></td><td>Salida a la granja</td><td>pueblo</td><td>sí</td></tr>
+            <tr><td><code>_</code></td><td>Suelo</td><td>mazmorra</td><td>sí</td></tr>
+            <tr><td><code>#</code></td><td>Pared</td><td>mazmorra</td><td>no</td></tr>
+            <tr><td><code>S</code></td><td>Escalera al nivel siguiente</td><td>mazmorra</td><td>sí</td></tr>
+            <tr><td><code>X</code></td><td>Salida de la mazmorra</td><td>mazmorra</td><td>sí</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>El archivo por dentro</h3>
+      <p>Los mapas son archivos TOML que se pueden leer con cualquier editor de texto: una letra por casilla y una línea por fila. No hace falta tocarlos a mano, pero así se ven:</p>
+      <div class="cmd"><pre>version = 1
+name = 'Valle del Río'
+
+[farm]
+width = 40
+height = 30
+rows = [
+    'gggggggggggggggggggggg~~gggggggggggggggg',
+    <span class="c"># una cadena por fila, de arriba hacia abajo</span>
+]
+
+[town]
+<span class="c"># igual que la granja</span>
+
+[[dungeon]]
+<span class="c"># nivel 1; [[dungeon]] aparece 10 veces, en orden</span></pre></div>
+    </section>
+
+    <!-- 10 -->
+    <section id="problemas">
+      <p class="sec-num">Capítulo 10</p>
+      <h2 class="sec">Problemas frecuentes</h2>
+      <dl class="faq">
+        <dt>«stardew_server: command not found» después de instalar</dt>
+        <dd>La carpeta <code>~/.local/bin</code> no está en el PATH. Abrí una terminal nueva o seguí el paso 3 de la <a href="#instalacion">instalación</a>.</dd>
+
+        <dt>El instalador se detuvo en «Corriendo los tests»</dt>
+        <dd>Si un test falla no se instala nada, a propósito. Los tests usan el puerto 18080: cerrá cualquier programa que lo esté usando (por ejemplo otro servidor) y volvé a correr <code>./install.sh --sin-dependencias</code>.</dd>
+
+        <dt>El launcher no se conecta</dt>
+        <dd>Revisá que el servidor esté abierto, y que el servidor y el puerto escritos sean los mismos con los que se abrió. Si el servidor está en otra computadora, usá su IP (no <code>localhost</code>) y revisá el firewall.</dd>
+
+        <dt>El servidor no arranca: «Address already in use»</dt>
+        <dd>Ese puerto lo está usando otro programa, o un servidor anterior que sigue abierto. Usá otro puerto, por ejemplo <code>stardew_server 8081</code>, y escribí ese mismo en el launcher.</dd>
+
+        <dt>El servidor se cierra apenas arranca</dt>
+        <dd>Si el error habla de <code>world.toml</code>, hay un valor inválido en la configuración: el mensaje dice cuál. Además, el servidor espera la tecla <kbd>q</kbd> en su terminal: abrilo en una terminal propia, no en segundo plano.</dd>
+
+        <dt>«No se encontraron los assets del juego en …»</dt>
+        <dd>Falta la carpeta de imágenes y sonidos. Volvé a correr <code>./install.sh</code>.</dd>
+
+        <dt>Mi mapa no aparece en «Nueva partida»</dt>
+        <dd>Tiene que estar en la carpeta de mapas del servidor (<code>~/.config/stardew-valley/maps</code>) y su nombre de archivo tiene que seguir la regla del editor. El editor no guarda mapas con problemas, así que si se guardó, es válido.</dd>
+
+        <dt>No veo mis partidas en «Retomar»</dt>
+        <dd>Entrá con el mismo nombre de usuario y desde la misma computadora: las partidas se asocian a tu identidad. Si tu personaje sigue conectado en otra ventana, cerrala primero.</dd>
+
+        <dt>Al unirme dice que la partida está llena</dt>
+        <dd>La partida ya tiene el máximo de jugadores (4 por defecto, se cambia con <code>max_players</code> en <code>world.toml</code>).</dd>
+
+        <dt>Aparece «Conexión perdida» o «Partida detenida»</dt>
+        <dd>«Conexión perdida» indica que se cerró el servidor o se cortó la red. «Partida detenida» indica que el servidor no pudo guardar la partida: revisá que haya espacio en disco y permiso de escritura en <code>~/.config/stardew-valley/saves</code>.</dd>
+
+        <dt>En WSL no se abre ninguna ventana</dt>
+        <dd>Hace falta Windows 11 con WSLg. Actualizá WSL desde PowerShell con <code>wsl --update</code> y volvé a abrir la terminal de Ubuntu.</dd>
+      </dl>
+    </section>
+
+    <!-- 11 -->
+    <section id="desinstalar">
+      <p class="sec-num">Capítulo 11</p>
+      <h2 class="sec">Desinstalar</h2>
+      <p>Borrá los programas y los assets:</p>
+      <div class="cmd"><pre>rm ~/.local/bin/stardew_server ~/.local/bin/stardew_launcher ~/.local/bin/stardew_editor
+rm -rf ~/.local/share/stardew-valley</pre></div>
+      <div class="note warn">
+        <span class="note-title">Esto borra tus mapas y partidas</span>
+        <p>Borrá también la configuración solo si no querés conservar los mapas creados, las partidas guardadas ni tu identidad:</p>
+      </div>
+      <div class="cmd"><pre>rm -rf ~/.config/stardew-valley</pre></div>
+      <p>Las dependencias instaladas con <code>apt</code> y libSDL2pp quedan en el sistema, porque otros programas pueden usarlas.</p>
+    </section>
+  </main>
+</div>
+</div>
+
+<!-- ==================== Documentación técnica ==================== -->
+<div class="tec" id="documentacion-tecnica">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Documentación técnica · TP final</p>
+    <h1>Arquitectura de Stardew Valley</h1>
+    <p class="lead">Cómo está armado el proyecto: qué hilos corren en el servidor y en el cliente, cómo se comunican, qué viaja por la red byte a byte y qué guardan los archivos. Pensado para quien tenga que seguir desarrollándolo.</p>
+    <ul class="hero-facts">
+      <li>C++20</li>
+      <li>CMake 3.28</li>
+      <li>Sockets TCP bloqueantes</li>
+      <li>Qt 6.4 · SDL2 + libSDL2pp</li>
+      <li>toml++ 3.4</li>
+      <li>GoogleTest</li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#tec-vision">Visión general</a></li>
+      <li><a href="#tec-servidor">Servidor e hilos</a></li>
+      <li><a href="#tec-modelo">Modelo del juego</a></li>
+      <li><a href="#tec-secuencias">Comunicación entre hilos</a></li>
+      <li><a href="#tec-cliente">Cliente</a></li>
+      <li><a href="#tec-editor">Editor de mapas</a></li>
+      <li><a href="#tec-protocolo">Protocolo</a></li>
+      <li><a href="#tec-archivos">Formatos de archivo</a></li>
+      <li><a href="#tec-extender">Seguir desarrollando</a></li>
+    </ol>
+    <a class="toc-switch" href="#empezar">← Manual de usuario</a>
+  </nav>
+
+  <main>
+    <details class="toc-mobile">
+      <summary>Contenido</summary>
+      <ol>
+        <li><a href="#tec-vision">Visión general</a></li>
+        <li><a href="#tec-servidor">Servidor e hilos</a></li>
+        <li><a href="#tec-modelo">Modelo del juego</a></li>
+        <li><a href="#tec-secuencias">Comunicación entre hilos</a></li>
+        <li><a href="#tec-cliente">Cliente</a></li>
+        <li><a href="#tec-editor">Editor de mapas</a></li>
+        <li><a href="#tec-protocolo">Protocolo</a></li>
+        <li><a href="#tec-archivos">Formatos de archivo</a></li>
+        <li><a href="#tec-extender">Seguir desarrollando</a></li>
+      </ol>
+      <a class="toc-switch" href="#empezar">← Manual de usuario</a>
+    </details>
+
+    <!-- 1 -->
+    <section id="tec-vision">
+      <p class="sec-num">Capítulo 1</p>
+      <h2 class="sec">Visión general</h2>
+      <p class="sec-intro">Tres ejecutables y un protocolo binario sobre TCP. El servidor decide todo; los clientes muestran y piden.</p>
+
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+flowchart LR
+  subgraph PC["Computadora de cada jugador"]
+    L["stardew_launcher&lt;br/&gt;Qt: menú y lobby"] -->|"le pasa la conexión"| S["Cliente SDL&lt;br/&gt;mismo proceso"]
+  end
+  SV["stardew_server"]
+  L <-->|"TCP, fase de lobby"| SV
+  S <-->|"TCP, fase de juego"| SV
+  E["stardew_editor"] -->|"guarda"| M[("maps/*.toml")]
+  M -->|"WorldCatalog los lee"| SV
+  C[("world.toml")] -->|"al arrancar"| SV
+  SV <-->|"guarda al cambiar de día&lt;br/&gt;y carga al arrancar"| G[("saves/*.toml")]
+        </pre></div>
+        <figcaption><b>Procesos y archivos.</b> Cada jugador abre una sola conexión TCP: el launcher la usa para el lobby y, al entrar a la partida, se la entrega al cliente SDL dentro del mismo proceso.</figcaption>
+      </figure>
+
+      <div class="rules">
+        <div class="rule"><b>Servidor autoritativo</b><p>Movimiento, cultivos, combate, economía y tiempo se calculan en el servidor. El cliente SDL es <em>dummy</em>: manda pedidos y dibuja lo que recibe.</p></div>
+        <div class="rule"><b>Un hilo por partida</b><p>Cada partida tiene su <code>GameLoop</code>, el único hilo que toca su <code>World</code>. Por eso el modelo no tiene locks.</p></div>
+        <div class="rule"><b>Colas entre hilos</b><p>Los hilos solo se pasan datos con la <code>Queue</code> de la cátedra. El <code>GameLoop</code> y la interfaz usan siempre <code>try_push</code>/<code>try_pop</code>: nunca se bloquean.</p></div>
+        <div class="rule"><b>Modelo sin dependencias gráficas</b><p>El lobby, el modelo del editor y el del servidor no usan Qt ni SDL, así se prueban con GoogleTest sin pantalla.</p></div>
+      </div>
+
+      <h3>Carpetas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Carpeta</th><th>Contenido</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">common/</td><td>Lo que comparten cliente y servidor: <code>Socket</code>, <code>Thread</code> y <code>Queue</code> de la cátedra, <code>ProtocolBase</code> (codificación), los tipos del juego y los mensajes (<code>server_message.h</code>, <code>lobby_request.h</code>, <code>map_data.h</code>, <code>game_info.h</code>…).</td></tr>
+            <tr><td class="mono">server/network/</td><td><code>Acceptor</code>, <code>ClientHandler</code>, <code>ClientSession</code>, <code>ClientReceiver</code>, <code>ClientSender</code>, <code>SessionChannel</code>.</td></tr>
+            <tr><td class="mono">server/protocol/</td><td><code>ServerProtocol</code>, repartido en un archivo por tema (lobby, granja, chat, minería…).</td></tr>
+            <tr><td class="mono">server/matches/</td><td><code>MatchManager</code>, <code>Match</code> y el archivo de partida guardada.</td></tr>
+            <tr><td class="mono">server/game_loop/</td><td><code>GameLoop</code> (también repartido por tema) y <code>TickScheduler</code>.</td></tr>
+            <tr><td class="mono">server/commands/</td><td>Los comandos que los receptores encolan para el <code>GameLoop</code>.</td></tr>
+            <tr><td class="mono">server/</td><td>El modelo: <code>World</code> (en <code>world_*.cpp</code>), <code>Player</code>, <code>Inventory</code>, <code>Map</code>, <code>Soil</code>, <code>Market</code>, <code>FarmAnimals</code>, <code>CommunityCenter</code>, <code>GameClock</code>, la configuración y la carga de mundos.</td></tr>
+            <tr><td class="mono">client/network/</td><td><code>NetworkClient</code>: socket, dos hilos y dos colas. <code>ClientProtocol</code>.</td></tr>
+            <tr><td class="mono">client/lobby/</td><td>Contrato del lobby sin Qt: <code>LobbyClient</code>, <code>NetworkLobbyClient</code>, <code>FakeLobbyClient</code>, <code>LobbyWorker</code>, validaciones e identidad local.</td></tr>
+            <tr><td class="mono">client/qt/</td><td>El launcher: <code>LauncherWindow</code>, una clase por pantalla y los widgets.</td></tr>
+            <tr><td class="mono">client/sdl/</td><td>El juego: <code>GameSession</code> y sus estados, renderers, interfaz y sonido.</td></tr>
+            <tr><td class="mono">client/character/</td><td>Capas y colores del personaje, compartidos por Qt y SDL.</td></tr>
+            <tr><td class="mono">editor/model/, editor/qt/</td><td>Modelo del mapa sin Qt (también lo usa el servidor) y la ventana del editor.</td></tr>
+            <tr><td class="mono">tests/</td><td>Tests de GoogleTest, uno o más ejecutables por área.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section id="tec-servidor">
+      <p class="sec-num">Capítulo 2</p>
+      <h2 class="sec">Servidor e hilos</h2>
+      <p class="sec-intro">Un hilo acepta conexiones, cada cliente tiene un hilo para el lobby y dos para jugar, y cada partida tiene su propio bucle.</p>
+
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+flowchart TB
+  MAIN["Hilo principal&lt;br/&gt;Server::run() espera 'q'"]
+  ACC["Acceptor&lt;br/&gt;accept() bloqueante"]
+  subgraph CON["Por cada conexión"]
+    CH["ClientHandler&lt;br/&gt;atiende el lobby"]
+    RX["ClientReceiver&lt;br/&gt;socket → comando"]
+    OUT[["Cola de salida&lt;br/&gt;Queue&lt;ServerMessage&gt; 256"]]
+    TX["ClientSender&lt;br/&gt;cola → socket"]
+  end
+  subgraph PAR["Por cada partida"]
+    CMD[["Cola de comandos&lt;br/&gt;Queue&lt;MatchCommand&gt; 256"]]
+    GL["GameLoop&lt;br/&gt;tick fijo de 20 ms"]
+    W["World&lt;br/&gt;sin hilos ni locks"]
+  end
+  MAIN -->|"start, stop, join"| ACC
+  ACC -->|"crea, reapea y cierra"| CH
+  CH -->|"al entrar a una partida crea"| RX
+  CH -->|"crea"| TX
+  RX -->|"try_push"| CMD
+  CMD -->|"try_pop, hasta 128 por tick"| GL
+  GL -->|"modifica y consulta"| W
+  GL -->|"try_push a cada jugador"| OUT
+  OUT -->|"pop bloqueante"| TX
+        </pre></div>
+        <figcaption><b>Hilos del servidor y sus colas.</b> La cola de comandos es una por partida y la comparten los receptores de todos sus jugadores. La cola de salida es una por jugador.</figcaption>
+      </figure>
+
+      <h3>Quién es quién</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hilo</th><th>Cuántos</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td>Principal</td><td>1</td><td><code>Server::run()</code>: arranca el <code>Acceptor</code> y lee la entrada estándar hasta una <code>q</code>. Después cierra todo en orden.</td></tr>
+            <tr><td><code>Acceptor</code></td><td>1</td><td>Acepta conexiones y crea un <code>ClientHandler</code> por cada una. Antes de cada alta, <code>reap_handlers()</code> une y borra los que terminaron.</td></tr>
+            <tr><td><code>ClientHandler</code></td><td>1 por conexión</td><td>Fase de lobby: lee pedidos (identidad, listar mundos o partidas, crear, unirse, retomar) y responde directo por el socket. Al entrar a una partida arranca los dos hilos de juego y espera a que terminen.</td></tr>
+            <tr><td><code>ClientReceiver</code></td><td>1 por jugador</td><td>Recibe pedidos de juego, los convierte en <code>MatchCommand</code> con el id de su sesión y los encola en la partida.</td></tr>
+            <tr><td><code>ClientSender</code></td><td>1 por jugador</td><td>Saca mensajes de la cola de salida de su sesión y los manda.</td></tr>
+            <tr><td><code>GameLoop</code></td><td>1 por partida</td><td>Procesa comandos, avanza el mundo y publica el estado. Es el único que toca el <code>World</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Clases principales</h3>
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+classDiagram
+  direction LR
+  class Server {
+    +run()
+  }
+  class Acceptor {
+    &lt;&lt;Thread&gt;&gt;
+    -handlers : vector~ClientHandler~
+    -run()
+    -reap_handlers()
+    +stop()
+  }
+  class ClientHandler {
+    &lt;&lt;Thread&gt;&gt;
+    -identity : optional~IdentifyRequest~
+    -run()
+    -create_match(pedido)
+    +stop()
+  }
+  class ClientSession {
+    +receive_lobby_request()
+    +send_match_response(r)
+    +start(comandos, nombre, canal, identidad, apariencia)
+    +resume(comandos, identidad, canal)
+    +has_finished() bool
+    +shutdown_connection()
+  }
+  class ClientReceiver {
+    &lt;&lt;Thread&gt;&gt;
+    -run()
+  }
+  class ClientSender {
+    &lt;&lt;Thread&gt;&gt;
+    -run()
+  }
+  class SessionChannel {
+    -outgoing_queue : Queue~ServerMessage~
+    +request_close()
+    +notify_save_failure()
+    +is_closing() bool
+  }
+  class MatchManager {
+    -matches : map~código, ManagedMatch~
+    -mutex
+    +create_match(nombre, mundo) ManagedMatch
+    +find_match(código) optional
+    +list_worlds()
+    +list_saved_matches(identidad)
+    +stop()
+  }
+  class Match {
+    -commands : Queue~MatchCommand~
+    +start()
+    +stop()
+    +get_commands()
+    -save_checkpoint(perfiles)
+  }
+  class GameLoop {
+    &lt;&lt;Thread&gt;&gt;
+    -sessions : map~SessionId, PlayerSession~
+    -run()
+    -process_commands()
+    -publish_state()
+    -save_if_day_advanced(día)
+  }
+  class GameModel {
+    &lt;&lt;interface&gt;&gt;
+  }
+  class WorldCatalog {
+    +list() vector~WorldSummary~
+    +load(id) LoadedWorld
+  }
+  Server *-- Acceptor
+  Server *-- MatchManager
+  Acceptor *-- "*" ClientHandler
+  ClientHandler *-- ClientSession
+  ClientHandler --> MatchManager
+  ClientSession *-- ClientReceiver
+  ClientSession *-- ClientSender
+  ClientSession --> SessionChannel
+  ClientSender --> SessionChannel : pop()
+  MatchManager *-- WorldCatalog
+  MatchManager *-- "*" Match
+  Match *-- GameLoop
+  Match *-- World
+  GameLoop --> GameModel
+  GameModel <|.. World
+  GameLoop --> "*" SessionChannel : try_push()
+  ClientReceiver --> Match : try_push() en la cola de comandos
+        </pre></div>
+        <figcaption><b>Servidor.</b> <code>&lt;&lt;Thread&gt;&gt;</code> marca las clases que heredan del <code>Thread</code> de la cátedra. <code>MatchManager</code> es lo único compartido entre los <code>ClientHandler</code>, y lo protege un mutex.</figcaption>
+      </figure>
+
+      <h3>Las colas y qué pasa cuando se llenan</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cola</th><th>Capacidad</th><th>Produce</th><th>Consume</th><th>Si está llena o cerrada</th></tr></thead>
+          <tbody>
+            <tr><td>Comandos de la partida</td><td class="num">256</td><td><code>ClientReceiver</code> con <code>try_push</code></td><td><code>GameLoop</code> con <code>try_pop</code>, hasta 128 por tick</td><td>El receptor lanza error y se cierra esa sesión. Ningún jugador frena la partida.</td></tr>
+            <tr><td>Salida de cada sesión</td><td class="num">256</td><td><code>GameLoop</code> con <code>try_push</code></td><td><code>ClientSender</code> con <code>pop</code> bloqueante</td><td>Se pide el cierre de esa sesión: un cliente lento se desconecta en vez de frenar el tick.</td></tr>
+            <tr><td>Pedidos del cliente</td><td class="num">256</td><td>Lobby o <code>GameSession</code> con <code>try_send</code></td><td><code>NetworkSender</code></td><td><code>try_send</code> devuelve <code>false</code>.</td></tr>
+            <tr><td>Mensajes del cliente</td><td class="num">256</td><td><code>NetworkReceiver</code></td><td><code>GameSession</code> con <code>try_receive</code> en cada cuadro, o el lobby con <code>receive</code></td><td>El receptor falla y la conexión se cierra (unos 5 s sin leer, porque llegan unos 50 estados por segundo).</td></tr>
+            <tr><td>Pedidos y respuestas del lobby</td><td class="num">8 pedidos</td><td><code>LauncherWindow</code> / <code>LobbyWorker</code></td><td><code>LobbyWorker</code> / el <code>QTimer</code></td><td>La interfaz no deja mandar otro pedido mientras espera respuesta.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>El tick</h3>
+      <p><code>GameLoop::run()</code> usa un <code>TickScheduler</code> que acumula el tiempo real transcurrido y dice cuántos pasos de 20 ms correr (como máximo 5 seguidos, para ponerse al día sin trabarse). En cada paso:</p>
+      <ol>
+        <li>Saca las sesiones cerradas y procesa hasta 128 comandos con <code>try_pop</code>.</li>
+        <li>Llama a <code>model.update_world(20 ms)</code>: movimiento, enemigos, reloj, minería, trampas.</li>
+        <li>Publica a cada sesión el <code>GameState</code> y los estados que cambiaron (orcos, vampiros, calavera, trampas, objetos en el suelo, hora). Para no repetir datos, <code>PlayerSession</code> recuerda lo último que se le mandó a cada uno.</li>
+      </ol>
+      <p>Después duerme lo que falta para el próximo paso. El paso es siempre de 20 ms, así la simulación no depende de la velocidad de la máquina.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="tec-modelo">
+      <p class="sec-num">Capítulo 3</p>
+      <h2 class="sec">Modelo del juego</h2>
+      <p class="sec-intro"><code>World</code> implementa la interfaz <code>GameModel</code>, que es todo lo que el <code>GameLoop</code> puede pedirle al mundo.</p>
+
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+classDiagram
+  direction LR
+  class GameModel {
+    &lt;&lt;interface&gt;&gt;
+    +add_player(nombre) AddPlayerResult
+    +reconnect_player(id)
+    +set_direction(id, dirección)
+    +update_world(dt)
+    +get_state() GameState
+    +use_selected_item(id, celda) UseItemResult
+    +talk_to(id, celda) MarketReply
+    +run_chat_command(id, texto) MarketReply
+    +start_mining(id, roca)
+    +confirm_next_day(id, día)
+    +is_game_won() bool
+  }
+  class World {
+    -map : Map
+    -town : optional~TownConnection~
+    -dungeon : optional~DungeonConnection~
+    -soil : optional~Soil~
+    -players : map~PlayerId, Player~
+    -clock : GameClock
+    -market : Market
+    -animals : FarmAnimals
+    -community_center : CommunityCenter
+    -config : WorldConfig
+  }
+  class Player {
+    +get_id()
+    +earn_gold(n)
+  }
+  class Inventory
+  class Map {
+    caminable o bloqueada por celda
+  }
+  class Soil {
+    pasto, preparada, sembrada
+  }
+  class Market {
+    precios de EconomyConfig
+  }
+  class LoadedWorld {
+    +source : editor WorldMap
+    +map : Map
+    +spawn_position
+    +soil : Soil
+    +town_map : Map
+    +dungeon_levels
+  }
+  GameModel <|.. World
+  World *-- "*" Player
+  Player *-- Inventory
+  World *-- Map : granja, pueblo y 10 niveles
+  World *-- Soil
+  World *-- GameClock
+  World *-- Market
+  World *-- FarmAnimals
+  World *-- CommunityCenter
+  World --> WorldConfig
+  WorldCatalog ..> LoadedWorld : load(id)
+  LoadedWorld ..> World : se construye con
+        </pre></div>
+        <figcaption><b>El mundo.</b> <code>World</code> está repartido en <code>world.cpp</code> y <code>world_movement</code>, <code>_farming</code>, <code>_day</code>, <code>_combat</code>, <code>_mining</code>, <code>_orcs</code>, <code>_vampires</code>, <code>_skulls</code>, <code>_traps</code>, <code>_loot</code>, <code>_ground_items</code> y <code>_snapshot</code>.</figcaption>
+      </figure>
+
+      <h3>De un archivo de mapa a un mundo</h3>
+      <ol>
+        <li><code>WorldCatalog</code> mira la carpeta de mapas cada vez que se le pide la lista o un mundo, así un mapa recién guardado aparece sin reiniciar el servidor.</li>
+        <li><code>load(id)</code> lee <code>&lt;id&gt;.toml</code> con <code>editor::load_map()</code> y llama a <code>make_world()</code>.</li>
+        <li><code>make_world()</code> valida el mapa con <code>editor::validate()</code>, la misma función que usa el editor al guardar, y arma un <code>LoadedWorld</code>: un <code>Map</code> de colisiones por zona (según <code>editor::is_walkable()</code>), el <code>Soil</code> con el pasto cultivable de la granja y el punto de aparición, en el centro de la casilla de abajo de la cabaña.</li>
+        <li><code>LoadedWorld::source</code> guarda el mapa original. Lo usan el mundo (para ubicar comerciantes, salidas y edificios) y el guardado de la partida.</li>
+      </ol>
+      <p>Movimiento continuo: las posiciones son <code>double</code> en unidades de casilla. Cada jugador es un rectángulo de <code>player_width × player_height</code> que avanza <code>player_speed × dt</code> por tick y no puede entrar a celdas bloqueadas del <code>Map</code> de su zona.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="tec-secuencias">
+      <p class="sec-num">Capítulo 4</p>
+      <h2 class="sec">Comunicación entre hilos</h2>
+      <p class="sec-intro">Las cuatro interacciones más importantes, de punta a punta.</p>
+
+      <h3>Crear una partida y pasar al juego</h3>
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant UI as LauncherWindow (hilo de Qt)
+  participant LW as LobbyWorker (hilo)
+  participant NC as NetworkClient (sender y receiver)
+  participant CH as ClientHandler
+  participant MM as MatchManager
+  participant GL as GameLoop (hilo nuevo)
+  participant TX as ClientSender
+  UI->>LW: submit(CreateGameRequest)
+  Note over UI: arranca un QTimer que cada 20 ms hace try_pop_response()
+  LW->>NC: try_send(CreateMatchRequest)
+  NC->>CH: CREATE_MATCH 0x04
+  CH->>MM: create_match(nombre, mundo)
+  MM->>MM: WorldCatalog.load(id), new Match, Match.start()
+  CH-->>NC: MATCH_RESPONSE 0x06 con el código
+  CH->>CH: ClientSession.start() crea SessionChannel, receiver y sender
+  CH->>GL: AddPlayerCommand en la cola de comandos
+  GL->>GL: model.add_player(nombre)
+  GL->>TX: JoinResponse, GameInfo, inventario, suelo... en la cola de salida
+  TX-->>NC: JOIN_RESPONSE 0x02 y GAME_INFO 0x07
+  NC-->>LW: receive() bloqueante, de a un mensaje
+  LW-->>UI: CreateGameResponse con el GameTicket
+  UI->>UI: finish(ticket) cierra la ventana y termina app.exec()
+  Note over UI,NC: take_game_connection() entrega el mismo NetworkClient a ejecutar_cliente_sdl()
+        </pre></div>
+        <figcaption><b>Crear partida.</b> La interfaz de Qt nunca espera la red: el pedido bloqueante lo hace el <code>LobbyWorker</code> y la respuesta se consulta con un <code>QTimer</code>. Unirse y retomar siguen el mismo camino con <code>JOIN_MATCH</code> o <code>RESUME_MATCH</code>.</figcaption>
+      </figure>
+
+      <h3>Un tick de juego: moverse</h3>
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+sequenceDiagram
+  participant GS as GameSession (hilo principal SDL)
+  participant NS as NetworkSender
+  participant RX as ClientReceiver
+  participant Q as Cola de comandos
+  participant GL as GameLoop
+  participant OUT as Cola de salida
+  participant TX as ClientSender
+  participant NR as NetworkReceiver
+  GS->>NS: try_send(MoveRequest) solo cuando cambia la dirección
+  NS->>RX: MOVE 0x01
+  RX->>Q: try_push(PlayerCommand)
+  loop cada 20 ms
+    GL->>Q: try_pop() hasta 128 comandos
+    GL->>GL: set_direction() y update_world(20 ms)
+    GL->>OUT: try_push(GameState) para cada jugador
+  end
+  OUT->>TX: pop()
+  TX->>NR: GAME_STATE 0x03
+  NR->>NR: push en la cola de mensajes
+  GS->>GS: en cada cuadro, try_receive() hasta vaciar la cola y dibujar
+        </pre></div>
+        <figcaption><b>Moverse.</b> El cliente manda la dirección, no la posición. Mientras la tecla sigue apretada no manda nada más: el servidor sigue moviendo al jugador en cada tick.</figcaption>
+      </figure>
+
+      <h3>Fin del día y guardado</h3>
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+sequenceDiagram
+  participant P as Clientes
+  participant GL as GameLoop
+  participant W as World
+  participant M as Match
+  participant F as saved_match_file
+  P->>GL: CONFIRM_NEXT_DAY 0x16, uno por jugador
+  GL->>W: confirm_next_day(id, día)
+  GL->>GL: save_if_day_advanced(día anterior)
+  alt el día cambió
+    GL->>M: on_day_advanced(perfiles)
+    M->>F: save_match(registro, saves/código.toml)
+    F->>F: escribe un temporal y lo renombra
+    alt se guardó
+      GL->>P: INVENTORY_STATE, ANIMALS_STATE, ROCKS_STATE, TIME_STATE
+    else falló
+      GL->>P: notify_save_failure() en cada canal
+      Note over P,GL: cada ClientSender manda MATCH_SAVE_FAILED 0x1C y la sesión se cierra
+    end
+  end
+        </pre></div>
+        <figcaption><b>Guardado.</b> También se guarda cuando se gana la partida. El archivo nunca queda a medio escribir porque se reemplaza con un <code>rename</code>.</figcaption>
+      </figure>
+
+      <h3>Cierre ordenado del servidor</h3>
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+sequenceDiagram
+  participant MAIN as Hilo principal
+  participant ACC as Acceptor
+  participant CH as ClientHandler (cada uno)
+  participant MM as MatchManager
+  participant GL as GameLoop (cada partida)
+  MAIN->>MAIN: lee 'q' de la entrada estándar
+  MAIN->>ACC: stop() hace shutdown del socket aceptador
+  ACC->>ACC: accept() falla y sale del bucle
+  ACC->>CH: stop() hace shutdown del socket del cliente
+  CH->>CH: el receiver y el sender terminan
+  ACC->>CH: join() de todos
+  MAIN->>ACC: join()
+  MAIN->>MM: stop()
+  MM->>GL: stop() cierra la cola de comandos y las sesiones
+  MM->>GL: join()
+  MAIN->>MAIN: relanza el primer error, si hubo
+        </pre></div>
+        <figcaption><b>Cierre.</b> Ningún hilo queda suelto: cada <code>stop()</code> desbloquea la llamada bloqueante del hilo (un <code>shutdown</code> de socket o el cierre de una cola) y después se hace <code>join()</code>. Los errores de cada hilo se guardan como <code>std::exception_ptr</code> y se consultan con <code>rethrow_if_failed()</code> después del <code>join()</code>.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 5 -->
+    <section id="tec-cliente">
+      <p class="sec-num">Capítulo 5</p>
+      <h2 class="sec">Cliente</h2>
+      <p class="sec-intro">Una conexión con dos hilos, un launcher que no se bloquea y un bucle SDL a 60 cuadros por segundo.</p>
+
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+classDiagram
+  direction LR
+  class NetworkClient {
+    -requests : Queue~ClientRequest~
+    -messages : Queue~ServerMessage~
+    +start()
+    +try_send(pedido) bool
+    +try_receive() optional
+    +receive() optional
+    +has_finished() bool
+    +stop()
+    +join()
+  }
+  class NetworkSender {
+    &lt;&lt;Thread&gt;&gt;
+  }
+  class NetworkReceiver {
+    &lt;&lt;Thread&gt;&gt;
+    +match_save_failed() bool
+  }
+  class ConnectionCloser {
+    +close(causa)
+    +is_closed() bool
+  }
+  class LobbyClient {
+    &lt;&lt;interface&gt;&gt;
+    +connect(host, puerto, usuario)
+    +list_worlds()
+    +list_saved_games()
+    +create_game(nombre, mundo, personaje)
+    +find_game(código)
+    +join_game(código, personaje)
+    +resume_game(id)
+    +interrupt()
+  }
+  class NetworkLobbyClient {
+    +take_game_connection() GameConnection
+  }
+  class LobbyWorker {
+    &lt;&lt;Thread&gt;&gt;
+    +submit(pedido)
+    +try_pop_response(respuesta) bool
+  }
+  class LauncherWindow {
+    -poll_lobby()
+    -finish(ticket)
+  }
+  class GameSession {
+    +ejecutar() bool
+  }
+  NetworkClient *-- NetworkSender
+  NetworkClient *-- NetworkReceiver
+  NetworkClient *-- ConnectionCloser
+  NetworkClient *-- ClientProtocol
+  NetworkSender --> ConnectionCloser : close() al terminar
+  NetworkReceiver --> ConnectionCloser : close() al terminar
+  LobbyClient <|.. NetworkLobbyClient
+  LobbyClient <|.. FakeLobbyClient
+  NetworkLobbyClient *-- NetworkClient
+  LobbyWorker --> LobbyClient
+  LauncherWindow *-- LobbyWorker
+  GameSession --> NetworkClient : recibido en el traspaso
+        </pre></div>
+        <figcaption><b>Red y launcher.</b> <code>ConnectionCloser</code> cierra una sola vez las dos colas y hace <code>shutdown</code> del socket cuando cualquiera de los dos hilos termina, y guarda solo la primera causa. Así ningún hilo queda bloqueado esperando al otro.</figcaption>
+      </figure>
+
+      <h3>Launcher</h3>
+      <ul>
+        <li>Cada pantalla (<code>client/qt/screens</code>) solo emite señales. <code>LauncherWindow</code> decide a qué pantalla ir y qué pedirle al lobby.</li>
+        <li><code>LobbyClient</code> es síncrono. La ventana nunca lo llama: encola el pedido en <code>LobbyWorker</code>, deshabilita las pantallas y arranca un <code>QTimer</code> que cada 20 ms hace <code>try_pop_response()</code>. Los widgets se tocan solo desde el hilo de Qt.</li>
+        <li><code>FakeLobbyClient</code> simula el servidor en memoria (<code>stardew_launcher --demo</code> y tests de la interfaz).</li>
+        <li>Al conectarse se manda <code>IDENTIFY</code> con la identidad local, sin respuesta propia.</li>
+      </ul>
+
+      <h3>Traspaso del launcher al juego</h3>
+      <p>Qt y SDL corren en el mismo proceso, uno después del otro. <code>run_launcher()</code> destruye la <code>QApplication</code> antes de volver. Después, <code>NetworkLobbyClient::take_game_connection()</code> entrega un <code>GameConnection</code> con el <code>NetworkClient</code> ya adentro de la partida y lo que el lobby ya leyó (código, <code>PlayerId</code> y <code>GameInfo</code>). <code>main</code> se lo pasa a <code>ejecutar_cliente_sdl()</code>. No hay segunda conexión ni segundo ingreso.</p>
+
+      <h3>Cliente SDL</h3>
+      <p><code>GameSession::ejecutar()</code> da una vuelta por cuadro, a 60 cuadros por segundo fijos (<code>FrameLimiter</code>): lee teclado y mouse, deja que cada panel consuma el clic o lo pasa a <code>WorldClickHandler</code>, manda la dirección si cambió, procesa con <code>try_receive</code> todos los mensajes pendientes y dibuja. Estos dos diagramas son de la documentación del cliente, escritos en PlantUML (<code>client/sdl/docs/*.puml</code>).</p>
+      <figure class="diagram">
+        <div class="canvas fit"><img src="img/clases_game_session.png" alt="Diagrama de clases de GameSession y las clases que usa" width="1518" height="711" loading="lazy"></div>
+        <figcaption><b>GameSession y lo que usa</b> (PlantUML). <code>ServerMessageDispatcher</code> hace <code>std::visit</code> sobre el <code>ServerMessage</code> y actualiza el estado que corresponde.</figcaption>
+      </figure>
+      <figure class="diagram">
+        <div class="canvas wide"><img src="img/secuencia_cosechar.png" alt="Diagrama de secuencia de cosechar un cultivo en el cliente SDL" width="2255" height="1082" loading="lazy"></div>
+        <figcaption><b>Cosechar un cultivo</b> (PlantUML). El cliente no decide si se pudo: muestra lo que responde el servidor. Se puede desplazar horizontalmente.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 6 -->
+    <section id="tec-editor">
+      <p class="sec-num">Capítulo 6</p>
+      <h2 class="sec">Editor de mapas</h2>
+      <p class="sec-intro">Un modelo sin Qt, compartido con el servidor, y una ventana Qt encima.</p>
+
+      <figure class="diagram">
+        <div class="canvas"><pre class="mermaid">
+classDiagram
+  direction LR
+  class EditorWindow {
+    +open_map(ruta) optional~error~
+    +save_map_to(ruta) optional~error~
+    -show_problems()
+    -keep_stroke()
+  }
+  class MapDocument {
+    +open(ruta)
+    +save_to(ruta)
+    +suggested_save_path(carpeta)
+    +is_modified() bool
+  }
+  class TileGridView {
+    -paint_at(posición)
+    -place(edificio)
+    -show_ghost(celda)
+    #mousePressEvent()
+    #paintEvent()
+  }
+  class PaintCommand {
+    +undo()
+    +redo()
+  }
+  class WorldMap {
+    +name
+    +farm : Zone
+    +town : Zone
+    +dungeon : array~Zone, 10~
+    +zone_at(i) Zone
+  }
+  class Zone {
+    +at(columna, fila) Tile
+    +set(columna, fila, tile)
+    +count(tile) int
+  }
+  EditorWindow *-- MapDocument
+  EditorWindow *-- TileGridView
+  EditorWindow *-- TilePalette
+  EditorWindow *-- FileMenu
+  EditorWindow *-- QUndoStack
+  QUndoStack o-- "*" PaintCommand : un trazo cada uno
+  MapDocument *-- WorldMap
+  WorldMap *-- "12" Zone
+  TileGridView --> Zone : pinta la zona elegida
+        </pre></div>
+        <figcaption><b>Editor.</b> <code>editor_model</code> (sin Qt) tiene además funciones libres: <code>validate()</code>, <code>load_map()</code> / <code>save_map()</code>, <code>is_walkable()</code>, <code>is_allowed(zona, tile)</code> y, en <code>buildings</code>, <code>find_buildings()</code>, <code>can_place()</code> y <code>place_building()</code>.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Pintar:</strong> <code>TileGridView</code> emite cada casilla pintada; <code>EditorWindow</code> junta el trazo (de apretar a soltar) y lo apila como un <code>PaintCommand</code> en el <code>QUndoStack</code>.</li>
+        <li><strong>Edificios:</strong> se colocan enteros. <code>can_place()</code> exige que el dibujo completo, con el comerciante, quede dentro de la zona y que no tape otro edificio ni una salida. Los tamaños están en <code>common/building_block.h</code>, compartidos con el cliente SDL.</li>
+        <li><strong>Problemas:</strong> un <code>QTimer</code> corto vuelve a correr <code>validate()</code> después de cada cambio. Un mapa con problemas no se guarda.</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section id="tec-protocolo">
+      <p class="sec-num">Capítulo 7</p>
+      <h2 class="sec">Protocolo de comunicación</h2>
+      <p class="sec-intro">Binario, sobre una conexión TCP por jugador. La codificación común está en <code>common/protocol_base</code>; cada lado tiene su <code>ClientProtocol</code> o <code>ServerProtocol</code>.</p>
+
+      <h3>Reglas de codificación</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tipo</th><th>Bytes</th><th>Cómo</th></tr></thead>
+          <tbody>
+            <tr><td>Tipo de mensaje</td><td class="num">1</td><td>Primer byte de cada mensaje (tablas de abajo).</td></tr>
+            <tr><td><code>u8</code>, enums, booleanos</td><td class="num">1</td><td>Tal cual. Los booleanos son 0 o 1 y los enums se validan contra sus valores.</td></tr>
+            <tr><td><code>u32</code></td><td class="num">4</td><td>Big-endian (<code>htonl</code>/<code>ntohl</code>).</td></tr>
+            <tr><td><code>f64</code></td><td class="num">8</td><td>IEEE-754 de 64 bits como dos <code>u32</code> big-endian, primero la mitad alta. Tiene que ser finito.</td></tr>
+            <tr><td><code>str</code></td><td class="num">4 + n</td><td>Largo en <code>u32</code> y los bytes UTF-8, sin terminador. Cada campo tiene un máximo (256 para nombres y códigos).</td></tr>
+            <tr><td>Opcional</td><td class="num">1 + …</td><td>Un <code>u8</code> 0/1 y, si es 1, el valor.</td></tr>
+            <tr><td>Lista</td><td class="num">4 + …</td><td>Cantidad en <code>u32</code>, con un máximo por mensaje, y los elementos.</td></tr>
+            <tr><td>Dirección</td><td class="num">1</td><td><code>0x00</code> = 0, <code>0x01</code> = +1, <code>0xFF</code> = −1.</td></tr>
+            <tr><td>Apariencia</td><td class="num">5</td><td>Piel, peinado, color de pelo, remera y pantalón, un <code>u8</code> cada uno.</td></tr>
+            <tr><td>Celda</td><td class="num">8</td><td>Fila y columna, <code>u32</code> cada una.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Quien recibe valida todo (largos, rangos, enums, números finitos). Un mensaje inválido lanza una excepción y se cierra esa conexión: un cliente roto no puede romper la partida de los demás.</p>
+
+      <h3>Fase de lobby</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Mensaje</th><th>Sentido</th><th>Contenido</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">0x18</td><td>IDENTIFY</td><td>C → S</td><td><code>str</code> identidad (32 hex), <code>str</code> usuario. Sin respuesta.</td></tr>
+            <tr><td class="mono">0x13</td><td>LIST_WORLDS</td><td>C → S</td><td>—</td></tr>
+            <tr><td class="mono">0x14</td><td>WORLDS_RESPONSE</td><td>S → C</td><td>Estado y la lista de mundos (id, nombre, descripción).</td></tr>
+            <tr><td class="mono">0x19</td><td>LIST_SAVED_MATCHES</td><td>C → S</td><td>—</td></tr>
+            <tr><td class="mono">0x1A</td><td>SAVED_MATCHES_RESPONSE</td><td>S → C</td><td>Las partidas de esa identidad.</td></tr>
+            <tr><td class="mono">0x04</td><td>CREATE_MATCH</td><td>C → S</td><td><code>str</code> partida, <code>str</code> personaje, <code>str</code> id del mundo, apariencia.</td></tr>
+            <tr><td class="mono">0x05</td><td>JOIN_MATCH</td><td>C → S</td><td><code>str</code> código, <code>str</code> personaje, apariencia.</td></tr>
+            <tr><td class="mono">0x1B</td><td>RESUME_MATCH</td><td>C → S</td><td><code>str</code> id de la partida.</td></tr>
+            <tr><td class="mono">0x06</td><td>MATCH_RESPONSE</td><td>S → C</td><td><code>u8</code> estado: 0 encontrada (+ <code>str</code> código), 1 no existe, 2 mundo no disponible, 3 no se pudo crear.</td></tr>
+            <tr><td class="mono">0x02</td><td>JOIN_RESPONSE</td><td>S → C</td><td><code>u8</code> estado: 0 aceptado (+ <code>u32</code> PlayerId), 1 llena, 2 ya unido, 3 ya conectado, 4 jugador desconocido.</td></tr>
+            <tr><td class="mono">0x07</td><td>GAME_INFO</td><td>S → C</td><td>Mapas de todas las zonas (ver abajo).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>GAME_INFO</h4>
+      <div class="codeblock"><pre>0x07
+u32 ancho, u32 alto                       <span class="c">granja</span>
+f64 ancho del jugador, f64 alto del jugador
+ancho×alto u8  TileType  (0 caminable, 1 bloqueada)
+ancho×alto u8  CellKind  (pasto, camino, agua, cabaña, ... ver map_data.h)
+u8 hay pueblo   → [u32 ancho, u32 alto, TileType[], CellKind[]]
+u8 cantidad de niveles (0 o 10) → cada nivel igual que el pueblo
+str id del mapa de la granja
+opcional celda: salida de la granja
+opcional celda: entrada a la mazmorra</pre></div>
+
+      <h3>Fase de juego</h3>
+      <h4>Del cliente al servidor</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Mensaje</th><th>Contenido</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">0x01</td><td>MOVE</td><td>Dirección horizontal y vertical (2 bytes). Se manda solo cuando cambia.</td></tr>
+            <tr><td class="mono">0x09</td><td>SELECT_SLOT</td><td><code>u8</code> casillero del inventario.</td></tr>
+            <tr><td class="mono">0x0A</td><td>USE_CELL</td><td>Celda: usar lo que hay en la mano (cavar, plantar, regar, cosechar, atacar, hablar).</td></tr>
+            <tr><td class="mono">0x0E</td><td>CHEAT_SEEDS</td><td>— (tecla G).</td></tr>
+            <tr><td class="mono">0x10</td><td>CHAT_REQUEST</td><td><code>u8</code> privado (+ <code>u32</code> destinatario), <code>str</code> texto. También lleva los comandos <code>/comprar</code>, <code>/donar</code>…</td></tr>
+            <tr><td class="mono">0x16</td><td>CONFIRM_NEXT_DAY</td><td>Día que se confirma.</td></tr>
+            <tr><td class="mono">0x1D</td><td>MINE_ROCK</td><td>Id de la roca.</td></tr>
+            <tr><td class="mono">0x24</td><td>COLLECT_ANIMAL</td><td>Celda del animal.</td></tr>
+            <tr><td class="mono">0x26</td><td>PLACE_FARM_OBJECT</td><td>Celda donde poner el mueble, cofre o cama de la mano.</td></tr>
+            <tr><td class="mono">0x29 · 0x2A</td><td>OPEN_CHEST · TRANSFER_CHEST_ITEM</td><td>Celda del cofre; movimiento de objetos entre cofre e inventario.</td></tr>
+            <tr><td class="mono">0x2C · 0x2D</td><td>OFFER_GIFT · ANSWER_GIFT</td><td>Ofrecer un regalo a otro jugador y responderlo.</td></tr>
+            <tr><td class="mono">0x34</td><td>COLLECT_GROUND_ITEM</td><td>Id del objeto tirado en el suelo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Del servidor al cliente</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Mensaje</th><th>Cuándo</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">0x03</td><td>GAME_STATE</td><td>Cada tick: todos los jugadores, el esqueleto de la zona y si se ganó.</td></tr>
+            <tr><td class="mono">0x08</td><td>INVENTORY_STATE</td><td>Al entrar y cuando cambia tu inventario.</td></tr>
+            <tr><td class="mono">0x0B · 0x0C</td><td>SOIL_STATE · CROPS_STATE</td><td>Al entrar y cuando cambia la tierra o los cultivos.</td></tr>
+            <tr><td class="mono">0x0D</td><td>USE_ITEM_RESPONSE</td><td>Resultado de USE_CELL (preparar, plantar, regar, cosechar, espada o error).</td></tr>
+            <tr><td class="mono">0x0F</td><td>CHEAT_SEEDS_RESPONSE</td><td>Resultado del truco.</td></tr>
+            <tr><td class="mono">0x11 · 0x12</td><td>CHAT_MESSAGE · CHAT_REJECTION</td><td>Mensajes del chat y respuestas de comerciantes; rechazo de un mensaje.</td></tr>
+            <tr><td class="mono">0x15 · 0x17</td><td>TIME_STATE · CONFIRM_NEXT_DAY_RESPONSE</td><td>Hora y día; resultado de confirmar el día.</td></tr>
+            <tr><td class="mono">0x1E–0x21</td><td>ROCKS_STATE · MINING_START · MINING_PROGRESS · MINING_RESULT</td><td>Rocas de la mazmorra y avance de la minería.</td></tr>
+            <tr><td class="mono">0x22 · 0x23</td><td>ANIMALS_STATE · COLLECT_ANIMAL_RESPONSE</td><td>Animales de la granja y resultado de juntar su producto.</td></tr>
+            <tr><td class="mono">0x25 · 0x30 · 0x31 · 0x32</td><td>ORCS · VAMPIRES · SKULL · TRAPS_STATE</td><td>Enemigos y trampas, cuando cambian.</td></tr>
+            <tr><td class="mono">0x27 · 0x28</td><td>FARM_OBJECTS_STATE · PLACE_FARM_OBJECT_RESULT</td><td>Muebles, cofres y camas colocados.</td></tr>
+            <tr><td class="mono">0x2B</td><td>CHEST_RESPONSE</td><td>Contenido de un cofre.</td></tr>
+            <tr><td class="mono">0x2E · 0x2F</td><td>GIFT_OFFER · GIFT_RESPONSE</td><td>Regalo ofrecido y su resultado.</td></tr>
+            <tr><td class="mono">0x33</td><td>DUNGEON_GOLD_CHESTS</td><td>Cofres dorados de la mazmorra.</td></tr>
+            <tr><td class="mono">0x35 · 0x36</td><td>COLLECT_GROUND_ITEM_RESPONSE · GROUND_ITEMS_STATE</td><td>Objetos en el suelo.</td></tr>
+            <tr><td class="mono">0x1C</td><td>MATCH_SAVE_FAILED</td><td>No se pudo guardar: la partida se detiene.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>GAME_STATE</h4>
+      <div class="codeblock"><pre>0x03
+u32 cantidad de jugadores, y por cada uno:
+  u32 PlayerId, str nombre, f64 x, f64 y      <span class="c">posición en casillas</span>
+  u8 mira horizontal, u8 mira vertical, u8 se mueve, u8 zona
+  apariencia (5 bytes)
+  u32 oro, u32 vida, u32 vida máxima, u32 energía, u32 energía máxima
+  u8 acción, u32 número de acción              <span class="c">para animar golpes y usos</span>
+u8 hay esqueleto → celda, vida, cantidad de ataques, opcional u32 último objetivo
+u8 partida ganada</pre></div>
+      <p>Zonas: 0 granja, 1 pueblo, 2 a 11 niveles de la mazmorra.</p>
+    </section>
+
+    <!-- 8 -->
+    <section id="tec-archivos">
+      <p class="sec-num">Capítulo 8</p>
+      <h2 class="sec">Formatos de archivo</h2>
+      <p class="sec-intro">Todos los archivos de datos son TOML (leídos con toml++), salvo la identidad, que es texto plano.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Archivo</th><th>Quién lo escribe</th><th>Quién lo lee</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">maps/&lt;id&gt;.toml</td><td>El editor</td><td>El editor y el servidor (<code>WorldCatalog</code>)</td></tr>
+            <tr><td class="mono">world.toml</td><td>A mano</td><td>El servidor, al arrancar</td></tr>
+            <tr><td class="mono">saves/&lt;código&gt;.toml</td><td>El servidor, al cambiar de día y al ganar</td><td>El servidor, al arrancar</td></tr>
+            <tr><td class="mono">identities/&lt;usuario&gt;.id</td><td>El launcher, la primera vez</td><td>El launcher</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Mapa (versión 1)</h3>
+      <div class="codeblock"><pre>version = 1
+name = 'Valle del Río'          <span class="c"># 1 a 24 caracteres</span>
+
+[farm]
+width = 40                      <span class="c"># 1 a 200</span>
+height = 30
+rows = [                        <span class="c"># una cadena por fila, una letra por casilla</span>
+    'gggggggggggggggggggggg~~gggggggggggggggg',
+    <span class="c"># ...</span>
+]
+
+[town]                          <span class="c"># igual que la granja</span>
+
+[[dungeon]]                     <span class="c"># 10 veces, en orden: el primero es el nivel 1</span></pre></div>
+      <ul>
+        <li>El nombre del archivo es el id del mundo: de 1 a 32 caracteres <code>[A-Za-z0-9_-]</code> más <code>.toml</code> (<code>editor::is_valid_map_id</code>).</li>
+        <li>Cada letra es un <code>editor::Tile</code>, que coincide con <code>game::CellKind</code> de <code>common/map_data.h</code>: <code>g</code> pasto, <code>.</code> camino, <code>~</code> agua, <code>o</code> obstáculo, <code>t r f w b</code> árbol, roca, cerco, pozo y arbusto, <code>*</code> flor, <code>=</code> puente, <code>H</code> cabaña, <code>&gt;</code> salida al pueblo, <code>M C P R</code> comerciantes, <code>U</code> centro comunitario, <code>E</code> entrada a la mazmorra, <code>&lt;</code> salida a la granja, <code>_</code> suelo, <code>#</code> pared, <code>S</code> escalera, <code>X</code> salida de la mazmorra.</li>
+        <li>Un edificio ocupa un bloque de <code>o</code> con su letra abajo, en la puerta.</li>
+        <li><code>editor::validate()</code> exige una cabaña con camino a una salida, los seis lugares del pueblo, 10 niveles con salida y escaleras del 1 al 9. Se guarda en un temporal que después se renombra.</li>
+      </ul>
+
+      <h3>Configuración: world.toml</h3>
+      <div class="codeblock"><pre>[world]
+max_players = 4
+player_speed = 2.0              <span class="c"># casillas por segundo</span>
+player_width = 0.6
+player_height = 0.6
+day_speed = "medio"             <span class="c"># lento 1680 s, medio 840 s, rapido 420 s</span>
+max_energy = 100
+max_health = 100
+beds_enabled = true
+vampires_enabled = true
+skulls_enabled = true
+traps_enabled = true
+
+[combat]                        <span class="c"># sword_damage, vida y daño de cada enemigo y trampa</span>
+sword_damage = 10
+skeleton_health = 30
+<span class="c"># ...</span>
+
+[economy]
+max_initial_gold = 100          <span class="c"># oro inicial al azar entre 0 y este valor</span>
+
+[economy.player_buys]           <span class="c"># precio de compra en las tiendas</span>
+semilla_frutilla = 12
+[economy.player_sells]          <span class="c"># lo que pagan por calidad base</span>
+calabaza = 50
+[economy.animals]               <span class="c"># compra y venta al mismo precio</span>
+vaca = 80</pre></div>
+      <p>Lo leen <code>load_world_config()</code> y <code>load_economy_config()</code> (<code>server/world_config.cpp</code>, <code>economy_config.cpp</code>). Un valor presente pero inválido hace que el servidor no arranque y diga qué clave falló. <code>day_speed</code> reemplaza al viejo <code>day_duration_seconds</code>: los dos juntos se rechazan. En <code>[combat]</code>, una clave que falta toma su valor por defecto.</p>
+
+      <h3>Partida guardada (versión 2)</h3>
+      <p>Se llama como el código de la partida. Tiene todo lo necesario para reconstruirla sin depender de que el mapa siga en <code>maps/</code>:</p>
+      <div class="codeblock"><pre>name = 'Granja del Sol'
+invitation_code = '1'
+farm_map_id = 'valle-del-rio'
+original_map = '''...el mapa completo, en el formato de arriba...'''
+version = 2
+
+[config]                        <span class="c"># [world] con el que se creó (día en segundos)</span>
+day_duration = 840.0
+<span class="c"># ...</span>
+    [config.combat]
+
+[profiles.&lt;identidad&gt;]          <span class="c"># un personaje por identidad</span>
+name = 'Lucía'
+player_id = 0
+skin_tone = 1                   <span class="c"># y el resto de la apariencia</span>
+
+[spawn_position]
+x = 18.5
+y = 11.5
+
+[world]
+day = 3
+elapsed_time = 0.0
+next_player_id = 1
+bundle_progress = [ ... ]       <span class="c"># donaciones al centro comunitario</span>
+crops = [ ... ]                 <span class="c"># fila, columna, tipo, días, riegos</span>
+animals = [ ... ]
+ground_items = [ ... ]
+    [world.soil]                <span class="c"># estado de cada celda de la granja</span>
+    [[world.players]]           <span class="c"># zona, posición, vida, energía, oro, inventario</span>
+    [[world.rocks]]
+    [[world.dungeon_gold_chests]]
+    <span class="c"># cofres, muebles y camas colocados</span></pre></div>
+      <p>Lo escribe y lee <code>server/matches/saved_match_file.cpp</code> (<code>save_match</code> / <code>load_saved_match</code>), con <code>mkstemp</code> + <code>rename</code> para que un corte nunca deje un archivo a medias. Las partidas no guardan los precios: al retomar se usan los de <code>world.toml</code>.</p>
+
+      <h3>Identidad local</h3>
+      <p><code>~/.config/stardew-valley/identities/&lt;usuario&gt;.id</code> (o bajo <code>$XDG_CONFIG_HOME</code>) contiene 32 caracteres hexadecimales: 16 bytes al azar de <code>/dev/urandom</code>. Se manda en <code>IDENTIFY</code> y el servidor la usa como clave de <code>[profiles]</code>, para listar y retomar solo las partidas propias.</p>
+    </section>
+
+    <!-- 9 -->
+    <section id="tec-extender">
+      <p class="sec-num">Capítulo 9</p>
+      <h2 class="sec">Seguir desarrollando</h2>
+
+      <h3>Agregar un mensaje de juego</h3>
+      <ol class="steps">
+        <li><div>Elegí un código libre en <code>ProtocolBase</code> (<code>common/protocol_base.h</code>) y definí el struct del pedido o del mensaje en <code>common/</code>.</div></li>
+        <li><div>Agregalo a la variante: <code>ClientRequest</code> (<code>client/network/client_request.h</code>) o <code>ServerMessage</code> (<code>common/server_message.h</code>).</div></li>
+        <li><div>Escribí el envío y la recepción en <code>ClientProtocol</code> y <code>ServerProtocol</code>, validando todo lo que se recibe.</div></li>
+        <li><div>Para un pedido: convertilo en un comando en <code>ClientReceiver::run()</code>, sumalo a <code>MatchCommand</code> y procesalo en <code>GameLoop::process_commands()</code>, llamando a un método nuevo de <code>GameModel</code>.</div></li>
+        <li><div>Para un mensaje: agregá su <code>operator()</code> en <code>ServerMessageDispatcher</code> del cliente SDL.</div></li>
+        <li><div>Sumá un test de ida y vuelta del protocolo y uno del modelo.</div></li>
+      </ol>
+
+      <h3>Agregar un tipo de casilla</h3>
+      <p><code>CellKind</code> en <code>common/map_data.h</code> → <code>Tile</code>, su letra, en qué zonas va y si se camina en <code>editor/model/tile</code> → su dibujo en <code>editor/qt/tile_pictures</code> → cómo se dibuja en <code>client/sdl/render</code>. Como el servidor decide qué se camina con <code>editor::is_walkable()</code>, editor y juego no pueden quedar desfasados.</p>
+
+      <h3>Agregar una opción de configuración</h3>
+      <p>Campo en <code>WorldConfig</code> (<code>server/world_config.h</code>), lectura y validación en <code>world_config.cpp</code>, valor en <code>config/world.toml</code> y, si tiene que sobrevivir a un reinicio, guardarlo en <code>[config]</code> de la partida.</p>
+
+      <h3>Compilar, testear y revisar</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">make</td><td>Compila en Debug con los tests en <code>build/</code>.</td></tr>
+            <tr><td class="mono">make test</td><td>Corre todos los tests con <code>ctest</code>, de a uno. Usan el puerto 18080.</td></tr>
+            <tr><td class="mono">make valgrind</td><td>Corre cada binario de tests con Valgrind (<code>scripts/check_memory.sh</code>); los de Qt en modo <code>offscreen</code>.</td></tr>
+            <tr><td class="mono">make format · make lint</td><td>clang-format 18 y cppcheck, los mismos del pre-commit (<code>make hooks</code>).</td></tr>
+            <tr><td class="mono">-DBUILD_CLIENT/LAUNCHER/EDITOR=OFF</td><td>Compila sin SDL o sin Qt; el servidor, los modelos y sus tests se compilan siempre.</td></tr>
+            <tr><td class="mono">stardew_launcher --demo</td><td>Prueba las pantallas con <code>FakeLobbyClient</code>, sin servidor.</td></tr>
+            <tr><td class="mono">stardew_client</td><td>Cliente SDL de terminal para pruebas rápidas: <code>&lt;host&gt; &lt;puerto&gt; crear &lt;partida&gt; &lt;jugador&gt; &lt;mundo&gt;</code> o <code>unirse &lt;código&gt; &lt;jugador&gt;</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <span class="note-title">Sobre los diagramas</span>
+        <p>Los de esta página están escritos en Mermaid, texto plano como PlantUML, dentro de la misma página. Los del cliente SDL están en PlantUML en <code>client/sdl/docs/</code> y se regeneran con <code>plantuml client/sdl/docs/*.puml</code>.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    Stardew Valley · TP final de Taller de Programación I (Cátedra Veiga, FIUBA), 2C 2026 · José Gonzalez Casartelli, Mateo Josue Uzarralde, Juana de la Torre y Federica Guasch.
+  </div>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.cmd').forEach(function (block) {
+  var pre = block.querySelector('pre');
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'copy';
+  button.textContent = 'Copiar';
+  button.addEventListener('click', function () {
+    var text = Array.from(pre.childNodes).map(function (node) {
+      return node.nodeType === 1 && node.classList.contains('c') ? '' : node.textContent;
+    }).join('').replace(/[ \t]+$/gm, '');
+    var done = function () {
+      button.textContent = 'Copiado';
+      setTimeout(function () { button.textContent = 'Copiar'; }, 1500);
+    };
+    var fallback = function () {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = 'Seleccionado';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+  block.appendChild(button);
+});
+document.querySelectorAll('.toc-mobile a').forEach(function (link) {
+  link.addEventListener('click', function () { link.closest('details').open = false; });
+});
+</script>
+
+<!-- Mermaid: dibuja los diagramas de la documentación técnica -->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+
+</body>
+</html>
