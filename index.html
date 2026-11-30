@@ -535,7 +535,7 @@ body {
 .manual .intro .programs { margin-bottom: 18px; }
 .manual .intro-parts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 .manual .intro-parts a {
@@ -615,7 +615,8 @@ body {
 .manual .hero-nav a:focus-visible { outline: 3px solid #ffe7a8; outline-offset: 2px; }
 
 .manual .toc a.toc-switch, .manual .toc-mobile a.toc-switch,
-.tec .toc a.toc-switch, .tec .toc-mobile a.toc-switch {
+.tec .toc a.toc-switch, .tec .toc-mobile a.toc-switch,
+.proy .toc a.toc-switch, .proy .toc-mobile a.toc-switch {
   margin-top: 14px;
   padding: 6px 10px;
   border: 2px solid var(--wood-dark);
@@ -624,10 +625,13 @@ body {
   font-family: var(--font-display);
   font-weight: 700;
 }
+a.toc-switch + a.toc-switch { margin-top: 8px !important; }
 .manual .toc a.toc-switch::before, .manual .toc-mobile a.toc-switch::before,
-.tec .toc a.toc-switch::before, .tec .toc-mobile a.toc-switch::before { content: none; }
+.tec .toc a.toc-switch::before, .tec .toc-mobile a.toc-switch::before,
+.proy .toc a.toc-switch::before, .proy .toc-mobile a.toc-switch::before { content: none; }
 .manual .toc a.toc-switch:hover, .manual .toc-mobile a.toc-switch:hover,
-.tec .toc a.toc-switch:hover, .tec .toc-mobile a.toc-switch:hover {
+.tec .toc a.toc-switch:hover, .tec .toc-mobile a.toc-switch:hover,
+.proy .toc a.toc-switch:hover, .proy .toc-mobile a.toc-switch:hover {
   background: var(--parchment);
   color: var(--parchment-ink);
 }
@@ -722,6 +726,118 @@ dialog.lightbox::backdrop { background: transparent; }
 .lightbox-img { display: block; max-width: none; border-radius: 4px; background: var(--diagram-bg); }
 .lightbox-svg { padding: 16px; border-radius: 8px; background: var(--diagram-bg); }
 .lightbox-svg svg { display: block; max-width: none; }
+
+/* ===== Manual de proyecto: todas sus reglas van dentro de .proy ===== */
+/* Layout: misma familia que las otras dos partes (cielo nocturno + madera); índice fijo, fichas por integrante y tablas semana a semana. */
+.proy .wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.proy .hero { background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%); color: #fff8e6; position: relative; overflow: hidden; }
+.proy .hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .7;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 31% 68%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 52% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 71% 60%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 24%, #fff 50%, transparent 51%);
+}
+.proy .hero .wrap { position: relative; padding-block: 52px 56px; }
+.proy .eyebrow { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; margin: 0 0 12px; }
+.proy .hero h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; margin: 0 0 16px;
+  color: #ffe7a8; text-shadow: 3px 3px 0 #7a3410, 6px 6px 0 rgba(0,0,0,.25); text-wrap: balance;
+}
+.proy .hero p.lead { font-size: 1.1rem; max-width: 44rem; margin: 0 0 26px; color: #eef4ff; }
+.proy .facts { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.proy .facts li {
+  margin: 0; padding: 10px 14px; border-radius: 8px; min-width: 120px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+}
+.proy .facts b { display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.1; color: #ffe7a8; font-variant-numeric: tabular-nums; }
+.proy .facts span { font-size: .82rem; color: #e3ecff; }
+
+.proy .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 40px 80px; }
+.proy .toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); align-self: start; font-size: .9rem; }
+.proy .toc h2, .proy .toc-mobile summary { font-family: var(--font-display); font-size: 1.05rem; color: var(--wood); margin: 0 0 10px; }
+.proy .toc ol, .proy .toc-mobile ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+.proy .toc li, .proy .toc-mobile li { counter-increment: toc; margin: 0; }
+.proy .toc a, .proy .toc-mobile a { display: flex; gap: 10px; padding: 5px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.proy .toc a::before, .proy .toc-mobile a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-mono); font-size: .78rem; color: var(--muted); padding-top: 2px; }
+.proy .toc a:hover, .proy .toc a:focus-visible, .proy .toc-mobile a:hover { background: var(--parchment); color: var(--parchment-ink); }
+.proy .toc-mobile { display: none; }
+
+.proy main { min-width: 0; max-width: 860px; }
+.proy section { margin-bottom: 64px; scroll-margin-top: 24px; }
+.proy .sec-num { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .12em; color: var(--wood); text-transform: uppercase; margin: 0; }
+.proy h2.sec { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.2rem); line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }
+.proy .sec-intro { color: var(--muted); font-size: 1.05rem; margin: 4px 0 22px; max-width: 46rem; }
+.proy h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; margin: 32px 0 10px; color: var(--wood); text-wrap: balance; }
+.proy h4 { font-size: 1rem; font-weight: 800; margin: 18px 0 6px; }
+.proy p { margin: 0 0 14px; max-width: 46rem; }
+.proy ul, .proy ol { padding-left: 1.3rem; margin: 0 0 16px; max-width: 46rem; }
+.proy li { margin-bottom: 6px; }
+.proy a { color: var(--wood); }
+.proy a:focus-visible, .proy summary:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.proy strong { font-weight: 800; }
+.proy code { font-family: var(--font-mono); font-size: .86em; background: var(--parchment); color: var(--parchment-ink); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+
+.proy .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 18px; }
+.proy .person { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--wood); border-radius: 10px; padding: 16px 18px 12px; min-width: 0; }
+.proy .person header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
+.proy .person h3 { margin: 0; font-size: 1.25rem; }
+.proy .person .branch { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
+.proy .person .role { font-weight: 800; margin: 0 0 8px; }
+.proy .person ul { margin: 0 0 8px; font-size: .92rem; }
+.proy .person li { margin-bottom: 4px; }
+.proy .person .prs { font-family: var(--font-mono); font-size: .76rem; color: var(--muted); margin: 0; }
+
+.proy .table-wrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.proy table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.proy th, .proy td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.proy th { font-weight: 800; background: var(--parchment); color: var(--parchment-ink); white-space: nowrap; }
+.proy tr:last-child td { border-bottom: 0; }
+.proy td.when { white-space: nowrap; font-weight: 700; }
+.proy td.when small { display: block; font-weight: 400; color: var(--muted); font-family: var(--font-mono); font-size: .76rem; }
+.proy td.num, .proy th.num { text-align: right; font-family: var(--font-mono); font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.proy tr.total td { font-weight: 800; background: var(--parchment); color: var(--parchment-ink); }
+.proy .sources td:first-child { white-space: nowrap; font-weight: 700; }
+.proy .sources td a { font-weight: 700; }
+.proy .sources td small { display: block; font-family: var(--font-mono); font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.proy .note { border-left: 4px solid var(--leaf); background: var(--surface); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 0 0 18px; font-size: .95rem; max-width: 46rem; }
+.proy .note.warn { border-left-color: var(--warn-line); background: var(--warn-bg); }
+.proy .note p:last-child { margin-bottom: 0; }
+.proy .note-title { font-weight: 800; display: block; margin-bottom: 2px; }
+
+.proy .answer {
+  background: var(--parchment); color: var(--parchment-ink); border: 2px solid var(--wood-dark); border-radius: 10px;
+  padding: 16px 20px; margin: 0 0 18px; max-width: 46rem;
+}
+.proy .answer .label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; opacity: .8; display: block; margin-bottom: 4px; }
+.proy .answer .big { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; display: block; margin-bottom: 6px; }
+.proy .answer p { margin: 0; }
+
+.proy .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 20px; }
+.proy .compare > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.proy .compare h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.1rem; color: var(--wood); font-weight: 700; }
+.proy .compare ul { margin: 0; font-size: .93rem; }
+
+.proy footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+.proy footer .wrap { padding-block: 24px 40px; }
+
+@media (max-width: 960px) {
+  .proy .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
+  .proy .toc { display: none; }
+  .proy .toc-mobile { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 32px; }
+  .proy .toc-mobile summary { cursor: pointer; margin: 0; }
+  .proy .toc-mobile ol { margin-top: 10px; }
+  .proy .people, .proy .compare { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -749,6 +865,7 @@ dialog.lightbox::backdrop { background: transparent; }
       <nav class="hero-nav" aria-label="Partes de la documentación">
         <a href="#empezar">Manual de usuario</a>
         <a href="#documentacion-tecnica">Documentación técnica</a>
+        <a href="#manual-proyecto">Manual de proyecto</a>
       </nav>
     </div>
     <figure class="hero-shot">
@@ -793,7 +910,7 @@ dialog.lightbox::backdrop { background: transparent; }
       </ul>
 
       <h3>Cómo leer esta documentación</h3>
-      <p>Esta página reúne dos de los entregables del trabajo:</p>
+      <p>Esta página reúne tres de los entregables del trabajo:</p>
       <div class="intro-parts">
         <a href="#empezar">
           <span class="part-num">Parte 1 · 11 capítulos</span>
@@ -804,6 +921,11 @@ dialog.lightbox::backdrop { background: transparent; }
           <span class="part-num">Parte 2 · 9 capítulos</span>
           <span class="part-title">Documentación técnica</span>
           <span class="part-desc">Cómo está armado por dentro: hilos, protocolo y formatos de archivo. Para quien siga desarrollando el proyecto.</span>
+        </a>
+        <a href="#manual-proyecto">
+          <span class="part-num">Parte 3 · 10 capítulos</span>
+          <span class="part-title">Manual de proyecto</span>
+          <span class="part-desc">Cómo trabajamos en equipo: quién hizo qué, semana a semana, herramientas, problemas y qué haríamos distinto.</span>
         </a>
       </div>
     </div>
@@ -827,6 +949,7 @@ dialog.lightbox::backdrop { background: transparent; }
       <li><a href="#desinstalar">Desinstalar</a></li>
     </ol>
     <a class="toc-switch" href="#documentacion-tecnica">Documentación técnica →</a>
+    <a class="toc-switch" href="#manual-proyecto">Manual de proyecto →</a>
   </nav>
 
   <main>
@@ -846,6 +969,7 @@ dialog.lightbox::backdrop { background: transparent; }
         <li><a href="#desinstalar">Desinstalar</a></li>
       </ol>
       <a class="toc-switch" href="#documentacion-tecnica">Documentación técnica →</a>
+      <a class="toc-switch" href="#manual-proyecto">Manual de proyecto →</a>
     </details>
 
     <!-- 1 -->
@@ -1596,6 +1720,7 @@ rm -rf ~/.local/share/stardew-valley</pre></div>
       <li><a href="#tec-extender">Seguir desarrollando</a></li>
     </ol>
     <a class="toc-switch" href="#empezar">← Manual de usuario</a>
+    <a class="toc-switch" href="#manual-proyecto">Manual de proyecto →</a>
   </nav>
 
   <main>
@@ -1613,6 +1738,7 @@ rm -rf ~/.local/share/stardew-valley</pre></div>
         <li><a href="#tec-extender">Seguir desarrollando</a></li>
       </ol>
       <a class="toc-switch" href="#empezar">← Manual de usuario</a>
+      <a class="toc-switch" href="#manual-proyecto">Manual de proyecto →</a>
     </details>
 
     <!-- 1 -->
@@ -2471,6 +2597,346 @@ ground_items = [ ... ]
         <span class="note-title">Sobre los diagramas</span>
         <p>Los de esta página están escritos en Mermaid, texto plano como PlantUML, dentro de la misma página. Los del cliente SDL están en PlantUML en <code>client/sdl/docs/</code> y se regeneran con <code>plantuml client/sdl/docs/*.puml</code>.</p>
       </div>
+    </section>
+  </main>
+</div>
+</div>
+
+<!-- ==================== Manual de proyecto ==================== -->
+<div class="proy" id="manual-proyecto">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Manual de proyecto · TP final · 2C 2026</p>
+    <h1>Cómo hicimos Stardew Valley</h1>
+    <p class="lead">Quién hizo qué, cómo nos organizamos semana a semana, en qué nos desviamos del plan, qué herramientas usamos, qué costó más y qué haríamos distinto.</p>
+    <ul class="facts">
+      <li><b>7</b><span>semanas, 12/10 al 30/11</span></li>
+      <li><b>135</b><span>pull requests</span></li>
+      <li><b>~700</b><span>commits</span></li>
+      <li><b>658</b><span>tests de GoogleTest</span></li>
+      <li><b>~36.000</b><span>líneas de código, más ~14.000 de tests</span></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#proy-equipo">Quién hizo qué</a></li>
+      <li><a href="#proy-organizacion">Cómo nos organizamos</a></li>
+      <li><a href="#proy-semanas">Semana a semana</a></li>
+      <li><a href="#proy-plan">Plan y desvíos</a></li>
+      <li><a href="#proy-herramientas">Herramientas</a></li>
+      <li><a href="#proy-documentacion">Documentación</a></li>
+      <li><a href="#proy-problemas">Puntos problemáticos</a></li>
+      <li><a href="#proy-resultado">¿Llegamos con todo?</a></li>
+      <li><a href="#proy-cambios">Qué cambiaríamos</a></li>
+      <li><a href="#proy-taller">Para Taller</a></li>
+    </ol>
+    <a class="toc-switch" href="#empezar">← Manual de usuario</a>
+    <a class="toc-switch" href="#documentacion-tecnica">← Documentación técnica</a>
+  </nav>
+
+  <main>
+    <details class="toc-mobile">
+      <summary>Contenido</summary>
+      <ol>
+        <li><a href="#proy-equipo">Quién hizo qué</a></li>
+        <li><a href="#proy-organizacion">Cómo nos organizamos</a></li>
+        <li><a href="#proy-semanas">Semana a semana</a></li>
+        <li><a href="#proy-plan">Plan y desvíos</a></li>
+        <li><a href="#proy-herramientas">Herramientas</a></li>
+        <li><a href="#proy-documentacion">Documentación</a></li>
+        <li><a href="#proy-problemas">Puntos problemáticos</a></li>
+        <li><a href="#proy-resultado">¿Llegamos con todo?</a></li>
+        <li><a href="#proy-cambios">Qué cambiaríamos</a></li>
+        <li><a href="#proy-taller">Para Taller</a></li>
+      </ol>
+      <a class="toc-switch" href="#empezar">← Manual de usuario</a>
+      <a class="toc-switch" href="#documentacion-tecnica">← Documentación técnica</a>
+    </details>
+
+    <!-- 1 -->
+    <section id="proy-equipo">
+      <p class="sec-num">Capítulo 1</p>
+      <h2 class="sec">Quién hizo qué</h2>
+      <p class="sec-intro">Cada integrante trabajó en su propia rama y entregó por pull request a <code>DevBranch</code>. Debajo de cada ficha, los PR principales.</p>
+
+      <div class="people">
+        <article class="person">
+          <header><h3>Mateo Uzarralde</h3><span class="branch">MateoDev · 113581</span></header>
+          <p class="role">Servidor, red, protocolo y persistencia</p>
+          <ul>
+            <li>Armó el repositorio: CMake, archivos de la cátedra, clang-format, CODEOWNERS y README.</li>
+            <li>Estructura base del servidor con hilos, sockets y colas, partidas y comunicación cliente-servidor.</li>
+            <li>El protocolo de cada funcionalidad: mapa, inventario, granja, minería, comercio, animales, cofres y muebles, regalos, enemigos, objetos del piso y acciones del jugador.</li>
+            <li>Identidad local, guardado y recuperación de partidas, cruce granja–pueblo, los diez pisos de la mazmorra, cabaña e interiores de los comerciantes.</li>
+            <li>Los cheats como comandos, y las últimas reorganizaciones del código del servidor.</li>
+            <li>Armó el reparto de tareas de las últimas semanas y revisó PR del equipo.</li>
+          </ul>
+          <p class="prs">#4 #12 #15 #18 #20 #31 #35 #40 #42 #50 #51 #58 #63 #113 #117 #125 #130 #135</p>
+        </article>
+
+        <article class="person">
+          <header><h3>José Gonzalez Casartelli</h3><span class="branch">JoseDev · 113633</span></header>
+          <p class="role">Modelo del juego en el servidor</p>
+          <ul>
+            <li>Contratos iniciales y modelo de partida con movimiento y colisiones.</li>
+            <li>Configuración del mundo en TOML, reloj configurable y cambio de día con confirmaciones.</li>
+            <li>Cultivos completos: tierra, siembra, riego, ciclo y calidad.</li>
+            <li>Energía, vida, desmayos y camas personales.</li>
+            <li>Combate: espada, esqueletos, orcos, vampiros, calaveras, trampas, botín y objetos del piso.</li>
+            <li>Exportar y restaurar el estado del mundo, cheats del modelo y simplificación del modelo.</li>
+            <li>Revisó PR del equipo.</li>
+          </ul>
+          <p class="prs">#9 #10 #13 #22 #25 #29 #33 #44 #46 #52 #54 #57 #61 #66 #70 #75 #76 #92 #98 #121 #129</p>
+        </article>
+
+        <article class="person">
+          <header><h3>Federica Guasch</h3><span class="branch">FedericaDev · 112453</span></header>
+          <p class="role">Cliente SDL: todo lo que se ve y se escucha en la partida</p>
+          <ul>
+            <li><strong>Mundo:</strong> granja, pueblo, mazmorra e interiores; terreno con caminos, bosque, agua y decoración; edificios y NPCs; iluminación de la mina.</li>
+            <li><strong>Personajes y enemigos:</strong> jugadores con su apariencia, animales y todos los enemigos, con ataques sincronizados con el servidor.</li>
+            <li><strong>Interfaz:</strong> inventario con calidades, cofre, regalos, reloj y fin de día, barras, avisos, chat, mapa general, menú, panel de controles y pantalla de victoria.</li>
+            <li><strong>Sonido:</strong> música por zona y efectos de cada acción.</li>
+            <li><strong>Calidad:</strong> reorganización en clases chicas, bucle a 60 cuadros por segundo fijos (4,17 % de CPU), Valgrind sin errores propios y documentación técnica del cliente.</li>
+          </ul>
+          <p class="prs">#11 #17 #23 #32 #34 #36 #53 #62 #73 #84 #87 #89 #95 #102 #111 #116 #122</p>
+        </article>
+
+        <article class="person">
+          <header><h3>Juana de la Torre</h3><span class="branch">JuanaDev · 113534</span></header>
+          <p class="role">Launcher Qt, editor de mapas, economía e instalador</p>
+          <ul>
+            <li><strong>Launcher:</strong> todas las pantallas, el lobby sin Qt con su versión de prueba, el hilo que hace los pedidos sin bloquear la interfaz, el lobby real y el paso de la conexión a SDL.</li>
+            <li><strong>Editor de mapas:</strong> modelo y validación (compartidos con el servidor), archivo TOML, grilla, paleta, deshacer, edificios enteros e interiores; carga de esos mapas en el servidor y los mundos que trae el juego.</li>
+            <li><strong>Economía y pueblo:</strong> oro, precios, los cuatro comerciantes con sus comandos de chat, vacas y gallinas, y el centro comunitario con sus premios y la victoria.</li>
+            <li><strong>Configuración y guardado:</strong> velocidad del día, combate y opciones en <code>world.toml</code>, guardados en la partida.</li>
+            <li><strong>Instalador</strong> (<code>install.sh</code>) y nuevos tipos de casilla (árbol, roca, cerco, pozo, flor, arbusto, puente) en el editor y en el juego.</li>
+            <li>Rediseño con imágenes del launcher, del menú del juego y del cartel de fin de día, y los tres manuales.</li>
+          </ul>
+          <p class="prs">#14 #19 #28 #30 #37 #39 #43 #47 #48 #49 #72 #74 #83 #99 #103 #109 #126</p>
+        </article>
+      </div>
+      <div class="note">
+        <p>Las revisiones las aprobaban Mateo o José, según <code>CODEOWNERS</code>.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section id="proy-organizacion">
+      <p class="sec-num">Capítulo 2</p>
+      <h2 class="sec">Cómo nos organizamos</h2>
+      <ul>
+        <li><strong>Comunicación:</strong> Discord y WhatsApp, más una reunión semanal con el corrector.</li>
+        <li><strong>Ramas:</strong> una por integrante (<code>MateoDev</code>, <code>JoseDev</code>, <code>FedericaDev</code>, <code>JuanaDev</code>), y una de integración (<code>DevBranch</code>), que después se pasaba a <code>main</code>.</li>
+        <li><strong>Pull requests:</strong> todo cambio entraba a <code>DevBranch</code> por PR, revisado por Mateo o José. Las correcciones de la revisión se hacían en el mismo PR antes de mergearlo.</li>
+        <li><strong>Reparto:</strong> por áreas al principio (servidor y red, modelo, cliente SDL, Qt). En la última semana antes del 17/11 se volvió a repartir por funcionalidad, con hitos diarios.</li>
+        <li><strong>Pedidos entre áreas:</strong> lo que una parte necesitaba de otra (una señal nueva del servidor, un dibujo nuevo en SDL, un formato de mapa) se pedía por el chat, y se conectaba cuando el cambio ya estaba en <code>DevBranch</code>.</li>
+        <li><strong>Calidad:</strong> clang-format y cppcheck en el pre-commit, tests con GoogleTest para cada parte y Valgrind antes de las entregas.</li>
+      </ul>
+    </section>
+
+    <!-- 3 -->
+    <section id="proy-semanas">
+      <p class="sec-num">Capítulo 3</p>
+      <h2 class="sec">Semana a semana</h2>
+      <p class="sec-intro">Lo que entró a <code>DevBranch</code> cada semana, según los PR mergeados.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Semana</th><th>Qué se hizo</th></tr></thead>
+          <tbody>
+            <tr><td class="when">1<small>12 – 18 oct</small></td><td>Repositorio, CMake, clang-format y ramas. Contratos del modelo y primer movimiento con colisiones. Primer cliente SDL que mueve un jugador.</td></tr>
+            <tr><td class="when">2<small>19 – 25 oct</small></td><td>Servidor base con hilos, sockets y colas. Primera versión del launcher con un lobby de prueba. El corrector pidió no bloquear el hilo de Qt: se rehízo con un hilo trabajador y un <code>QTimer</code>.</td></tr>
+            <tr><td class="when">3<small>26 oct – 1 nov</small></td><td>Integración: configuración en TOML, partidas reales entre cliente y servidor, launcher Qt en <code>DevBranch</code>. Empieza el editor de mapas.</td></tr>
+            <tr><td class="when">4<small>2 – 8 nov</small></td><td>El launcher crea y se une a partidas reales y le pasa la conexión a SDL. Inventario, tierra, siembra y riego por red. Reloj y cambio de día. El servidor carga los mapas del editor. Identidad local.</td></tr>
+            <tr><td class="when">5<small>9 – 15 nov</small></td><td>La semana más cargada: guardado de partidas, pueblo, diez pisos de mazmorra, economía y comerciantes, centro comunitario, instalador, energía y vida, minería, combate, animales, cofres y muebles, regalos, orcos, chat, mapa general y sonidos.</td></tr>
+            <tr><td class="when">6<small>16 – 22 nov</small></td><td>Entrega del 17/11. Después: esqueletos por piso, camas, vampiros, calaveras, trampas, cofres de oro. Rediseño visual del launcher y de la interfaz SDL. Objetos del piso. Primeras reorganizaciones del código.</td></tr>
+            <tr><td class="when">7<small>23 – 30 nov</small></td><td>Animaciones de ataque, calidades, panel de controles, combate y velocidad del día configurables, decoraciones en mapas, editor y juego, edificios enteros en el editor, interiores de la cabaña y los locales, todos los cheats, reorganización final del código y documentación.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Commits por semana</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Semana</th><th class="num">Mateo</th><th class="num">José</th><th class="num">Federica</th><th class="num">Juana</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="num">32</td><td class="num">8</td><td class="num">16</td><td class="num">0</td></tr>
+            <tr><td>2</td><td class="num">35</td><td class="num">4</td><td class="num">0</td><td class="num">9</td></tr>
+            <tr><td>3</td><td class="num">17</td><td class="num">4</td><td class="num">3</td><td class="num">20</td></tr>
+            <tr><td>4</td><td class="num">44</td><td class="num">14</td><td class="num">35</td><td class="num">30</td></tr>
+            <tr><td>5</td><td class="num">44</td><td class="num">17</td><td class="num">52</td><td class="num">58</td></tr>
+            <tr><td>6</td><td class="num">12</td><td class="num">20</td><td class="num">51</td><td class="num">68</td></tr>
+            <tr><td>7</td><td class="num">12</td><td class="num">12</td><td class="num">41</td><td class="num">42</td></tr>
+            <tr class="total"><td>Total</td><td class="num">196</td><td class="num">79</td><td class="num">198</td><td class="num">227</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>La cantidad de commits muestra el ritmo de cada semana, no cuánto trabajó cada uno: cada integrante partía sus cambios de forma distinta (por ejemplo, Juana hacía commits de hasta 200 líneas, y otros commits del equipo son mucho más grandes). Sin contar los merges.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="proy-plan">
+      <p class="sec-num">Capítulo 4</p>
+      <h2 class="sec">Plan y desvíos</h2>
+      <div class="compare">
+        <div>
+          <h4>Lo que planeamos</h4>
+          <ul>
+            <li>Repartir por áreas: Mateo el servidor y la red, José el modelo, Federica el cliente SDL y Juana el launcher Qt y después el editor.</li>
+            <li>Ir fijando los hitos semana a semana.</li>
+            <li>Para la entrega del 17/11: comprar, plantar, regar, cosechar y vender el jueves; el resto el viernes y el sábado; prueba completa con dos clientes el domingo; el lunes solo arreglos.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Lo que pasó</h4>
+          <ul>
+            <li>La red del cliente y el paso de Qt a SDL no estaban asignados al principio: los tomaron Juana y Federica en la semana 4.</li>
+            <li>La economía, los comerciantes, los animales, el centro comunitario y el instalador se sumaron a Juana en el reparto de la última semana antes de la entrega.</li>
+            <li>Después del 17/11 seguimos dos semanas más con funcionalidades (interiores, decoraciones, cheats) y con la reorganización del código, que en el plan no estaba.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Cambios de diseño en el camino</h3>
+      <ul>
+        <li><strong>Launcher sin bloquear Qt:</strong> la primera versión llamaba al lobby desde el hilo de la interfaz. Por indicación del corrector se pasó a un hilo trabajador con dos colas, consultado por un <code>QTimer</code>.</li>
+        <li><strong>Ataques de enemigos:</strong> primero el cliente animaba al esqueleto y a los orcos cuando el jugador se acercaba. No respetaba las paredes ni los tiempos del servidor, así que ahora el servidor manda un contador de ataques y el cliente anima cuando sube.</li>
+        <li><strong>Cama de dos casillas:</strong> pasó de una casilla a dos para que coincida con el dibujo.</li>
+        <li><strong>Mapas y edificios:</strong> los mapas empezaron con una letra por edificio. Después se agregaron árboles, rocas, cercos, pozos, flores, arbustos y puentes, y los edificios pasaron a ocupar el bloque de su dibujo real, para que el editor y el juego coincidan.</li>
+        <li><strong>Reorganización:</strong> al acercarse la entrega, varios archivos (el principal del cliente SDL pasaba las 700 líneas, y el modelo del servidor) habían crecido demasiado y se dividieron en clases más chicas.</li>
+      </ul>
+    </section>
+
+    <!-- 5 -->
+    <section id="proy-herramientas">
+      <p class="sec-num">Capítulo 5</p>
+      <h2 class="sec">Herramientas</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Para</th><th>Qué usamos</th></tr></thead>
+          <tbody>
+            <tr><td>Sistema</td><td>Ubuntu 24.04, nativo o en WSL2 sobre Windows 11.</td></tr>
+            <tr><td>Editor</td><td>Visual Studio Code (la configuración de C++ está en <code>.vscode/</code>).</td></tr>
+            <tr><td>Compilación</td><td>CMake 3.28 con un <code>Makefile</code> de atajos (<code>make</code>, <code>make test</code>, <code>make valgrind</code>).</td></tr>
+            <tr><td>Formato y linter</td><td>clang-format 18 y cppcheck 2.13, corridos por pre-commit 3.6 antes de cada commit.</td></tr>
+            <tr><td>Tests</td><td>GoogleTest 1.14 con <code>ctest</code>. Los de Qt corren en modo <code>offscreen</code>, sin pantalla.</td></tr>
+            <tr><td>Memoria</td><td>Valgrind, con un script que revisa cada binario de tests (<code>scripts/check_memory.sh</code>).</td></tr>
+            <tr><td>Rendimiento</td><td><code>pidstat</code>, para medir el uso de CPU del cliente.</td></tr>
+            <tr><td>Versiones</td><td>Git y GitHub: ramas por integrante, pull requests, revisiones y <code>CODEOWNERS</code>. GitHub CLI (<code>gh</code>).</td></tr>
+            <tr><td>Diagramas</td><td>PlantUML (cliente SDL) y Mermaid (documentación técnica).</td></tr>
+            <tr><td>Comunicación</td><td>Discord y WhatsApp.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Asistentes de IA</h3>
+      <p>Lo usamos como permite la cátedra: el trabajo es nuestro y podemos defender cada decisión.</p>
+      <ul>
+        <li><strong>Federica</strong> usó Claude durante el desarrollo del cliente: para consultar cómo hacer cosas en SDL y libSDL2pp, entender errores de compilación, proponer la reorganización en clases, revisar los cambios antes de cada PR y redactar la documentación. Todo lo probó en el juego y lo corrigió según las revisiones.</li>
+        <li><strong>Juana</strong> usó Claude Code para proponer código, compilar, correr los tests y sacar capturas de la interfaz antes de cada commit, y para redactar la documentación. Cada commit lo revisó y lo subió ella, de a cambios chicos, para poder explicarlo.</li>
+      </ul>
+    </section>
+
+    <!-- 6 -->
+    <section id="proy-documentacion">
+      <p class="sec-num">Capítulo 6</p>
+      <h2 class="sec">Documentación que usamos</h2>
+      <p class="sec-intro">De dónde sacamos información para aprender cada tecnología y guiarnos.</p>
+      <div class="table-wrap sources">
+        <table>
+          <thead><tr><th>Tema</th><th>Fuente</th><th>Para qué nos sirvió</th></tr></thead>
+          <tbody>
+            <tr><td>Qt</td><td><a href="https://doc.qt.io/qt-6/reference-overview.html">Referencia de Qt 6</a><small>doc.qt.io/qt-6/reference-overview.html</small></td><td>Guía con enlaces a cada módulo y clase: widgets, señales y slots, <code>QTimer</code>, hojas de estilo, <code>QUndoStack</code>, <code>QTest</code>.</td></tr>
+            <tr><td>Qt</td><td><a href="https://youtube.com/playlist?list=PL6CJYn40gN6gf-G-o6syFwGrtq3kItEqI">Clases básicas de Qt</a><small>lista de videos en YouTube</small></td><td>Primeros pasos: ventanas, layouts, widgets y señales.</td></tr>
+            <tr><td>SDL</td><td><a href="https://wiki.libsdl.org/SDL2/CategoryAPI">Wiki de SDL2</a><small>wiki.libsdl.org/SDL2/CategoryAPI</small></td><td>La API de SDL2 por categoría: video, renderizado, eventos, teclado, mouse y audio.</td></tr>
+            <tr><td>SDL</td><td><a href="https://lazyfoo.net/tutorials/SDL/03_event_driven_programming/index.php">Tutoriales de Lazy Foo'</a><small>lazyfoo.net/tutorials/SDL</small></td><td>Ejemplos paso a paso: eventos, texturas, spritesheets y animación.</td></tr>
+            <tr><td>Hilos</td><td><a href="https://github.com/eldipa/hands-on-threads">hands-on-threads</a><small>github.com/eldipa/hands-on-threads</small></td><td>Hilos, colas bloqueantes, cierre ordenado y el patrón de aceptador y clientes que usa el servidor.</td></tr>
+            <tr><td>Configuración</td><td><a href="https://marzer.github.io/tomlplusplus/">toml++</a><small>marzer.github.io/tomlplusplus</small></td><td>La biblioteca con la que leemos y escribimos <code>world.toml</code>, los mapas y las partidas guardadas.</td></tr>
+            <tr><td>Juegos en red</td><td><a href="https://gafferongames.com">Gaffer On Games</a><small>gafferongames.com</small></td><td>Artículos sobre el bucle de juego con paso de tiempo fijo y sobre la red en juegos multijugador.</td></tr>
+            <tr><td>Otros años</td><td><a href="https://github.com/martinSaav/counter-strike-2D">counter-strike-2D</a><small>github.com/martinSaav/counter-strike-2D</small></td><td>TP final de otro cuatrimestre, para ver cómo organizaron un juego cliente-servidor con SDL y Qt.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Además</h3>
+      <ul>
+        <li>El material de la cátedra: clases de sockets, hilos y colas, y las clases <code>Socket</code>, <code>Thread</code> y <code>Queue</code>.</li>
+        <li>Los links y las respuestas del corrector en las reuniones semanales.</li>
+        <li>Documentación de libSDL2pp, GoogleTest y CMake.</li>
+        <li>cppreference, para la biblioteca estándar de C++20.</li>
+        <li>Asistentes de IA para consultas puntuales, siempre contrastadas con lo anterior.</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section id="proy-problemas">
+      <p class="sec-num">Capítulo 7</p>
+      <h2 class="sec">Puntos problemáticos</h2>
+      <h3>Como equipo</h3>
+      <ul>
+        <li><strong>Dependencias entre partes:</strong> muchas funcionalidades necesitaban a dos o tres personas (modelo, protocolo, dibujo). Si una parte se demoraba, la otra quedaba esperando o con un PR abierto que después chocaba con los demás.</li>
+        <li><strong>Conflictos al mergear:</strong> <code>CMakeLists.txt</code> y algunos archivos compartidos los tocaba todo el equipo. Hubo commits que llegaron tarde a un PR que ya se había mergeado y tuvieron que ir en otro.</li>
+        <li><strong>Integrar el launcher con el juego:</strong> pasar la misma conexión de Qt a SDL, sin abrir una segunda sesión, se tuvo que acordar entre dos personas y al principio no estaba asignado.</li>
+        <li><strong>Mucho en poco tiempo:</strong> la semana 5 concentró la mayor parte de las funcionalidades del enunciado, y la reorganización del código quedó para el final.</li>
+      </ul>
+      <h3>Técnicos</h3>
+      <ul>
+        <li><strong>Aprender SDL:</strong> texturas, recortes de spritesheets, capas, transparencias, eventos, y ubicar bien cada sprite en su celda con assets de márgenes y tamaños distintos.</li>
+        <li><strong>Qt y los hilos:</strong> la interfaz nunca puede esperar a la red. Hubo que separar el lobby en una interfaz sin Qt, un hilo trabajador y un <code>QTimer</code>.</li>
+        <li><strong>Sincronizar con el servidor:</strong> el cliente no decide nada, así que varias animaciones esperaron a que el servidor mandara la información necesaria.</li>
+        <li><strong>Que el editor y el juego coincidan:</strong> qué se camina, dónde aparece el jugador, el tamaño de cada edificio. Se resolvió compartiendo el modelo del editor con el servidor.</li>
+        <li><strong>Valgrind con Qt y SDL:</strong> las bibliotecas del sistema (PulseAudio, drivers de video, hilos internos de Qt) llenan el reporte de avisos ajenos. Bajo Valgrind el cliente es tan lento que la cola de mensajes se llenaba.</li>
+        <li><strong>Tests con puertos fijos:</strong> si se corrían en paralelo fallaban al azar porque escuchaban en el mismo puerto. Se corren de a uno.</li>
+        <li><strong>Git de Windows sobre WSL:</strong> cambiaba los fines de línea y los permisos de los archivos. Se usa solo el git de Ubuntu.</li>
+      </ul>
+    </section>
+
+    <!-- 8 -->
+    <section id="proy-resultado">
+      <p class="sec-num">Capítulo 8</p>
+      <h2 class="sec">¿Llegamos con todo?</h2>
+      <div class="answer">
+        <span class="label">Respuesta corta</span>
+        <span class="big">Sí, llegamos con todo.</span>
+        <p>Cumplimos con lo que pide el enunciado. Están implementados la granja con cultivos, calidades y animales; la mazmorra de diez pisos con minería y todos los enemigos y trampas; el pueblo con los cuatro comerciantes y el centro comunitario; el multijugador con chat, regalos y mapa general; la persistencia; la configuración en TOML; el menú del juego; los cheats recomendados; el editor de mapas; el instalador y la documentación.</p>
+      </div>
+
+      <h3>Lo que nos gustaría agregar</h3>
+      <p>Nos quedamos con ganas de seguir: con más tiempo nos gustaría sumarle al juego más funcionalidades, más allá de lo que pide el enunciado.</p>
+    </section>
+
+    <!-- 9 -->
+    <section id="proy-cambios">
+      <p class="sec-num">Capítulo 9</p>
+      <h2 class="sec">Si volviéramos a hacerlo</h2>
+      <h3>Organizarnos mejor</h3>
+      <ul>
+        <li>Acordar al principio las interfaces entre las partes (protocolo, contratos del modelo, formato de los mapas) y asignar desde el primer día quién integra cada cosa, en vez de descubrir más tarde que nadie tenía la red del cliente.</li>
+        <li>Armar un cronograma completo con hitos de integración cada semana, para no concentrar casi todo en una sola semana.</li>
+        <li>PR más chicos y mergeados más seguido, para tener menos conflictos y menos esperas entre nosotros.</li>
+        <li>Definir el alcance de cada funcionalidad antes de empezarla, y dejar de sumar funcionalidades unos días antes de la entrega.</li>
+      </ul>
+      <h3>Código más limpio</h3>
+      <ul>
+        <li>Separar en clases chicas desde el principio, en vez de reorganizar al final (cliente SDL, modelo del servidor, launcher y editor tuvieron su refactor).</li>
+        <li>Acordar convenciones comunes de entrada: hoy el cliente SDL usa nombres en castellano y el resto en inglés.</li>
+        <li>Escribir los tests junto con cada funcionalidad y con puertos que no choquen, para poder correrlos en paralelo.</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section id="proy-taller">
+      <p class="sec-num">Capítulo 10</p>
+      <h2 class="sec">Qué agregaríamos a Taller</h2>
+      <p>Creemos que en las clases deberían incluirse <strong>métodos o formas de trabajar en grupo de manera más eficiente</strong>. El TP final es el primer proyecto grande en equipo de la materia, y lo que más nos costó no fue una tecnología sino coordinarnos. Por ejemplo:</p>
+      <ul>
+        <li>cómo dividir un proyecto en módulos con interfaces acordadas, para que cada uno avance sin esperar a los demás;</li>
+        <li>un flujo de trabajo con git para equipos: ramas, pull requests, revisiones y cómo resolver conflictos;</li>
+        <li>cómo planificar por hitos chicos e integrar seguido, con algo de integración continua (por ejemplo, correr los tests en cada PR).</li>
+      </ul>
     </section>
   </main>
 </div>
