@@ -904,7 +904,7 @@ dialog.lightbox::backdrop { background: transparent; }
       <ul>
         <li><strong>Cliente-servidor.</strong> El servidor corre el bucle del juego y decide todo: movimiento, cultivos, combate, economía, el paso del tiempo y el guardado. El cliente solo manda lo que quiere hacer el jugador y dibuja lo que el servidor le responde.</li>
         <li><strong>Protocolo propio.</strong> Binario, sobre TCP y con sockets bloqueantes. No usa HTTP ni otros protocolos estándar.</li>
-        <li><strong>Tecnologías.</strong> C++20 sobre Ubuntu 24.04, con Qt para el launcher y el editor, SDL2 para la ventana del juego, TOML para la configuración y los mapas, y GoogleTest para los tests.</li>
+        <li><strong>Tecnologías.</strong> C++20 sobre Ubuntu 24.04, con Qt para el launcher y el editor, SDL2 para la ventana del juego y TOML para la configuración y los mapas.</li>
         <li><strong>Editor de mapas.</strong> Un programa aparte, pedido a los grupos de cuatro, para crear mundos nuevos: granja, pueblo y los 10 niveles de la mazmorra.</li>
         <li><strong>Instalador.</strong> <code>install.sh</code> instala las dependencias, compila, corre los tests y copia los programas, los assets y la configuración a sus carpetas.</li>
       </ul>
@@ -1700,7 +1700,6 @@ rm -rf ~/.local/share/stardew-valley</pre></div>
       <li>Sockets TCP bloqueantes</li>
       <li>Qt 6.4 · SDL2 + libSDL2pp</li>
       <li>toml++ 3.4</li>
-      <li>GoogleTest</li>
     </ul>
   </div>
 </header>
@@ -1768,7 +1767,7 @@ flowchart LR
         <div class="rule"><b>Servidor autoritativo</b><p>Movimiento, cultivos, combate, economía y tiempo se calculan en el servidor. El cliente SDL es <em>dummy</em>: manda pedidos y dibuja lo que recibe.</p></div>
         <div class="rule"><b>Un hilo por partida</b><p>Cada partida tiene su <code>GameLoop</code>, el único hilo que toca su <code>World</code>. Por eso el modelo no tiene locks.</p></div>
         <div class="rule"><b>Colas entre hilos</b><p>Los hilos solo se pasan datos con la <code>Queue</code> de la cátedra. El <code>GameLoop</code> y la interfaz usan siempre <code>try_push</code>/<code>try_pop</code>: nunca se bloquean.</p></div>
-        <div class="rule"><b>Modelo sin dependencias gráficas</b><p>El lobby, el modelo del editor y el del servidor no usan Qt ni SDL, así se prueban con GoogleTest sin pantalla.</p></div>
+        <div class="rule"><b>Modelo sin dependencias gráficas</b><p>El lobby, el modelo del editor y el del servidor no usan Qt ni SDL, así se prueban sin pantalla.</p></div>
       </div>
 
       <h3>Carpetas</h3>
@@ -1789,7 +1788,7 @@ flowchart LR
             <tr><td class="mono">client/sdl/</td><td>El juego: <code>GameSession</code> y sus estados, renderers, interfaz y sonido.</td></tr>
             <tr><td class="mono">client/character/</td><td>Capas y colores del personaje, compartidos por Qt y SDL.</td></tr>
             <tr><td class="mono">editor/model/, editor/qt/</td><td>Modelo del mapa sin Qt (también lo usa el servidor) y la ventana del editor.</td></tr>
-            <tr><td class="mono">tests/</td><td>Tests de GoogleTest, uno o más ejecutables por área.</td></tr>
+            <tr><td class="mono">tests/</td><td>Tests, uno o más ejecutables por área.</td></tr>
           </tbody>
         </table>
       </div>
@@ -2613,8 +2612,7 @@ ground_items = [ ... ]
       <li><b>7</b><span>semanas, 12/10 al 30/11</span></li>
       <li><b>135</b><span>pull requests</span></li>
       <li><b>~700</b><span>commits</span></li>
-      <li><b>658</b><span>tests de GoogleTest</span></li>
-      <li><b>~36.000</b><span>líneas de código, más ~14.000 de tests</span></li>
+      <li><b>~36.000</b><span>líneas de código</span></li>
     </ul>
   </div>
 </header>
@@ -2735,7 +2733,7 @@ ground_items = [ ... ]
         <li><strong>Pull requests:</strong> todo cambio entraba a <code>DevBranch</code> por PR, revisado por Mateo o José. Las correcciones de la revisión se hacían en el mismo PR antes de mergearlo.</li>
         <li><strong>Reparto:</strong> por áreas al principio (servidor y red, modelo, cliente SDL, Qt). En la última semana antes del 17/11 se volvió a repartir por funcionalidad, con hitos diarios.</li>
         <li><strong>Pedidos entre áreas:</strong> lo que una parte necesitaba de otra (una señal nueva del servidor, un dibujo nuevo en SDL, un formato de mapa) se pedía por el chat, y se conectaba cuando el cambio ya estaba en <code>DevBranch</code>.</li>
-        <li><strong>Calidad:</strong> clang-format y cppcheck en el pre-commit, tests con GoogleTest para cada parte y Valgrind antes de las entregas.</li>
+        <li><strong>Calidad:</strong> clang-format y cppcheck en el pre-commit, tests para cada parte y Valgrind antes de las entregas.</li>
       </ul>
     </section>
 
@@ -2823,7 +2821,7 @@ ground_items = [ ... ]
             <tr><td>Editor</td><td>Visual Studio Code (la configuración de C++ está en <code>.vscode/</code>).</td></tr>
             <tr><td>Compilación</td><td>CMake 3.28 con un <code>Makefile</code> de atajos (<code>make</code>, <code>make test</code>, <code>make valgrind</code>).</td></tr>
             <tr><td>Formato y linter</td><td>clang-format 18 y cppcheck 2.13, corridos por pre-commit 3.6 antes de cada commit.</td></tr>
-            <tr><td>Tests</td><td>GoogleTest 1.14 con <code>ctest</code>. Los de Qt corren en modo <code>offscreen</code>, sin pantalla.</td></tr>
+            <tr><td>Tests</td><td>Corridos con <code>ctest</code>. Los de Qt corren en modo <code>offscreen</code>, sin pantalla.</td></tr>
             <tr><td>Memoria</td><td>Valgrind, con un script que revisa cada binario de tests (<code>scripts/check_memory.sh</code>).</td></tr>
             <tr><td>Rendimiento</td><td><code>pidstat</code>, para medir el uso de CPU del cliente.</td></tr>
             <tr><td>Versiones</td><td>Git y GitHub: ramas por integrante, pull requests, revisiones y <code>CODEOWNERS</code>. GitHub CLI (<code>gh</code>).</td></tr>
@@ -2865,7 +2863,7 @@ ground_items = [ ... ]
       <ul>
         <li>El material de la cátedra: clases de sockets, hilos y colas, y las clases <code>Socket</code>, <code>Thread</code> y <code>Queue</code>.</li>
         <li>Los links y las respuestas del corrector en las reuniones semanales.</li>
-        <li>Documentación de libSDL2pp, GoogleTest y CMake.</li>
+        <li>Documentación de libSDL2pp y CMake.</li>
         <li>cppreference, para la biblioteca estándar de C++20.</li>
         <li>Asistentes de IA para consultas puntuales, siempre contrastadas con lo anterior.</li>
       </ul>
