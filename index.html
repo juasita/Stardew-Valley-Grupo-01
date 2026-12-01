@@ -566,6 +566,36 @@ body {
   color: var(--wood);
 }
 .manual .intro-parts .part-desc { display: block; font-size: .95rem; }
+
+/* Video demo: mismo marco de madera que las capturas */
+.manual figure.video { margin: 18px 0 30px; }
+.manual figure.video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 2px;
+}
+.manual figure.video figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.manual .video-btn {
+  flex: none;
+  padding: 6px 12px;
+  border: 2px solid var(--wood-dark);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--wood);
+  font: 700 .95rem/1.2 var(--font-display);
+  cursor: pointer;
+}
+.manual .video-btn:hover { background: var(--parchment); color: var(--parchment-ink); }
+.manual .video-btn:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
 @media (max-width: 960px) {
   .manual .intro .wrap { padding-block: 36px 40px; }
   .manual .intro-parts { grid-template-columns: minmax(0, 1fr); }
@@ -899,6 +929,21 @@ dialog.lightbox::backdrop { background: transparent; }
         </div>
       </div>
       <p><strong>El juego termina cuando se completan todos los sets del centro comunitario.</strong> Se puede jugar solo o en cooperativo: quien crea la partida comparte su código y los demás se unen con él. Cada jugador tiene su personaje, su inventario y su propio oro, y la partida se guarda sola al terminar cada día.</p>
+
+      <h3 id="video">El juego en video</h3>
+      <p>Un recorrido por todo lo que tiene el juego: crear la partida y el personaje, trabajar la granja y criar animales, comprar en las tiendas del pueblo, jugar en cooperativo con el chat, bajar a la mazmorra, completar el centro comunitario y armar un mundo con el editor de mapas.</p>
+      <figure class="shot video">
+        <div class="frame">
+          <video id="video-demo" controls preload="metadata" playsinline poster="img/video_portada.jpg" width="1920" height="1080">
+            <source src="vid/Stardew.mp4" type="video/mp4">
+            Tu navegador no puede reproducir el video. <a href="vid/Stardew.mp4">Descargalo</a> para verlo.
+          </video>
+        </div>
+        <figcaption>
+          <span><b>Demo del juego</b> · 4 min. Con <kbd>Esc</kbd> se sale de la pantalla completa.</span>
+          <button type="button" class="video-btn" data-fullscreen="video-demo">Ver en pantalla completa</button>
+        </figcaption>
+      </figure>
 
       <h3>Cómo está hecho</h3>
       <ul>
@@ -2979,6 +3024,23 @@ document.querySelectorAll('.cmd').forEach(function (block) {
 });
 document.querySelectorAll('.toc-mobile a').forEach(function (link) {
   link.addEventListener('click', function () { link.closest('details').open = false; });
+});
+
+// Botón "Ver en pantalla completa" del video demo. Los controles del video
+// también tienen su propio botón; este lo hace visible y además lo reproduce.
+document.querySelectorAll('[data-fullscreen]').forEach(function (button) {
+  var video = document.getElementById(button.getAttribute('data-fullscreen'));
+  if (!video) return;
+  var enter = video.requestFullscreen || video.webkitRequestFullscreen || video.webkitEnterFullscreen;
+  if (!enter) { button.hidden = true; return; }
+  button.addEventListener('click', function () {
+    try {
+      var result = enter.call(video);
+      if (result && result.catch) result.catch(function () {});
+    } catch (e) { return; }
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(function () {});
+  });
 });
 </script>
 
