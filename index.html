@@ -950,7 +950,7 @@ dialog.lightbox::backdrop { background: transparent; }
         <li><strong>Cliente-servidor.</strong> El servidor corre el bucle del juego y decide todo: movimiento, cultivos, combate, economía, el paso del tiempo y el guardado. El cliente solo manda lo que quiere hacer el jugador y dibuja lo que el servidor le responde.</li>
         <li><strong>Protocolo propio.</strong> Binario, sobre TCP y con sockets bloqueantes. No usa HTTP ni otros protocolos estándar.</li>
         <li><strong>Tecnologías.</strong> C++20 sobre Ubuntu 24.04, con Qt para el launcher y el editor, SDL2 para la ventana del juego y TOML para la configuración y los mapas.</li>
-        <li><strong>Editor de mapas.</strong> Un programa aparte, pedido a los grupos de cuatro, para crear mundos nuevos: granja, pueblo y los 10 niveles de la mazmorra.</li>
+        <li><strong>Editor de mapas.</strong> Un programa aparte, pedido a los grupos de cuatro, para crear mundos nuevos: granja, pueblo, los 10 niveles de la mazmorra y los interiores de la cabaña y de los locales.</li>
         <li><strong>Instalador.</strong> <code>install.sh</code> instala las dependencias, compila, corre los tests y copia los programas, los assets y la configuración a sus carpetas.</li>
       </ul>
 
@@ -1037,7 +1037,7 @@ dialog.lightbox::backdrop { background: transparent; }
         <div class="program">
           <code>stardew_editor</code>
           <h4>Editor de mapas</h4>
-          <p>Para dibujar mundos nuevos: granja, pueblo y los 10 niveles de la mazmorra.</p>
+          <p>Para dibujar mundos nuevos: granja, pueblo, los 10 niveles de la mazmorra y los interiores.</p>
         </div>
       </div>
 
@@ -1467,12 +1467,15 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
       </div>
       <h4>Animales</h4>
       <p>Las vacas y gallinas se compran a Marnie, en el pueblo. Cuando un animal tiene su producto listo, aparece un globito con la leche o el huevo: hacé <strong>clic derecho</strong> sobre él para juntarlo. La granja admite hasta 5 vacas y 10 gallinas.</p>
+      <h4>La cabaña</h4>
+      <p>Para entrar, caminá hasta la puerta de la cabaña. Para volver a la granja, pisá la salida del cuarto.</p>
       <h4>Cama, muebles y cofres</h4>
-      <p>La cama viene en tu inventario: colocala para poder dormir. Con una cama, un mueble o un cofre en la mano se ve un recuadro blanco donde se va a poner; hacé clic para colocarlo. La cama ocupa <strong>dos casillas</strong>. En un cofre abierto, un clic en un casillero mueve todo y un clic derecho mueve de a uno.</p>
+      <p>La cama viene en tu inventario: colocala para poder dormir. La cama, los muebles y los cofres se ponen en la granja o adentro de la cabaña; los cuadros, en una pared de la cabaña que tenga piso abajo. Con uno de ellos en la mano se ve un recuadro blanco donde se va a poner; hacé clic para colocarlo. La cama ocupa <strong>dos casillas</strong>. En un cofre abierto, un clic en un casillero mueve todo y un clic derecho mueve de a uno.</p>
 
       <h3>El pueblo</h3>
       <p>Se llega por el camino que sale de la granja (en el mapa general figura como «Al pueblo»). Ahí están los comerciantes, el centro comunitario y la entrada a la mazmorra.</p>
-      <p>Para comprar o vender, hacé <strong>clic sobre el comerciante</strong> y escribí en el chat:</p>
+      <p>Cada comerciante está parado delante de su local y también adentro. Para entrar, caminá hasta la puerta; para volver al pueblo, pisá la salida del local.</p>
+      <p>Para comprar o vender, hacé <strong>clic sobre el comerciante</strong>, afuera o adentro, y escribí en el chat:</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
@@ -1558,6 +1561,10 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
           <tbody>
             <tr><td><kbd>G</kbd></td><td>Da semillas de frutilla.</td></tr>
             <tr><td><code>/oro &lt;cantidad&gt;</code></td><td>Suma (o resta, con un número negativo) oro.</td></tr>
+            <tr><td><code>/vida &lt;cantidad&gt;</code></td><td>Pone tu vida en ese valor.</td></tr>
+            <tr><td><code>/energia &lt;cantidad&gt;</code></td><td>Pone tu energía en ese valor.</td></tr>
+            <tr><td><code>/bajar</code></td><td>En la mazmorra, te pasa al piso siguiente.</td></tr>
+            <tr><td><code>/cuidar_cultivos</code></td><td>Riega todos los cultivos de la granja.</td></tr>
             <tr><td><code>/cuidar_animales</code></td><td>Junta los productos de todos los animales.</td></tr>
             <tr><td><code>/completar_bundle &lt;cultivos | metales | animales | pelea | dinero&gt;</code></td><td>Completa una parte del centro comunitario.</td></tr>
             <tr><td><code>/completar_bundles</code></td><td>Completa todo el centro comunitario y gana la partida.</td></tr>
@@ -1577,7 +1584,7 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
       <h3>Las partes de la ventana</h3>
       <ul>
         <li><strong>Nombre del mundo:</strong> el que ven los jugadores al crear una partida. De 1 a 24 caracteres entre letras (con tildes y ñ), números, espacio, guion y apóstrofo.</li>
-        <li><strong>Zona:</strong> la granja, el pueblo o uno de los 10 niveles de la mazmorra. Al entrar a la mazmorra se llega al nivel 1.</li>
+        <li><strong>Zona:</strong> la granja, el pueblo, uno de los 10 niveles de la mazmorra, el interior de la cabaña o el local de un comerciante (ver <a href="#editor-interiores">Interiores</a>). Al entrar a la mazmorra se llega al nivel 1.</li>
         <li><strong>Pincel:</strong> la paleta con las casillas que admite la zona elegida.</li>
         <li><strong>Problemas:</strong> lo que le falta al mapa para poder guardarse. Se actualiza mientras pintás; con un clic en un problema vas a su zona.</li>
         <li><strong>La grilla:</strong> el mapa de la zona, dibujado con las mismas imágenes del juego.</li>
@@ -1585,7 +1592,7 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
 
       <h3>Crear un mundo paso a paso</h3>
       <ol class="steps">
-        <li><div><p><strong>Archivo → Nuevo.</strong> Empieza con la granja y el pueblo de 40 × 30 casillas y cada nivel de la mazmorra de 30 × 20. Para partir de uno existente, usá <strong>Archivo → Abrir</strong>.</p></div></li>
+        <li><div><p><strong>Archivo → Nuevo.</strong> Empieza con la granja y el pueblo de 40 × 30 casillas, cada nivel de la mazmorra de 30 × 20, y la cabaña y los locales de 10 × 10. Para partir de uno existente, usá <strong>Archivo → Abrir</strong>.</p></div></li>
         <li><div><p><strong>Escribí el nombre del mundo.</strong></p></div></li>
         <li><div><p><strong>Pintá cada zona.</strong> Elegí la zona y un pincel, y hacé clic o arrastrá con el botón izquierdo. Con <kbd>Shift</kbd> apretado, arrastrar marca un rectángulo que se pinta entero al soltar.</p></div></li>
         <li><div><p><strong>Poné los edificios</strong> (ver abajo) hasta que la lista de problemas quede vacía.</p></div></li>
@@ -1614,6 +1621,15 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
         </table>
       </div>
 
+      <h3 id="editor-interiores">Interiores</h3>
+      <p>La cabaña y los locales de Marnie, Clint, Pierre y Robin tienen su propia zona. En el juego se entra pisando la puerta del edificio y se aparece en la casilla de arriba de la salida del interior.</p>
+      <ul>
+        <li>Un mapa nuevo los trae de 10 × 10, con paredes alrededor, la salida abajo en el medio y, en cada local, el comerciante en la fila 3.</li>
+        <li>La cabaña admite suelo, pared y salida a la granja. Los muebles los pone cada jugador en el juego.</li>
+        <li>Cada local admite suelo, pared, obstáculo, salida al pueblo y su comerciante. Adentro del local, el comerciante es una casilla común, no un edificio. En el juego, cada obstáculo se dibuja como un mueble del local.</li>
+        <li>El juego dibuja el frente de una pared con suelo abajo de 3 casillas de alto, pero bloquea solo la casilla pintada. Una pared en el medio del cuarto conviene pintarla de 3 casillas de alto, para que no se pueda caminar por encima de su dibujo.</li>
+      </ul>
+
       <h3>Qué necesita un mapa para guardarse</h3>
       <p>Un mapa con problemas no se guarda: el mensaje los lista todos. El servidor revisa lo mismo al cargarlo.</p>
       <div class="table-wrap">
@@ -1624,6 +1640,8 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
             <tr><td>Granja</td><td>Una sola cabaña y al menos una salida al pueblo. La casilla de abajo de la cabaña se tiene que poder caminar, y desde ahí se tiene que llegar caminando a una salida.</td></tr>
             <tr><td>Pueblo</td><td>Uno de cada uno: Marnie, Clint, Pierre, Robin, centro comunitario y entrada a la mazmorra. Al menos una salida a la granja.</td></tr>
             <tr><td>Mazmorra</td><td>10 niveles, cada uno con al menos una salida. Del 1 al 9, una sola escalera al nivel siguiente; el 10 no tiene.</td></tr>
+            <tr><td>Interior de la cabaña</td><td>Una sola salida a la granja, con la casilla de arriba caminable.</td></tr>
+            <tr><td>Locales</td><td>Una sola salida al pueblo, con la casilla de arriba caminable, y un solo comerciante, el del local. Desde la salida se tiene que llegar caminando hasta al lado del comerciante.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1639,15 +1657,16 @@ stardew_launcher --demo                 <span class="c"># sin servidor, para rec
             <tr><td><code>*</code></td><td>Flor</td><td>granja, pueblo</td><td>sí</td></tr>
             <tr><td><code>=</code></td><td>Puente</td><td>granja, pueblo</td><td>sí</td></tr>
             <tr><td><code>~</code></td><td>Agua</td><td>granja, pueblo</td><td>no</td></tr>
-            <tr><td><code>o</code> <code>t</code> <code>r</code> <code>f</code> <code>w</code> <code>b</code></td><td>Obstáculo, árbol, roca, cerco, pozo, arbusto</td><td>granja, pueblo</td><td>no</td></tr>
+            <tr><td><code>o</code></td><td>Obstáculo</td><td>granja, pueblo, locales</td><td>no</td></tr>
+            <tr><td><code>t</code> <code>r</code> <code>f</code> <code>w</code> <code>b</code></td><td>Árbol, roca, cerco, pozo, arbusto</td><td>granja, pueblo</td><td>no</td></tr>
             <tr><td><code>H</code></td><td>Cabaña</td><td>granja</td><td>no</td></tr>
-            <tr><td><code>&gt;</code></td><td>Salida al pueblo</td><td>granja</td><td>sí</td></tr>
-            <tr><td><code>M</code> <code>C</code> <code>P</code> <code>R</code></td><td>Marnie, Clint, Pierre, Robin</td><td>pueblo</td><td>no</td></tr>
+            <tr><td><code>&gt;</code></td><td>Salida al pueblo</td><td>granja, locales</td><td>sí</td></tr>
+            <tr><td><code>M</code> <code>C</code> <code>P</code> <code>R</code></td><td>Marnie, Clint, Pierre, Robin</td><td>pueblo; cada uno, también en su local</td><td>no</td></tr>
             <tr><td><code>U</code></td><td>Centro comunitario</td><td>pueblo</td><td>no</td></tr>
             <tr><td><code>E</code></td><td>Entrada a la mazmorra</td><td>pueblo</td><td>sí</td></tr>
-            <tr><td><code>&lt;</code></td><td>Salida a la granja</td><td>pueblo</td><td>sí</td></tr>
-            <tr><td><code>_</code></td><td>Suelo</td><td>mazmorra</td><td>sí</td></tr>
-            <tr><td><code>#</code></td><td>Pared</td><td>mazmorra</td><td>no</td></tr>
+            <tr><td><code>&lt;</code></td><td>Salida a la granja</td><td>pueblo, cabaña</td><td>sí</td></tr>
+            <tr><td><code>_</code></td><td>Suelo</td><td>mazmorra, cabaña, locales</td><td>sí</td></tr>
+            <tr><td><code>#</code></td><td>Pared</td><td>mazmorra, cabaña, locales</td><td>no</td></tr>
             <tr><td><code>S</code></td><td>Escalera al nivel siguiente</td><td>mazmorra</td><td>sí</td></tr>
             <tr><td><code>X</code></td><td>Salida de la mazmorra</td><td>mazmorra</td><td>sí</td></tr>
           </tbody>
@@ -1671,7 +1690,13 @@ rows = [
 <span class="c"># igual que la granja</span>
 
 [[dungeon]]
-<span class="c"># nivel 1; [[dungeon]] aparece 10 veces, en orden</span></pre></div>
+<span class="c"># nivel 1; [[dungeon]] aparece 10 veces, en orden</span>
+
+[cabin]
+<span class="c"># interior de la cabaña, igual que la granja</span>
+
+[pierre_shop]
+<span class="c"># también clint_shop, marnie_shop y robin_shop</span></pre></div>
     </section>
 
     <!-- 10 -->
@@ -2037,6 +2062,8 @@ classDiagram
     -map : Map
     -town : optional~TownConnection~
     -dungeon : optional~DungeonConnection~
+    -cabin : optional~CabinConnection~
+    -shops : vector~ShopConnection~
     -soil : optional~Soil~
     -players : map~PlayerId, Player~
     -clock : GameClock
@@ -2066,11 +2093,13 @@ classDiagram
     +soil : Soil
     +town_map : Map
     +dungeon_levels
+    +cabin
+    +shops
   }
   GameModel <|.. World
   World *-- "*" Player
   Player *-- Inventory
-  World *-- Map : granja, pueblo y 10 niveles
+  World *-- Map : granja, pueblo, 10 niveles e interiores
   World *-- Soil
   World *-- GameClock
   World *-- Market
@@ -2087,7 +2116,7 @@ classDiagram
       <ol>
         <li><code>WorldCatalog</code> mira la carpeta de mapas cada vez que se le pide la lista o un mundo, así un mapa recién guardado aparece sin reiniciar el servidor.</li>
         <li><code>load(id)</code> lee <code>&lt;id&gt;.toml</code> con <code>editor::load_map()</code> y llama a <code>make_world()</code>.</li>
-        <li><code>make_world()</code> valida el mapa con <code>editor::validate()</code>, la misma función que usa el editor al guardar, y arma un <code>LoadedWorld</code>: un <code>Map</code> de colisiones por zona (según <code>editor::is_walkable()</code>), el <code>Soil</code> con el pasto cultivable de la granja y el punto de aparición, en el centro de la casilla de abajo de la cabaña.</li>
+        <li><code>make_world()</code> valida el mapa con <code>editor::validate()</code>, la misma función que usa el editor al guardar, y arma un <code>LoadedWorld</code>: un <code>Map</code> de colisiones por zona (según <code>editor::is_walkable()</code>), el <code>Soil</code> con el pasto cultivable de la granja y el punto de aparición, en el centro de la casilla de abajo de la cabaña. También arma los interiores: un <code>Map</code> para la cabaña y uno por local, con la puerta del edificio como entrada y, en cada local, la casilla del comerciante.</li>
         <li><code>LoadedWorld::source</code> guarda el mapa original. Lo usan el mundo (para ubicar comerciantes, salidas y edificios) y el guardado de la partida.</li>
       </ol>
       <p>Movimiento continuo: las posiciones son <code>double</code> en unidades de casilla. Cada jugador es un rectángulo de <code>player_width × player_height</code> que avanza <code>player_speed × dt</code> por tick y no puede entrar a celdas bloqueadas del <code>Map</code> de su zona.</p>
@@ -2346,6 +2375,8 @@ classDiagram
     +farm : Zone
     +town : Zone
     +dungeon : array~Zone, 10~
+    +cabin : Zone
+    +shops : array~Zone, 4~
     +zone_at(i) Zone
   }
   class Zone {
@@ -2360,7 +2391,7 @@ classDiagram
   EditorWindow *-- QUndoStack
   QUndoStack o-- "*" PaintCommand : un trazo cada uno
   MapDocument *-- WorldMap
-  WorldMap *-- "12" Zone
+  WorldMap *-- "17" Zone
   TileGridView --> Zone : pinta la zona elegida
         </pre></div>
         <figcaption><b>Editor.</b> <code>editor_model</code> (sin Qt) tiene además funciones libres: <code>validate()</code>, <code>load_map()</code> / <code>save_map()</code>, <code>is_walkable()</code>, <code>is_allowed(zona, tile)</code> y, en <code>buildings</code>, <code>find_buildings()</code>, <code>can_place()</code> y <code>place_building()</code>.</figcaption>
@@ -2428,7 +2459,10 @@ u8 hay pueblo   → [u32 ancho, u32 alto, TileType[], CellKind[]]
 u8 cantidad de niveles (0 o 10) → cada nivel igual que el pueblo
 str id del mapa de la granja
 opcional celda: salida de la granja
-opcional celda: entrada a la mazmorra</pre></div>
+opcional celda: entrada a la mazmorra
+u8 hay cabaña → [mapa igual que el pueblo, celda entrada, celda salida]
+u8 cantidad de locales (0 a 4) → cada uno: [u8 zona, mapa igual que el pueblo,
+    celda entrada, celda salida, celda del comerciante]</pre></div>
 
       <h3>Fase de juego</h3>
       <h4>Del cliente al servidor</h4>
@@ -2487,7 +2521,7 @@ u32 cantidad de jugadores, y por cada uno:
   u8 acción, u32 número de acción              <span class="c">para animar golpes y usos</span>
 u8 hay esqueleto → celda, vida, cantidad de ataques, opcional u32 último objetivo
 u8 partida ganada</pre></div>
-      <p>Zonas: 0 granja, 1 pueblo, 2 a 11 niveles de la mazmorra.</p>
+      <p>Zonas: 0 granja, 1 pueblo, 2 a 11 niveles de la mazmorra, 12 cabaña, 13 a 16 locales de Pierre, Clint, Marnie y Robin.</p>
     </section>
 
     <!-- 8 -->
@@ -2522,12 +2556,17 @@ rows = [                        <span class="c"># una cadena por fila, una letra
 
 [town]                          <span class="c"># igual que la granja</span>
 
-[[dungeon]]                     <span class="c"># 10 veces, en orden: el primero es el nivel 1</span></pre></div>
+[[dungeon]]                     <span class="c"># 10 veces, en orden: el primero es el nivel 1</span>
+
+[cabin]                         <span class="c"># interior de la cabaña</span>
+
+[pierre_shop]                   <span class="c"># también clint_shop, marnie_shop y robin_shop</span></pre></div>
       <ul>
         <li>El nombre del archivo es el id del mundo: de 1 a 32 caracteres <code>[A-Za-z0-9_-]</code> más <code>.toml</code> (<code>editor::is_valid_map_id</code>).</li>
         <li>Cada letra es un <code>editor::Tile</code>, que coincide con <code>game::CellKind</code> de <code>common/map_data.h</code>: <code>g</code> pasto, <code>.</code> camino, <code>~</code> agua, <code>o</code> obstáculo, <code>t r f w b</code> árbol, roca, cerco, pozo y arbusto, <code>*</code> flor, <code>=</code> puente, <code>H</code> cabaña, <code>&gt;</code> salida al pueblo, <code>M C P R</code> comerciantes, <code>U</code> centro comunitario, <code>E</code> entrada a la mazmorra, <code>&lt;</code> salida a la granja, <code>_</code> suelo, <code>#</code> pared, <code>S</code> escalera, <code>X</code> salida de la mazmorra.</li>
         <li>Un edificio ocupa un bloque de <code>o</code> con su letra abajo, en la puerta.</li>
-        <li><code>editor::validate()</code> exige una cabaña con camino a una salida, los seis lugares del pueblo, 10 niveles con salida y escaleras del 1 al 9. Se guarda en un temporal que después se renombra.</li>
+        <li>Los interiores (<code>[cabin]</code> y los cuatro locales) son opcionales: si faltan, se usan los de un mapa nuevo, de 10 × 10.</li>
+        <li><code>editor::validate()</code> exige una cabaña con camino a una salida, los seis lugares del pueblo, 10 niveles con salida y escaleras del 1 al 9, y en cada interior una sola salida con la casilla de arriba caminable; en cada local, además, su comerciante, al que se llega caminando desde la salida. Se guarda en un temporal que después se renombra.</li>
       </ul>
 
       <h3>Configuración: world.toml</h3>
