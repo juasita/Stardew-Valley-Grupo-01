@@ -567,8 +567,75 @@ body {
 }
 .manual .intro-parts .part-desc { display: block; font-size: .95rem; }
 
-/* Video demo: mismo marco de madera que las capturas */
-.manual figure.video { margin: 18px 0 30px; }
+/* Video demo: mismo marco de madera que las capturas, con el índice
+   "Minuto a minuto" al lado. El índice toma el alto del video y scrollea
+   adentro; en pantallas angostas va debajo. */
+.manual .video-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  align-items: start;
+  margin: 6px 0 30px;
+}
+.manual .video-layout figure.video { margin: 0; }
+.manual .video-index { position: relative; align-self: stretch; min-height: 320px; }
+.manual .video-index-box {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--wood-dark);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.manual .video-index-head {
+  flex: none;
+  padding: 10px 14px 9px;
+  background: var(--parchment);
+  color: var(--parchment-ink);
+  border-bottom: 2px solid var(--wood-dark);
+}
+.manual .video-index-head h4 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+.manual .video-index-head p { margin: 1px 0 0; font-size: .84rem; }
+.manual .video-index-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 14px 14px;
+}
+.manual .tl-group h5 {
+  margin: 14px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--wood);
+}
+.manual .tl-group ul { list-style: none; padding: 0; margin: 0; }
+.manual .tl-group li { margin: 0 0 6px; font-size: .88rem; line-height: 1.5; }
+.manual .tl-group code { font-size: .84em; }
+.manual .ts {
+  padding: 0 6px;
+  margin: 0 2px 0 0;
+  border: 1px solid var(--wood-dark);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--wood);
+  font: 600 .78rem/1.5 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.manual .ts:hover { background: var(--parchment); color: var(--parchment-ink); }
+.manual .ts:focus-visible { outline: 3px solid var(--leaf); outline-offset: 1px; }
+.manual .ts.is-active { background: var(--wood); border-color: var(--wood); color: var(--surface); }
+@media (max-width: 960px) {
+  .manual .video-layout { grid-template-columns: minmax(0, 1fr); }
+  .manual .video-index { min-height: 0; }
+  .manual .video-index-box { position: static; max-height: 440px; }
+}
 .manual figure.video video {
   display: block;
   width: 100%;
@@ -931,7 +998,10 @@ dialog.lightbox::backdrop { background: transparent; }
       <p><strong>El juego termina cuando se completan todos los sets del centro comunitario.</strong> Se puede jugar solo o en cooperativo: quien crea la partida comparte su código y los demás se unen con él. Cada jugador tiene su personaje, su inventario y su propio oro, y la partida se guarda sola al terminar cada día.</p>
 
       <h3 id="video">El juego en video</h3>
-      <p>Un recorrido por todo lo que tiene el juego: crear la partida y el personaje, trabajar la granja y criar animales, comprar en las tiendas del pueblo, jugar en cooperativo con el chat, bajar a la mazmorra, completar el centro comunitario y armar un mundo con el editor de mapas.</p>
+      <p>Un recorrido por todo lo que tiene el juego: crear la partida y el personaje, trabajar la granja y criar animales, comprar en las tiendas del pueblo, jugar en cooperativo con el chat, bajar a la mazmorra, completar el centro comunitario y armar un mundo con el editor de mapas. En el índice <em>Minuto a minuto</em>, cada minuto lleva el video a ese momento.</p>
+    </div>
+
+    <div class="video-layout">
       <figure class="shot video">
         <div class="frame">
           <video id="video-demo" controls preload="metadata" playsinline poster="img/video_portada.jpg" width="1920" height="1080">
@@ -945,6 +1015,197 @@ dialog.lightbox::backdrop { background: transparent; }
         </figcaption>
       </figure>
 
+      <nav class="video-index" aria-labelledby="video-index-titulo">
+        <div class="video-index-box">
+          <div class="video-index-head">
+            <h4 id="video-index-titulo">Minuto a minuto</h4>
+            <p>Tocá un minuto para ver esa parte del video.</p>
+          </div>
+          <div class="video-index-list">
+
+            <div class="tl-group">
+              <h5>Crear partida y multijugador con código</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="0">0:00–0:08</button> Se conecta al servidor, crea la partida «Juana» en el mundo «Río con granja» y arma el personaje.</li>
+                <li><button type="button" class="ts" data-t="8">0:08</button> Entra a la partida. El título de la ventana muestra el código de invitación (Código: 34).</li>
+                <li><button type="button" class="ts" data-t="10">0:10</button> En el menú se ve el botón «Código Multiplayer».</li>
+                <li><button type="button" class="ts" data-t="52">0:52</button> Aparece un segundo cliente con dos jugadores juntos en la granja (juana y kika, en la partida de código 4). No se ve a ninguno de los dos uniéndose.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Objetos iniciales</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="8">0:08</button> En el inventario están pico, regadera, azada y espada, y hay 91 de oro.</li>
+                <li><button type="button" class="ts" data-t="16">0:16</button> Entra a la cabaña.</li>
+                <li><button type="button" class="ts" data-t="96">1:36–1:46</button> Se ven camas en la cabaña.</li>
+                <li><button type="button" class="ts" data-t="127">2:07</button> Coloca una cama.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Inventario y cofres</h5>
+              <ul>
+                <li>El inventario se ve en todo el video.</li>
+                <li><button type="button" class="ts" data-t="130">2:10</button> Coloca un cofre dentro de la cabaña.</li>
+                <li><button type="button" class="ts" data-t="132">2:12</button> Coloca un cofre en la granja.</li>
+                <li><button type="button" class="ts" data-t="134">2:14–2:21</button> Abre ese cofre y guarda cosas.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Cultivos y riego</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="20">0:20–0:23</button> Prepara la tierra («La tierra ya está preparada»).</li>
+                <li><button type="button" class="ts" data-t="44">0:44–0:51</button> Planta y riega 5 semillas.</li>
+                <li><button type="button" class="ts" data-t="110">1:50</button> Aparece el aviso «En la granja: 5 cultivos sin regar».</li>
+                <li><button type="button" class="ts" data-t="143">2:23–2:27</button> Se ven cultivos ya plantados (de noche).</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Vacas y gallinas</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="110">1:50–1:53</button> Compra 5 vacas y 10 gallinas a Marnie.</li>
+                <li><button type="button" class="ts" data-t="124">2:04</button> y <button type="button" class="ts" data-t="132">2:12–2:22</button> Los animales andan por la granja.</li>
+                <li><button type="button" class="ts" data-t="148">2:28–2:35</button> Ordeña vacas de a una (la leche sube de 1 a 3) y ya tiene 20 huevos.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Decoración</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="125">2:05–2:11</button> Decora la cabaña con cama y cofre (esto es otra partida, código 35).</li>
+                <li><button type="button" class="ts" data-t="132">2:12</button> Coloca un cofre en la granja. Al lado aparece «Ahí no se puede colocar nada».</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Comerciantes</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="24">0:24</button> <b>Pierre:</b> entra al local.</li>
+                <li><button type="button" class="ts" data-t="26">0:26</button> Hace clic en Pierre.</li>
+                <li><button type="button" class="ts" data-t="28">0:28–0:30</button> Usa <code>/consultar_catalogo</code>.</li>
+                <li><button type="button" class="ts" data-t="32">0:32–0:39</button> Compra con <code>/comprar semilla_frutilla</code> (el oro baja de 91 a 31 a las <button type="button" class="ts" data-t="40">0:40</button>).</li>
+                <li><button type="button" class="ts" data-t="110">1:50–1:53</button> <b>Marnie.</b> Su local se ve de afuera a las <button type="button" class="ts" data-t="74">1:14</button>.</li>
+                <li><button type="button" class="ts" data-t="114">1:54–2:03</button> <b>Robin</b>, con <code>/consultar_catalogo</code> y la compra de cofres y alfombra.</li>
+                <li><button type="button" class="ts" data-t="156">2:36–2:47</button> <b>Clint</b> vende orbes de carbón y de plata.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Mapa general</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="41">0:41–0:42</button> Abre el mapa del pueblo. Se ven las pestañas Granja (0), Pueblo (1) y Mazmorra (0), los locales (Pierre, Robin, Clint, Marnie, centro comunitario) y la lista «Jugadores» con Juana en el Pueblo. Aparece un solo jugador.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Minería</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="174">2:54</button> Intenta picar una roca («Estás muy lejos de la roca»).</li>
+                <li><button type="button" class="ts" data-t="176">2:56</button> «Conseguiste carbón».</li>
+                <li><button type="button" class="ts" data-t="181">~3:01</button> Consigue plata.</li>
+                <li><button type="button" class="ts" data-t="196">~3:16</button> Consigue lapislázuli.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Mazmorra</h5>
+              <ul>
+                <li>Niveles: 1 en <button type="button" class="ts" data-t="168">2:48</button>, 2 en <button type="button" class="ts" data-t="184">3:04</button>, 3 en <button type="button" class="ts" data-t="188">3:08</button>, 4 en <button type="button" class="ts" data-t="198">3:18</button>, 5 en <button type="button" class="ts" data-t="202">3:22</button>, 6 en <button type="button" class="ts" data-t="204">3:24</button> y 7 en <button type="button" class="ts" data-t="206">3:26</button>.</li>
+                <li>Trampas de pinchos y fuego: <button type="button" class="ts" data-t="171">2:51</button> (nivel 1) y <button type="button" class="ts" data-t="184">3:04</button> (nivel 2).</li>
+                <li><button type="button" class="ts" data-t="181">3:01–3:03</button> Grupo de orcos («Golpe acertado»).</li>
+                <li><button type="button" class="ts" data-t="183">3:03</button> Aparecen los vampiros.</li>
+                <li><button type="button" class="ts" data-t="185">3:05–3:06</button> Esqueleto («Enemigo derrotado»).</li>
+                <li><button type="button" class="ts" data-t="187">3:07</button> La vida baja a rojo.</li>
+                <li><button type="button" class="ts" data-t="188">3:08–3:30</button> Aparece la calavera lanzallamas (desde el nivel 3 hasta el final de la mina).</li>
+                <li><button type="button" class="ts" data-t="205">3:25–3:26</button> Abre un cofre y sale «Conseguiste oro» (el oro sube de 48 a 98).</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Chat</h5>
+              <ul>
+                <li>Con comerciantes: <button type="button" class="ts" data-t="28">0:28</button>, <button type="button" class="ts" data-t="78">1:18</button>, <button type="button" class="ts" data-t="110">1:50</button>, <button type="button" class="ts" data-t="116">1:56</button> y <button type="button" class="ts" data-t="158">2:38</button>.</li>
+                <li>Entre jugadores (canal público): <button type="button" class="ts" data-t="54">0:54–1:06</button> y <button type="button" class="ts" data-t="91">1:31</button> («hay que volver a la cama»).</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Regalos</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="70">1:10</button> juana manda una semilla de frutilla («Esperando respuesta de kika»).</li>
+                <li><button type="button" class="ts" data-t="71">1:11</button> A kika le aparece el aviso de regalo con Aceptar y Rechazar.</li>
+                <li><button type="button" class="ts" data-t="73">1:13</button> «Aceptaste el regalo».</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Día, cama, desmayo y OK de todos</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="87">1:27</button> Aviso «Fuera de tu cama: volvé antes de las 2 am».</li>
+                <li><button type="button" class="ts" data-t="96">1:36–1:39</button> kika está sobre su cama.</li>
+                <li><button type="button" class="ts" data-t="100">1:40</button> A las 2:00 aparece «El día terminó». Juana, que quedó afuera, se desmaya («despertás con media vida y energía»).</li>
+                <li><button type="button" class="ts" data-t="100">1:40</button> Hace clic en Continuar.</li>
+                <li><button type="button" class="ts" data-t="101">1:41</button> «Esperando a los demás».</li>
+                <li><button type="button" class="ts" data-t="102">1:42</button> Amanece el Día 2 a las 06:03.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Música y sonidos (según el nivel de audio)</h5>
+              <ul>
+                <li>Se escucha en <button type="button" class="ts" data-t="8">0:08–0:27</button>, <button type="button" class="ts" data-t="39">0:39–1:51</button>, <button type="button" class="ts" data-t="142">2:22–2:28</button> y <button type="button" class="ts" data-t="167">2:47–3:34</button>.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Configuración</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="10">0:10–0:13</button> En el menú baja los volúmenes de sonido y música. Se ve el botón de salir y el código para multijugador.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Editor de mapas</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="214">3:34–4:23</button> Crea «Mapa-Video».</li>
+                <li><button type="button" class="ts" data-t="214">3:34–3:53</button> Granja (camino, río, puente, cabaña, cercos, árboles).</li>
+                <li><button type="button" class="ts" data-t="234">3:54–4:03</button> y <button type="button" class="ts" data-t="248">4:08–4:23</button> Pueblo con los locales.</li>
+                <li><button type="button" class="ts" data-t="244">4:04–4:07</button> Nivel 1 de la mazmorra.</li>
+                <li>El panel «Problemas» valida el mapa mientras se edita.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Centro comunitario y victoria</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="74">1:14</button> Llegan al centro comunitario.</li>
+                <li><button type="button" class="ts" data-t="78">1:18</button> Usa <code>/consultar_bundles</code>.</li>
+                <li><button type="button" class="ts" data-t="86">1:26–1:28</button> <code>/donar oro 10000</code> completa el set de Dinero.</li>
+                <li><button type="button" class="ts" data-t="210">3:30</button> Usa <code>/completar_bundles</code>.</li>
+                <li><button type="button" class="ts" data-t="211">3:31–3:34</button> Aparece «¡Felicitaciones!» con confeti.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <h5>Cheats en el chat</h5>
+              <ul>
+                <li><button type="button" class="ts" data-t="82">1:22</button> <code>/oro</code> («Oro actualizado», el oro pasa de 92 a 100000092).</li>
+                <li><button type="button" class="ts" data-t="110">1:50</button> En la tienda de Marnie aparece otro «Oro actualizado».</li>
+                <li><button type="button" class="ts" data-t="158">2:38</button> En el historial del chat de Clint aparecen «Vida actualizada», «Energía actualizada» y tres veces «Bajaste al siguiente piso».</li>
+                <li><button type="button" class="ts" data-t="167">2:47</button> Escribe <code>/oro 100</code>.</li>
+                <li><button type="button" class="ts" data-t="210">3:30</button> <code>/completar_bundles</code>.</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="intro-body">
       <h3>Cómo está hecho</h3>
       <ul>
         <li><strong>Cliente-servidor.</strong> El servidor corre el bucle del juego y decide todo: movimiento, cultivos, combate, economía, el paso del tiempo y el guardado. El cliente solo manda lo que quiere hacer el jugador y dibuja lo que el servidor le responde.</li>
@@ -3081,6 +3342,33 @@ document.querySelectorAll('[data-fullscreen]').forEach(function (button) {
     if (playing && playing.catch) playing.catch(function () {});
   });
 });
+
+// Índice "Minuto a minuto": cada minuto lleva el video a ese momento y lo
+// reproduce. Si el video quedó fuera de la pantalla (en celular el índice
+// va debajo), se desplaza hasta él.
+(function () {
+  var video = document.getElementById('video-demo');
+  var index = document.querySelector('.video-index');
+  if (!video || !index) return;
+  var active = null;
+  index.addEventListener('click', function (e) {
+    var button = e.target.closest ? e.target.closest('.ts') : null;
+    if (!button) return;
+    var t = parseFloat(button.getAttribute('data-t'));
+    if (isNaN(t)) return;
+    video.currentTime = t;
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(function () {});
+    if (active) active.classList.remove('is-active');
+    button.classList.add('is-active');
+    active = button;
+    var box = video.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight) {
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      video.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' });
+    }
+  });
+})();
 </script>
 
 <script>
